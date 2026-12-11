@@ -50,6 +50,16 @@ def checked_logo(root: Path) -> tuple[bool, str]:
 def source_payload(root: Path) -> dict[str, bytes]:
     files = list_sources(root)
     payload = {p.relative_to(root).as_posix(): p.read_bytes() for p in files}
+    # Plugin-only exception: one reviewed metadata file, never the remote corpus.
+    if read_version(root).startswith("1.0.0-rc.6"):
+        rel = "knowledge/quantitative/sources.json"
+        catalog = root / rel
+        if not catalog.is_file() or catalog.is_symlink():
+            raise ValueError("QUANTITATIVE_CATALOG_MISSING_OR_LINKED")
+        entries = json.loads(catalog.read_text(encoding="utf-8"))
+        if not isinstance(entries, list) or not entries or not all(isinstance(e, dict) and isinstance(e.get("url"), str) and e["url"].startswith("https://") for e in entries):
+            raise ValueError("QUANTITATIVE_CATALOG_INVALID")
+        payload[rel] = catalog.read_bytes()
     local_modules = {p.stem for p in (root / "scripts").glob("*.py") if p.is_file()}
     audit = audit_dependencies(payload, local_source_modules=local_modules)
     if audit["errors"]:

@@ -83,10 +83,6 @@ def list_sources(root: Path) -> list[Path]:
                 if path.suffix.lower() not in suffixes:
                     raise ValueError(f"Unrecognized file could expose private material: {path}")
                 found.append(path)
-    # Explicitly allow the public quantitative metadata catalog, never a whole knowledge directory.
-    quantitative_catalog = root / "knowledge/quantitative/sources.json"
-    if quantitative_catalog.is_file() and not quantitative_catalog.is_symlink():
-        found.append(quantitative_catalog)
     return sorted(found, key=lambda p: p.relative_to(root).as_posix())
 
 

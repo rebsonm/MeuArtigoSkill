@@ -1,6 +1,6 @@
 # Meu Artigo — AI-Assisted Scientific Research Workflow and Governance Tool
 
-**Current version:** `1.0.0-rc.6.1` — unpublished release candidate (plugin-only). The latest published experimental installer remains [RC.5.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.5.1), November 24, 2026, with its own Zenodo DOI [10.5281/zenodo.24516640](https://doi.org/10.5281/zenodo.24516640). RC.6.1 has no published ZIP or DOI yet.
+**Current version:** `1.0.0-rc.6.1` — unpublished release candidate (plugin-only). Not a stable release. The latest published experimental prerelease (plugin-only) remains [RC.5.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.5.1), November 24, 2026, with its own Zenodo DOI [10.5281/zenodo.24516640](https://doi.org/10.5281/zenodo.24516640). RC.6.1 has no published ZIP or DOI yet.
 
 **Historical experimental versions:** [RC.3](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.3), [RC.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.1) and [v0.9.0-beta.6](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v0.9.0-beta.6) remain available. RC.3's [Zenodo DOI 10.5281/zenodo.24452285](https://doi.org/10.5281/zenodo.24452285) continues to identify RC.3 only. Every 0.9.0-beta release is experimental; no stable v1.0.0 has been published.
 
