@@ -65,13 +65,19 @@ The historical RC.4 release emitted `MeuArtigoPlugin-v1.0.0-rc.4.zip` only. Hist
 
 ## Citation and rights
 
-**Published RC.3 citation:** Mendes, Rebson de Morais. (2026). *Meu Artigo — AI-Assisted Scientific Research Workflow and Governance Tool* (v1.0.0-rc.3) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24452285
+**Recommended citation — current release (RC.6.1):** Mendes, Rebson de Morais. (2026). *Meu Artigo — AI-Assisted Scientific Research Workflow and Governance Tool* (v1.0.0-rc.6.1) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25075375](https://doi.org/10.5281/zenodo.25075375)
 
-**Current RC.6.1 citation:** Mendes, Rebson de Morais. (2026). *Meu Artigo — AI-Assisted Scientific Research Workflow and Governance Tool* (v1.0.0-rc.6.1) [Software]. GitHub. https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1. Zenodo. https://doi.org/10.5281/zenodo.25075375. The record label is v6; its description identifies RC.6.1. Archive byte parity is not verified.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25075375.svg)](https://doi.org/10.5281/zenodo.25075375)
 
-**Historical RC.5.1 citation (not valid for RC.6.1):** Mendes, Rebson de Morais. (2026). *Meu Artigo — AI-Assisted Scientific Research Workflow and Governance Tool* (v1.0.0-rc.5.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24516640
+### Historical version citations
 
-**Historical RC.4 citation:** Mendes, Rebson de Morais. (2026). *Meu Artigo — AI-Assisted Scientific Research Workflow and Governance Tool* (v1.0.0-rc.4) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24453186. See [CITATION.cff](CITATION.cff) and [GitHub–Zenodo controls](docs/GITHUB-ZENODO-VERSION-PARITY.md).
+**RC.5.1:** Mendes, Rebson de Morais. (2026). *Meu Artigo — AI-Assisted Scientific Research Workflow and Governance Tool* (v1.0.0-rc.5.1) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.24516640](https://doi.org/10.5281/zenodo.24516640)
+
+**RC.4:** Mendes, Rebson de Morais. (2026). *Meu Artigo — AI-Assisted Scientific Research Workflow and Governance Tool* (v1.0.0-rc.4) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.24453186](https://doi.org/10.5281/zenodo.24453186)
+
+**RC.3:** Mendes, Rebson de Morais. (2026). *Meu Artigo — AI-Assisted Scientific Research Workflow and Governance Tool* (v1.0.0-rc.3) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.24452285](https://doi.org/10.5281/zenodo.24452285)
+
+Cite the specific software version used in your research. See [CITATION.cff](CITATION.cff), the [current GitHub release](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1), and [GitHub–Zenodo controls](docs/GITHUB-ZENODO-VERSION-PARITY.md). The Zenodo record currently uses the label v6; its description identifies RC.6.1. Exact archive byte parity has not yet been verified.
 
 Software is licensed under the Apache License 2.0 (Apache-2.0), subject to [LICENSE](LICENSE), [NOTICE](NOTICE) and [SECURITY.md](SECURITY.md). Academic PDFs and other third-party source texts retain their original licenses. For rights-holder corrections contact rebsonm@gmail.com.
 
