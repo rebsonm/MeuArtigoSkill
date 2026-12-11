@@ -2,7 +2,7 @@
 
 **RC.6.1:** verify workspace and storage immediately, resume from actual checkpoint, use the largest authorized block, and show native Continue only when functional. Screening decisions must present context, recommendation, options and justification together for each record; use a textual fallback if native controls are unavailable. No automatic gate approval. Actual host acceptance remains pending.
 
-**Current published release:** [RC.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (December 11, 2026 UTC). Follow the [quick Plugin Creator installation guide](INSTALLATION.md). RC.6.1 adds verified workspace continuity, contextual screening and bounded quantitative retrieval. Public package integrity and full release audit verified; real host acceptance remains pending. Zenodo DOI for RC.6.1 is not yet verified.
+**Current published release:** [RC.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (December 11, 2026 UTC). Follow the [quick Plugin Creator installation guide](INSTALLATION.md). RC.6.1 adds verified workspace continuity, contextual screening and bounded quantitative retrieval. Public package integrity and full release audit verified; real host acceptance remains pending. Zenodo record DOI: [10.5281/zenodo.25075375](https://doi.org/10.5281/zenodo.25075375); archive-source parity remains unverified.
 
 
 RC.4 is a **published experimental plugin-only release candidate** ([GitHub](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.4); [Zenodo](https://doi.org/10.5281/zenodo.24453186)). The existing public [RC.3 release](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.3) remains a historical Skill ZIP, not an RC.4 plugin.

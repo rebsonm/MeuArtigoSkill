@@ -2,7 +2,7 @@
 
 **RC.6.1 workflow:** establish the verified workspace or an explicit blocker by the third substantive response; resume from stored state, proceed in meaningful blocks, and keep scientific decisions with the researcher. See [release notes](NOTAS-DA-VERSAO-1.0.0-rc.6.1.md).
 
-**Current published release:** [RC.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (December 11, 2026 UTC). Follow the [quick Plugin Creator installation guide](INSTALLATION.md). RC.6.1 adds verified workspace continuity, contextual screening and bounded quantitative retrieval. Public package integrity and full release audit verified; real host acceptance remains pending. Zenodo DOI for RC.6.1 is not yet verified.
+**Current published release:** [RC.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (December 11, 2026 UTC). Follow the [quick Plugin Creator installation guide](INSTALLATION.md). RC.6.1 adds verified workspace continuity, contextual screening and bounded quantitative retrieval. Public package integrity and full release audit verified; real host acceptance remains pending. Zenodo record DOI: [10.5281/zenodo.25075375](https://doi.org/10.5281/zenodo.25075375); archive-source parity remains unverified.
 
 
 **Historical public beta access:** RC.3 was a published experimental release candidate; its historical Skill ZIP remains accessible, but it is not the RC.4 installation method.

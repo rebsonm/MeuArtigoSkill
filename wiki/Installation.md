@@ -2,7 +2,7 @@
 
 **RC.6.1 is a published plugin-only prerelease.** Use the verified download below. Do not treat source archives or incremental overlays as installable packages.
 
-**Current published experimental release: [v1.0.0-rc.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (2026-12-11 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.6.1/MeuArtigoPlugin-v1.0.0-rc.6.1.zip) and checksum verified. RC.5.1 remains historical with its own DOI. RC.6.1 Zenodo DOI not yet verified.
+**Current published experimental release: [v1.0.0-rc.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (2026-12-11 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.6.1/MeuArtigoPlugin-v1.0.0-rc.6.1.zip) and checksum verified. RC.5.1 remains historical with its own DOI. RC.6.1 Zenodo DOI: [10.5281/zenodo.25075375](https://doi.org/10.5281/zenodo.25075375); archive-source parity remains unverified.
 
 ## First installation — no coding
 

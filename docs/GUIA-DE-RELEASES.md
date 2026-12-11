@@ -1,8 +1,8 @@
 # Meu Artigo release procedure — plugin-only since RC.4
 
-**RC.6.1 publication verified.** Audited source `ca62bb3aa6c27b9ff43b0a922e574fef400aafb8`, [publication run](https://github.com/rebsonm/MeuArtigoSkill/actions/runs/48686023863). ZIP SHA-256: `c64b77e1adc9a716906d8b6e01d5c00d8eca36c75172c46f842d649f680dd6e3`. No new DOI is claimed.
+**RC.6.1 publication verified.** Audited source `ca62bb3aa6c27b9ff43b0a922e574fef400aafb8`, [publication run](https://github.com/rebsonm/MeuArtigoSkill/actions/runs/48686023863). ZIP SHA-256: `c64b77e1adc9a716906d8b6e01d5c00d8eca36c75172c46f842d649f680dd6e3`. Zenodo record DOI: [10.5281/zenodo.25075375](https://doi.org/10.5281/zenodo.25075375); exact archive parity is unverified.
 
-**Current published experimental release: [v1.0.0-rc.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (2026-12-11 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.6.1/MeuArtigoPlugin-v1.0.0-rc.6.1.zip) and checksum are attached. RC.5.1 remains historical with its own DOI. RC.3 and earlier Skill packages are historical; distribution is plugin-only. RC.6.1 Zenodo DOI not yet verified.
+**Current published experimental release: [v1.0.0-rc.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (2026-12-11 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.6.1/MeuArtigoPlugin-v1.0.0-rc.6.1.zip) and checksum are attached. RC.5.1 remains historical with its own DOI. RC.3 and earlier Skill packages are historical; distribution is plugin-only. RC.6.1 Zenodo DOI: [10.5281/zenodo.25075375](https://doi.org/10.5281/zenodo.25075375); archive-source parity remains unverified.
 
 RC.5.1 publication used the audited source commit `8a08726e366b4c0ad6345150b5d17923f877b66d` and the one-time [publication run](https://github.com/rebsonm/MeuArtigoSkill/actions/runs/45494841982). No new tag or release is required for documentation maintenance. See [GitHub–Zenodo identity](GITHUB-ZENODO-VERSION-PARITY.md).
 
