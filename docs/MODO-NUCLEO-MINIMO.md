@@ -1,6 +1,6 @@
 # Progressive presentation — minimal core and full view
 
-**RC.6.1 candidate:** minimal mode is the new-project default; preserve existing preferences, risks, provenance, human decisions and explicit blockers. Full mode remains available.
+**RC.6.1:** minimal mode is the new-project default; preserve existing preferences, risks, provenance, human decisions and explicit blockers. Full mode remains available.
 
 The **minimal presentation** reduces the amount of operational detail
 shown to the researcher. It does **not remove** registers, checks,

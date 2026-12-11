@@ -1,6 +1,6 @@
 <a id="screening-auditável-separar-sugestões-da-ia-de-decisões-científicas"></a>
 
-**RC.6.1 candidate:** put title, description, provenance, relevance, uncertainty, reasoned AI recommendation, explicit decision options and editable individual justification together for each record. No default selection, no author impersonation; preserve partial decisions and use a plain-text fallback if native rendering is unavailable. See [contextual screening](../references/rc61-contextual-screening.md).
+**RC.6.1:** put title, description, provenance, relevance, uncertainty, reasoned AI recommendation, explicit decision options and editable individual justification together for each record. No default selection, no author impersonation; preserve partial decisions and use a plain-text fallback if native rendering is unavailable. See [contextual screening](../references/rc61-contextual-screening.md).
 # Auditable screening: separate AI suggestions from scientific decisions
 
 This procedure uses the **same** 03_Screening.csv table and the **same** 07_SCREENING tab of the master matrix. It does not introduce new tabs, ID families, paid accounts, or the requirement for two fictitious human reviewers.

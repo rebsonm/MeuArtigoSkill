@@ -1,6 +1,6 @@
 <a id="rastreabilidade-no-meu-artigo"></a>
 
-**RC.6.1 candidate:** verify write/read-back, source identity and actual execution evidence. A local check or a retrieved metadata record is not proof of host functionality or semantic support.
+**RC.6.1:** verify write/read-back, source identity and actual execution evidence. A local check or a retrieved metadata record is not proof of host functionality or semantic support.
 # Traceability in My Article
 
 <a id="ideia-central"></a>

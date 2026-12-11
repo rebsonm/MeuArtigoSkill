@@ -1,6 +1,6 @@
 <a id="verificação-de-fontes-e-passagens"></a>
 
-**RC.6.1 candidate:** consult the [quantitative original-source route](../references/rc6-quantitative-retrieval.md) where relevant. Catalog leads, attempted retrieval, metadata, abstract, full-text access and semantic support remain distinct.
+**RC.6.1:** consult the [quantitative original-source route](../references/rc6-quantitative-retrieval.md) where relevant. Catalog leads, attempted retrieval, metadata, abstract, full-text access and semantic support remain distinct.
 # Checking sources and passages
 
 Bibliographic checking is separate from AI writing. The script checks DOI metadata against open databases and searches for passages only in legitimately accessible local copies. It does not certify the methodological quality or the semantic interpretation of claims.
