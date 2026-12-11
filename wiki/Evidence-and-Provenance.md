@@ -1,5 +1,7 @@
 # Evidence, claims and provenance
 
+**RC.6.1 candidate:** quantitative catalog leads do not establish reading or semantic support. Document actual retrieved pages/sections and provenance only. The public PDF library is unchanged.
+
 The Skill separates **source discovery**, **source access**, **semantic support**, **analysis** and **human validation**. None of these follows automatically from the previous step.
 
 ## Three research claim types

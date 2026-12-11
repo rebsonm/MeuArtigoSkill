@@ -1,5 +1,7 @@
 # Start here
 
+**RC.6.1 candidate:** establish authorized storage and project identity, read the actual state, and proceed through the largest appropriate block. Decisions and seven gates remain human-controlled.
+
 You can use Meu Artigo whether your research question is already defined or still an idea. The plugin should suggest possible ways forward without choosing your method for you.
 
 ## Five simple steps

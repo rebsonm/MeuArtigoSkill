@@ -1,5 +1,7 @@
 # Saving and continuing your research
 
+**RC.6.1 candidate:** establish the canonical project and authorized storage before substantive work; resume from real checkpoint and reconcile partial writes. Verify persisted state before reporting progress.
+
 Meu Artigo is designed to keep an article's **actual research records**, so you can return to it later without starting from zero.
 
 ## Where are my files saved?
