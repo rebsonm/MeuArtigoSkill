@@ -1,11 +1,11 @@
 <a id="changelog"></a>
 # Changelog
 
-## 1.0.0-rc.6.1 — UNRELEASED
+## 1.0.0-rc.6.1 — 2026-12-11
 
 - Integrates RC.6 operational improvements and the RC.6.1 contextual screening hotfix.
 - Adds bounded quantitative original-source discovery and retrieval; no expanded public PDF corpus or semantic validation claimed.
-- Adds 37 synthetic regression tests; real host journeys and full public-package audit pending.
+- Adds 37 synthetic regression tests; real host journeys pending; full release audit and package verification passed.
 - Preserves seven human-reviewed scientific gates, authorized storage, research project schemas and historical releases.
 
 ## Unreleased
