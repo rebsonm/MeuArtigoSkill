@@ -1,0 +1,240 @@
+[
+  {
+    "id": "effect-did",
+    "title": "The Effect — Chapter 18: Difference-in-Differences",
+    "author": "Nick Huntington-Klein",
+    "url": "https://www.theeffectbook.net/ch-DifferenceinDifference.html",
+    "format": "html",
+    "topics": [
+      "did",
+      "difference in differences",
+      "diferenças em diferenças",
+      "parallel trends",
+      "staggered",
+      "event study",
+      "causal inference"
+    ],
+    "access": "public author book; consultation only; redistribution not established"
+  },
+  {
+    "id": "effect-regression",
+    "title": "The Effect — Chapter 13: Regression",
+    "author": "Nick Huntington-Klein",
+    "url": "https://www.theeffectbook.net/ch-StatisticalAdjustment.html",
+    "format": "html",
+    "topics": [
+      "regression",
+      "regressão",
+      "ols",
+      "endogeneity",
+      "confounding",
+      "causal inference"
+    ],
+    "access": "public author book; consultation only; redistribution not established"
+  },
+  {
+    "id": "effect-fixed",
+    "title": "The Effect — Chapter 16: Fixed Effects",
+    "author": "Nick Huntington-Klein",
+    "url": "https://www.theeffectbook.net/ch-FixedEffects.html",
+    "format": "html",
+    "topics": [
+      "panel",
+      "painel",
+      "fixed effects",
+      "efeitos fixos",
+      "longitudinal",
+      "within"
+    ],
+    "access": "public author book; consultation only; redistribution not established"
+  },
+  {
+    "id": "effect-matching",
+    "title": "The Effect — Chapter 14: Matching",
+    "author": "Nick Huntington-Klein",
+    "url": "https://theeffectbook.net/ch-Matching.html",
+    "format": "html",
+    "topics": [
+      "matching",
+      "pareamento",
+      "causal inference",
+      "observational",
+      "propensity"
+    ],
+    "access": "public author book; consultation only; redistribution not established"
+  },
+  {
+    "id": "callaway-santanna",
+    "title": "Difference-in-Differences with Multiple Time Periods",
+    "author": "Brantly Callaway; Pedro H. C. Sant'Anna",
+    "url": "https://psantanna.com/files/Callaway_SantAnna_2020.pdf",
+    "format": "pdf",
+    "topics": [
+      "did",
+      "difference in differences",
+      "diferenças em diferenças",
+      "staggered",
+      "multiple periods",
+      "group time att",
+      "parallel trends"
+    ],
+    "access": "author-hosted manuscript; consultation only; redistribution not established"
+  },
+  {
+    "id": "did-synthesis",
+    "title": "What's Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature",
+    "author": "Jonathan Roth; Pedro H. C. Sant'Anna; Alyssa Bilinski; John Poe",
+    "url": "https://arxiv.org/abs/2201.01194",
+    "format": "abstract",
+    "topics": [
+      "did",
+      "staggered",
+      "parallel trends",
+      "robustness",
+      "inference"
+    ],
+    "access": "public abstract; follow original manuscript after access verification"
+  },
+  {
+    "id": "wb-impact",
+    "title": "Impact Evaluation in Practice, Second Edition (2016)",
+    "author": "Paul J. Gertler; Sebastian Martinez; Patrick Premand; Laura B. Rawlings; Christel M. J. Vermeersch",
+    "url": "https://openknowledge.worldbank.org/bitstream/handle/10986/25030/9781464807794.pdf",
+    "format": "pdf",
+    "topics": [
+      "impact evaluation",
+      "avaliação de impacto",
+      "did",
+      "difference in differences",
+      "rdd",
+      "regression discontinuity",
+      "instrumental variables",
+      "variáveis instrumentais",
+      "randomized",
+      "experiment",
+      "sample",
+      "power",
+      "matching",
+      "contrafactual"
+    ],
+    "access": "CC BY 3.0 IGO; exact edition and third-party exceptions to be checked before redistribution",
+    "rights_url": "https://paulgertler.com/research/impact-evaluation-in-practice-second-edition/"
+  },
+  {
+    "id": "econometrics-r",
+    "title": "Introduction to Econometrics with R",
+    "author": "Christoph Hanck; Martin Arnold; Alexander Gerber; Martin Schmelzer",
+    "url": "https://www.econometrics-with-r.org/",
+    "format": "index",
+    "topics": [
+      "econometrics",
+      "econometria",
+      "regression",
+      "regressão",
+      "panel",
+      "painel",
+      "instrumental variables",
+      "logistic",
+      "time series",
+      "séries temporais"
+    ],
+    "access": "CC BY-NC-SA 4.0; online consultation; follow relevant chapter; no bundled redistribution"
+  },
+  {
+    "id": "openintro-ims",
+    "title": "Introduction to Modern Statistics, Second Edition",
+    "author": "Mine Çetinkaya-Rundel; Johanna Hardin",
+    "url": "https://www.openintro.org/book/ims/",
+    "format": "index",
+    "topics": [
+      "statistics",
+      "estatística",
+      "regression",
+      "regressão",
+      "sampling",
+      "amostragem",
+      "power",
+      "poder estatístico",
+      "bootstrap",
+      "inference",
+      "logistic",
+      "hypothesis",
+      "confidence interval"
+    ],
+    "access": "publisher resource index; follow actual relevant book chapter; rights per resource",
+    "rights_url": "https://www.openintro.org/license/"
+  },
+  {
+    "id": "hernan-robins",
+    "title": "Causal Inference: What If",
+    "author": "Miguel A. Hernán; James M. Robins",
+    "url": "https://miguelhernan.org/whatifbook",
+    "format": "index",
+    "topics": [
+      "causal inference",
+      "inferência causal",
+      "confounding",
+      "longitudinal",
+      "time varying",
+      "missing data",
+      "selection bias",
+      "g methods"
+    ],
+    "access": "author site; follow relevant edition PDF; no redistribution inferred"
+  },
+  {
+    "id": "nhs-handbook",
+    "title": "Causal Inference for Intervention & Service Evaluations: A Practical Handbook",
+    "author": "NHS England handbook contributors",
+    "url": "https://nhsengland.github.io/causal-handbook/",
+    "format": "index",
+    "topics": [
+      "causal inference",
+      "inferência causal",
+      "impact evaluation",
+      "rdd",
+      "iv",
+      "synthetic control",
+      "controle sintético",
+      "did",
+      "matching",
+      "interrupted time series"
+    ],
+    "access": "institutional original handbook; follow actual method chapter; no redistribution inferred"
+  },
+  {
+    "id": "nhs-assumptions",
+    "title": "Causal Inference for Intervention & Service Evaluations — Common Assumptions",
+    "author": "NHS England handbook contributors",
+    "url": "https://nhsengland.github.io/causal-handbook/01-03-assumptions.html",
+    "format": "html",
+    "topics": [
+      "assumptions",
+      "pressupostos",
+      "causal inference",
+      "inferência causal",
+      "confounding",
+      "identification"
+    ],
+    "access": "institutional original chapter; consultation only; no redistribution inferred"
+  },
+  {
+    "id": "wb-impact-oxford-copy",
+    "title": "Impact Evaluation in Practice, Second Edition (2016), Oxford GO Lab hosted copy",
+    "author": "Paul J. Gertler; Sebastian Martinez; Patrick Premand; Laura B. Rawlings; Christel M. J. Vermeersch",
+    "url": "https://golab.bsg.ox.ac.uk/documents/World_Bank_Eval.pdf",
+    "format": "pdf",
+    "topics": [
+      "difference in differences",
+      "did",
+      "regression discontinuity",
+      "rdd",
+      "instrumental variables",
+      "power",
+      "sample",
+      "impact evaluation"
+    ],
+    "access": "CC BY 3.0 IGO as stated on PDF page 6; third-party components excepted; no redistribution in candidate",
+    "rights_url": "https://golab.bsg.ox.ac.uk/documents/World_Bank_Eval.pdf"
+  }
+]

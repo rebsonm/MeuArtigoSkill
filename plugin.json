@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "meu-artigo",
-  "version": "1.0.0-rc.5.1",
-  "description": "Experimental research workflow plugin with human-controlled scientific decisions, evidence traceability and methodological guidance.",
+  "version": "1.0.0-rc.6.1",
+  "description": "Experimental research workflow plugin with low-friction interaction, human scientific governance and quantitative original-source retrieval.",
   "author": {
     "name": "Rebson de Morais Mendes"
   },
@@ -19,7 +19,7 @@
         "capabilities": [
           "Interactive"
         ],
-        "defaultPrompt": "Use Meu Artigo to orient my research. Verify accessible tools and canonical storage, distinguish [L]/[I]/[P], present A/B/C/D choices with pros and cons when appropriate, and preserve all seven gates pending until actual individual researcher review.",
+        "defaultPrompt": "Ative Meu Artigo. Verifique o workspace canônico, execute o maior bloco autorizado viável, preserve os sete gates científicos sob decisão humana e apresente decisões de triagem com contexto e justificativa por registro.",
         "logo": "./assets/rc4-logo.png",
         "composerIcon": "./assets/rc4-logo.png"
       }

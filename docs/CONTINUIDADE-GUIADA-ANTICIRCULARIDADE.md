@@ -1,5 +1,7 @@
 # Guided research continuation and anti-loop evidence signal
 
+**RC.6.1 candidate operational refinement:** verify the canonical checkpoint and execute the largest authorized feasible block. Native Continue is conditional on actual host support; it must never approve a scientific gate. See [RC.6 operational contract](../references/rc6-operational-contract.md).
+
 **Status:** Read-only development candidate stacked on earlier methodology
 consistency proposals. This is neither a published release nor part of the
 scientifically frozen historical reference `v0.9.0-beta.6`.

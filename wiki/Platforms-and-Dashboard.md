@@ -1,5 +1,7 @@
 # Platforms and project overview
 
+**RC.6.1 candidate:** native Continue and contextual screening controls depend on actual host support. Use a clear textual fallback; never display simulated evidence or fake interactive controls.
+
 Meu Artigo is a **ChatGPT plugin** with an internal scientific Skill; use the same personal installation in normal chat or Work when available. The features available beyond that depend on the product and your account.
 
 ## Where can I use it?

@@ -1,0 +1,11 @@
+﻿Dimensão original;Indicador adaptado;Registro;Jornada exemplo;Baseline;Candidato;Evidência
+Busca;Consultas e comandos para localizar projeto/checkpoint;Contagem + evidência;Retomar projeto existente;NOT_RUN;NOT_RUN;
+Compreensão;Clareza sobre objetivo, estado, requisito e próxima ação;Presente/parcial/ausente + evidência;Primeiro uso e deliberação;NOT_RUN;NOT_RUN;
+Exigências procedimentais;Ações humanas obrigatórias, confirmações, cliques e mensagens;"Contagem por tipo; separar informativas";Fechar gate;NOT_RUN;NOT_RUN;
+Exigências documentais;Arquivos e operações manuais exigidos do pesquisador;Contagem + tipo e origem;Criar e exportar projeto;NOT_RUN;NOT_RUN;
+Redundância informacional;Repetição de informação, documento ou decisão já disponível;Contagem + item repetido;Retomada em nova conversa;NOT_RUN;NOT_RUN;
+Fragmentação e transições;Mudanças de chat, sistema e canal para concluir tarefa;Contagem de ambientes e transições;Pesquisa bibliográfica;NOT_RUN;NOT_RUN;
+Autenticação;Eventos de login, autorização, reautenticação;Contagem + tipo, sem registrar segredos;Falha de conexão;NOT_RUN;NOT_RUN;
+Acompanhamento;Estado verificável, pendência e próxima ação;Presente/parcial/ausente + evidência;Pausa e fechamento de gate;NOT_RUN;NOT_RUN;
+Correção e recuperação;Ações necessárias após falha, perda ou conflito;Contagem + estado de recuperação;Falha parcial de gravação;NOT_RUN;NOT_RUN;
+Suporte e continuidade;Ajuda contextual, fallback, ruptura e ações externas;Descrição e estado funcional;Host sem controle interativo ou ferramenta;NOT_RUN;NOT_RUN;

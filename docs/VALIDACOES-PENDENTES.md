@@ -1,5 +1,7 @@
 # What Meu Artigo has not yet been proven to do
 
+**RC.6.1 evidence:** 37 synthetic unit tests passed (27 + 10), 18 real acceptance journeys not run; native per-record screening, Continue, authorized Drive writes, full text retrieval, migration and comparative friction/quality results remain unverified.
+
 Meu Artigo is an **experimental public beta**. Passing software checks does not mean that a study produced with it is scientifically correct, that all references are reliable or that it works equally well for all disciplines and platforms.
 
 ## Current evidence and limits

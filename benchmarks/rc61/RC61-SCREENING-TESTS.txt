@@ -1,0 +1,15 @@
+test_contextual (test_rc61_screening.Screening.test_contextual) ... ok
+test_detached (test_rc61_screening.Screening.test_detached) ... ok
+test_duplicate (test_rc61_screening.Screening.test_duplicate) ... ok
+test_evidence_scope (test_rc61_screening.Screening.test_evidence_scope) ... ok
+test_missing_description (test_rc61_screening.Screening.test_missing_description) ... ok
+test_missing_recommendation_reason (test_rc61_screening.Screening.test_missing_recommendation_reason) ... ok
+test_name_only (test_rc61_screening.Screening.test_name_only) ... ok
+test_no_preselection (test_rc61_screening.Screening.test_no_preselection) ... ok
+test_no_rationale_field (test_rc61_screening.Screening.test_no_rationale_field) ... ok
+test_two_cards (test_rc61_screening.Screening.test_two_cards) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK

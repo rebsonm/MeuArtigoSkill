@@ -1,0 +1,16 @@
+{
+  "title": "Meu Artigo — AI-Assisted Scientific Research Workflow and Governance Tool",
+  "version": "1.0.0-rc.6.1",
+  "creators": [
+    {
+      "name": "Mendes, Rebson de Morais"
+    }
+  ],
+  "license": "Apache-2.0",
+  "status": "UNPUBLISHED_CANDIDATE",
+  "description": "Experimental plugin-only candidate with verified workspace continuity, contextual screening, human-controlled scientific gates and quantitative original-source retrieval. 37 synthetic local tests passed; real host acceptance and independent scientific validation remain pending. No public release or DOI is claimed.",
+  "repository": "https://github.com/rebsonm/MeuArtigoSkill",
+  "historical_rc51_doi": "10.5281/zenodo.24516640",
+  "publication_date": null,
+  "doi": null
+}

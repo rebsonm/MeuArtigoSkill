@@ -1,5 +1,7 @@
 # Start here — Meu Artigo
 
+**RC.6.1 candidate workflow:** establish the verified workspace or an explicit blocker by the third substantive response; resume from stored state, proceed in meaningful blocks, and keep scientific decisions with the researcher. See [candidate notes](NOTAS-DA-VERSAO-1.0.0-rc.6.1.md).
+
 **Current published release:** [RC.5.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.5.1) (November 24, 2026). Follow the [quick Plugin Creator installation guide](INSTALLATION.md) for a personal copy or update. RC.5.1 adds detailed AI execution identity, tool routing and flexible authorized storage. Private installation was confirmed in the maintainer's account; cross-host functional tests remain pending. Zenodo version DOI (provided by the maintainer): [10.5281/zenodo.24516640](https://doi.org/10.5281/zenodo.24516640).
 
 

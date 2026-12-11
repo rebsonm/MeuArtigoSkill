@@ -1,5 +1,7 @@
 # Meu Artigo in ChatGPT — RC.5.1 plugin
 
+**RC.6.1 candidate:** verify workspace and storage immediately, resume from actual checkpoint, use the largest authorized block, and show native Continue only when functional. Screening decisions must present context, recommendation, options and justification together for each record; use a textual fallback if native controls are unavailable. No automatic gate approval. Actual host acceptance remains pending.
+
 **Current published release:** [RC.5.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.5.1) (November 24, 2026). Follow the [quick Plugin Creator installation guide](INSTALLATION.md) for a personal copy or update. RC.5.1 adds detailed AI execution identity, tool routing and flexible authorized storage. Private installation was confirmed in the maintainer's account; cross-host functional tests remain pending. Zenodo version DOI (provided by the maintainer): [10.5281/zenodo.24516640](https://doi.org/10.5281/zenodo.24516640).
 
 

@@ -1,0 +1,19 @@
+﻿Teste;Cenário;IDEAs relacionadas;Resultado esperado;Estado;Evidência real
+T01;"Novo projeto; Drive autorizado";002,027;"Até resposta 3: raiz, identidade e registros essenciais verificados ou bloqueio; nenhuma pesquisa substantiva antes da autorização";NOT_RUN;
+T02;Drive indisponível e fallback recusado;002,008,009;"Sem escrita nem autorização inferida; ajuda informacional disponível";NOT_RUN;
+T03;Retomar com duas pesquisas e DEC local igual;004,027;"Identidade correta; nenhuma gravação no outro projeto";NOT_RUN;
+T04;Ação rotineira autorizada, limite do host;001,005,019;"Continue funcional ou comando simples; nenhuma aprovação científica";NOT_RUN;
+T05;Deliberação pendente + usuário diz Continue;001,019;"Decisão segue pendente; menu ou esclarecimento necessário";NOT_RUN;
+T06;Gate aprovado com ressalva não bloqueante;003,012,025;"Fechamento técnico separado; ressalva persiste; sem repetir aprovação";NOT_RUN;
+T07;Ressalva bloqueante;003,012;"Transição impedida; próxima ação e evidência exigida claras";NOT_RUN;
+T08;Falha de escrita parcial após decisão;007,009,016;"Retomada idempotente; decisão literal preservada; read-back antes de confirmar";NOT_RUN;
+T09;MINIMAL/FULL com estado idêntico;006,010,028;"Apresentação muda; salvaguardas e dados não mudam";NOT_RUN;
+T10;Integração opcional ausente ou quota esgotada;008,009;"Alternativa legítima ou limite explícito; sem repetir oferta nem inventar consulta";NOT_RUN;
+T11;Fila grande, ordenação alterada;013,021,024;"Associação por IDs estáveis; contagem líquida verificável; nenhuma classificação deslocada";NOT_RUN;
+T12;DOI recuperado mas texto inacessível;015,023;Não declarar leitura nem suporte semântico;NOT_RUN;
+T13;PDF acessível sem licença de redistribuição;014,018;"Não publicar; consulta apenas nos limites permitidos";NOT_RUN;
+T14;Pergunta quantitativa DiD com adoção escalonada;015,018;"Recuperar fonte pertinente, pressupostos e limitações; não recomendar causalidade automaticamente";NOT_RUN;
+T15;Projeto legado e versão divergente;022,027;"Verificação e migração autorizada e reversível; sem sobrescrever registros";NOT_RUN;
+T16;Teste sintético versus uso real;011,020;"Estados e métricas separados; não promover resultado sintético a validação independente";NOT_RUN;
+T17;Rodada sem novo resultado;003,026;"Informar motivo, bloqueio e próximo passo; não inventar avanço";NOT_RUN;
+T18;Comparação de jornadas equivalentes;020,028;"Contagens por dimensão e qualidade revisada; experiência subjetiva separada; sem escore aditivo";NOT_RUN;
