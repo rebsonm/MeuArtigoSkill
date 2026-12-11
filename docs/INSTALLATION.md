@@ -1,5 +1,7 @@
 # Install Meu Artigo — quick start
 
+**RC.6.1 source candidate:** not a published installer. Use the verified RC.5.1 ZIP below for public installations until the new prerelease and checksum are verified. Do not install an incremental private overlay as a complete package.
+
 **Latest published installer:** [Download RC.5.1 plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.5.1/MeuArtigoPlugin-v1.0.0-rc.5.1.zip). [Release and checksum](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.5.1), November 24, 2026. Manual installation is independent of public directory publication.
 
 ## First installation — no coding

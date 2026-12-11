@@ -1,5 +1,7 @@
 # Before you start: a short research checklist
 
+**RC.6.1 candidate first-use checks:** confirm project identity and authorized storage, read the actual continuity state, inspect the next substantive action, and verify any real tool/host controls. Never equate installation with permission or verified behavior.
+
 You do not need to complete every item at once. Use this list to understand what Meu Artigo will help you check throughout a project.
 
 - [ ] I know what question or practical problem I want to investigate, even if it is still preliminary.
