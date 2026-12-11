@@ -1,8 +1,8 @@
 # Meu Artigo — research support for scientific articles
 
-**RC.6.1 source candidate:** includes RC.6 continuity and the contextual screening hotfix. 37 local synthetic tests passed; public installer and real host validation pending.
+**RC.6.1:** includes RC.6 continuity and contextual screening. Full release audit and public installer verified; real host validation pending.
 
-**Current published experimental release: [v1.0.0-rc.5.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.5.1) (2026-11-24 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.5.1/MeuArtigoPlugin-v1.0.0-rc.5.1.zip) and checksum are attached. RC.3 and earlier Skill packages are historical; RC.4 began plugin-only distribution. Zenodo version DOI (provided by the maintainer): [10.5281/zenodo.24516640](https://doi.org/10.5281/zenodo.24516640).
+**Current published experimental release: [v1.0.0-rc.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (2026-12-11 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.6.1/MeuArtigoPlugin-v1.0.0-rc.6.1.zip) and checksum verified. RC.5.1 remains historical with its own DOI. RC.6.1 Zenodo DOI: [10.5281/zenodo.25075375](https://doi.org/10.5281/zenodo.25075375); archive-source parity remains unverified.
 
 
 Meu Artigo is an **experimental ChatGPT plugin** that helps researchers organize a question, consider suitable methods, review real sources, document scientific choices and develop an article. The researcher retains authority over decisions and conclusions.
@@ -27,7 +27,7 @@ You can ask in your own language. The language of your final paper may be determ
 
 ## Published version
 
-**Current published experimental release: [v1.0.0-rc.5.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.5.1) (2026-11-24 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.5.1/MeuArtigoPlugin-v1.0.0-rc.5.1.zip) and checksum are attached. RC.3 and earlier Skill packages are historical; RC.4 began plugin-only distribution. Zenodo version DOI (provided by the maintainer): [10.5281/zenodo.24516640](https://doi.org/10.5281/zenodo.24516640).
+**Current published experimental release: [v1.0.0-rc.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (2026-12-11 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.6.1/MeuArtigoPlugin-v1.0.0-rc.6.1.zip) and checksum verified. RC.5.1 remains historical with its own DOI. RC.6.1 Zenodo DOI: [10.5281/zenodo.25075375](https://doi.org/10.5281/zenodo.25075375); archive-source parity remains unverified.
 
 Meu Artigo does not automatically connect Drive, academic databases or other accounts. Its research support has not been independently scientifically validated.
 

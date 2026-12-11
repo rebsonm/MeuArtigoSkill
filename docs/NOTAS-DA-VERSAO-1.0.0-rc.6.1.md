@@ -1,6 +1,6 @@
-# Meu Artigo 1.0.0-rc.6.1 — experimental plugin-only candidate
+# Meu Artigo 1.0.0-rc.6.1 — experimental plugin-only prerelease
 
-Not published. Not a stable release. Integrates the RC.6 operational overlay and RC.6.1 contextual-screening correction over the public RC.5.1 source. The existing public RAG, earlier release tags, research project data and seven human-reviewed scientific gates remain intact.
+Published on 2026-12-11 UTC. [GitHub release](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1). Not a stable release. Integrates the RC.6 operational overlay and RC.6.1 contextual-screening correction over the public RC.5.1 source. The existing public RAG, earlier release tags, research project data and seven human-reviewed scientific gates remain intact.
 
 ## Changes
 
@@ -11,4 +11,4 @@ Not published. Not a stable release. Integrates the RC.6 operational overlay and
 
 ## Verification and limits
 
-The two local test suites passed 37 synthetic tests (27 RC.6 and 10 RC.6.1) on 10 December 2026, local time. Eighteen real acceptance journeys remain NOT_RUN; actual native rendering, Drive synchronization, retrieval, full regression, migration and independent scientific validation are not established. Two local retrieval attempts failed DNS. See [operational contract](../references/rc6-operational-contract.md), [screening](../references/rc61-contextual-screening.md) and [quantitative routing](../references/rc6-quantitative-retrieval.md). The published installation remains RC.5.1 until an audited GitHub prerelease with a verified plugin ZIP exists. No prior DOI is reused.
+The two local test suites passed 37 synthetic tests (27 RC.6 and 10 RC.6.1) on 10 December 2026, local time. Eighteen real acceptance journeys remain NOT_RUN; actual native rendering, Drive synchronization, retrieval, migration and independent scientific validation are not established. Two local retrieval attempts failed DNS. See [operational contract](../references/rc6-operational-contract.md), [screening](../references/rc61-contextual-screening.md) and [quantitative routing](../references/rc6-quantitative-retrieval.md). The full release audit passed (1,118 tests in the main suite, two skipped), and the official plugin ZIP and checksum were verified. RC.5.1 remains historical. No prior DOI is reused.

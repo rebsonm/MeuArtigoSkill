@@ -6,6 +6,8 @@ authors:
   - family-names: "Mendes"
     given-names: "Rebson de Morais"
 version: "1.0.0-rc.6.1"
+date-released: "2026-12-11"
+doi: "10.5281/zenodo.25075375"
 repository-code: "https://github.com/rebsonm/MeuArtigoSkill"
 url: "https://github.com/rebsonm/MeuArtigoSkill"
 license: "Apache-2.0"
@@ -13,9 +15,10 @@ abstract: >-
   Meu Artigo is an experimental ChatGPT plugin incorporating a scientific-research
   workflow skill for evidence-grounded article preparation, methodological guidance,
   researcher-controlled scientific gates, and provenance-aware research governance.
-  This is an unpublished experimental release candidate; independent scientific validation,
+  This is a published experimental prerelease; independent scientific validation,
   host-wide user interface consistency and external tool access are not certified.
 
 # Historical published RC.5.1 (DOI 10.5281/zenodo.24516640 applies to that version only): https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.5.1
-# No RC.6.1 DOI or release date is claimed before publication.
+# Published RC.6.1: https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1
+# Zenodo record verified: https://zenodo.org/records/25075375. Record version label v6; description identifies RC.6.1. Archive byte parity not verified.
 # Historical RC.4: https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.4

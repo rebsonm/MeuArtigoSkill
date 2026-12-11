@@ -35,9 +35,9 @@ class PluginCandidateAndPublishedHistoryTests(unittest.TestCase):
                      "docs/COMECE-AQUI.md","docs/COMPATIBILIDADE-PLATAFORMAS.md"):
             text=(ROOT / path).read_text(encoding="utf-8")
             self.assertIn("plugin", text.lower())
-            self.assertIn("rc.5.1", text.lower())
+            self.assertIn("rc.6.1", text.lower())
             self.assertNotIn("/releases/download/v1.0.0-rc.4/MeuArtigoSkill-", text)
-            self.assertIn("1.0.0-rc.5.1", text)
+            self.assertIn("1.0.0-rc.6.1", text)
         self.assertFalse((ROOT / "assets/rc4-logo.png").exists() and
                          (ROOT / "VERSION").read_text().strip() != CANDIDATE)
 

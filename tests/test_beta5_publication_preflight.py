@@ -16,7 +16,7 @@ class Beta5PublicationHistoryTests(unittest.TestCase):
 
     def test_historical_beta_and_current_candidate_distinction(self):
         official=(ROOT/"OFFICIAL_PLUGIN_RELEASE").read_text().strip()
-        self.assertEqual(official,"1.0.0-rc.5.1")
+        self.assertEqual(official,"1.0.0-rc.6.1")
         self.assertEqual(audit_published_source_metadata(ROOT) if self.version==official else audit_candidate_metadata(ROOT),[])
         self.assertIn("experimental",self.readme.lower())
         self.assertIn("pre-release",self.notes.lower())

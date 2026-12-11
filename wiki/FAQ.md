@@ -1,8 +1,8 @@
 # Questions and troubleshooting
 
-**What is changing in RC.6.1?** Verified workspace and checkpoint continuity, fewer redundant interruptions, per-record contextual screening decisions and bounded quantitative original-source retrieval. Host capabilities are verified separately.
+**What changed in RC.6.1?** Verified workspace and checkpoint continuity, fewer redundant interruptions, per-record contextual screening decisions and bounded quantitative original-source retrieval. Host capabilities are verified separately.
 
-**Current published experimental release: [v1.0.0-rc.5.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.5.1) (2026-11-24 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.5.1/MeuArtigoPlugin-v1.0.0-rc.5.1.zip) and checksum are attached. RC.3 and earlier Skill packages are historical; RC.4 began plugin-only distribution. Zenodo version DOI (provided by the maintainer): [10.5281/zenodo.24516640](https://doi.org/10.5281/zenodo.24516640).
+**Current published experimental release: [v1.0.0-rc.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (2026-12-11 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.6.1/MeuArtigoPlugin-v1.0.0-rc.6.1.zip) and checksum verified. RC.5.1 remains historical with its own DOI. RC.6.1 Zenodo DOI: [10.5281/zenodo.25075375](https://doi.org/10.5281/zenodo.25075375); archive-source parity remains unverified.
 
 
 ### Do I need to know how to code?
@@ -11,7 +11,7 @@ No. An eligible ChatGPT account can create a personal plugin directly from the p
 
 ### Which version is available?
 
-Download the [RC.5.1 plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.5.1/MeuArtigoPlugin-v1.0.0-rc.5.1.zip) and checksum, not a source archive or PDF package. See [[Installation]].
+Download the [RC.6.1 plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.6.1/MeuArtigoPlugin-v1.0.0-rc.6.1.zip) and checksum, not a source archive or PDF package. See [[Installation]].
 
 ### Can Meu Artigo choose my methodology?
 

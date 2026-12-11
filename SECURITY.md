@@ -1,12 +1,12 @@
 # Security policy — Meu Artigo
 
-**RC.6.1 candidate:** report the exact source or installed version. Candidate validation does not imply a published installer or functional host verification. Never include private research data, credentials or restricted documents in reports.
+**RC.6.1:** report the exact source or installed version. Publication does not imply functional host verification. Never include private research data, credentials or restricted documents in reports.
 
-**Current published experimental release: [v1.0.0-rc.5.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.5.1) (2026-11-24 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.5.1/MeuArtigoPlugin-v1.0.0-rc.5.1.zip) and checksum are attached. RC.3 and earlier Skill packages are historical; RC.4 began plugin-only distribution. Zenodo version DOI (provided by the maintainer): [10.5281/zenodo.24516640](https://doi.org/10.5281/zenodo.24516640).
+**Current published experimental release: [v1.0.0-rc.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (2026-12-11 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.6.1/MeuArtigoPlugin-v1.0.0-rc.6.1.zip) and checksum are attached. RC.5.1 remains historical with its own DOI. RC.3 and earlier Skill packages are historical; distribution is plugin-only. RC.6.1 Zenodo DOI: [10.5281/zenodo.25075375](https://doi.org/10.5281/zenodo.25075375); archive-source parity remains unverified.
 
 
 
-> **Current published experimental release: [v1.0.0-rc.5.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.5.1) (2026-11-24 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.5.1/MeuArtigoPlugin-v1.0.0-rc.5.1.zip) and checksum are attached. RC.3 and earlier Skill packages are historical; RC.4 began plugin-only distribution. Zenodo version DOI (provided by the maintainer): [10.5281/zenodo.24516640](https://doi.org/10.5281/zenodo.24516640).
+> **Current published experimental release: [v1.0.0-rc.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (2026-12-11 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.6.1/MeuArtigoPlugin-v1.0.0-rc.6.1.zip) and checksum are attached. RC.5.1 remains historical with its own DOI. RC.3 and earlier Skill packages are historical; distribution is plugin-only. RC.6.1 Zenodo DOI: [10.5281/zenodo.25075375](https://doi.org/10.5281/zenodo.25075375); archive-source parity remains unverified.
 
 
 ## Scope
@@ -56,7 +56,7 @@ and [secure export](docs/EXPORTACAO-SEGURA.md).
 ## Version coverage
 
 This policy covers historical `0.8.x-beta` and `0.9.x-beta` releases, the published experimental `v1.0.0-rc.1` prerelease, and subsequent development candidates unless superseded.
-Current experimental public recommendation: `v1.0.0-rc.5.1`. Historical releases remain available; no support or backport commitment is implied.
+Current experimental public recommendation: `v1.0.0-rc.6.1`. Historical releases remain available; no support or backport commitment is implied.
 No support obligation or backport commitment is implied.
 Check [CHANGELOG.md](CHANGELOG.md).
 
