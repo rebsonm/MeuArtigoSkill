@@ -1,0 +1,29 @@
+﻿ID;Proposta;Onda;Dimensão adaptada;Prioridade sugerida;Critério de aceite;Estado
+IDEA-001;Botão Continuar;A;Procedimentais;Alta;"Botão funcional no host quando disponível; alternativa textual de um único comando; não decide gate.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-002;Workspace até terceira interação;A;"Busca; procedimentais";Crítica;"Até a terceira resposta: raiz e identidade verificadas ou bloqueio explícito; sem avanço substantivo sem armazenamento autorizado.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-003;Convergência e fechamento de gates;A;"Procedimentais; acompanhamento";Crítica;"Checklist por rota; decisão autoral separada do fechamento técnico; ressalvas persistentes; nenhuma aprovação automática.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-004;Retomada pelo checkpoint;A;"Busca; recuperação";Crítica;"Ler continuidade e matriz reais, reconciliar e retomar próxima ação; sem repetir perguntas já respondidas.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-005;Redução de fragmentação;A;Procedimentais;Alta;"Executar bloco máximo viável autorizado; justificar interrupção e resultado líquido.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-006;Painel de situação;A;"Acompanhamento; compreensão";Alta;"Mostrar etapa, entrega, bloqueio e próxima ação, derivados de estado verificado; detalhes técnicos sob demanda.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-007;Sincronização verificável;A;Correção e recuperação;Crítica;"Read-back dos registros críticos, identidade e consistência; distinguir parcial, verificado e não sincronizado.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-008;Diagnóstico de ferramentas;A;"Autenticação; suporte";Alta;"Verificar capacidades essenciais; oferecer integração relevante uma vez; não bloquear por fornecedor opcional.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-009;Recuperação de falhas;A;Correção e recuperação;Alta;"Retomada idempotente após falha parcial; não perder decisão nem repetir escrita já confirmada.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-010;Modos mínimo e completo;A;Compreensão;Média;"Reutilizar MINIMAL/FULL existentes; preservar dados e exigir escolha genuína para mudança em legado.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-011;Validação independente;A;Acompanhamento;Crítica;"Distinguir estático, sintético, execução real e revisão independente; sem promover evidência por declaração do agente.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-012;Pendências científicas;A;Acompanhamento;Alta;"Ressalvas bloqueantes e não bloqueantes identificadas com critérios e evidências; não desaparecem ao fechar gate.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-013;Escala bibliográfica;B;"Procedimentais; fragmentação";Alta;Filas persistentes, lote adaptativo, contagem deduplicada, revisão humana preservada.;CANDIDATA_NAO_IMPLEMENTADA
+IDEA-014;Licenças e direitos;B;Documentais;Alta;"Licença e permissão verificadas por documento; impedir publicação indevida; acesso não equivale a redistribuição.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-015;Validação semântica;B;Compreensão;Crítica;"Afirmativa com trecho, localização e avaliação de suporte; DOI ou similaridade não equivalem a suporte.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-016;Recuperação de decisões;A;"Redundância; recuperação";Crítica;Preservar decisão literal e reconciliar pendências sem sobrescrita ou confirmação repetida.;CANDIDATA_NAO_IMPLEMENTADA
+IDEA-017;Fichamentos Cornell;X;Não aplicável;Suspensa;"Excluir da atualização; nenhuma migração de cards.";SUSPENSA
+IDEA-018;Literatura quantitativa na RAG;B;"Busca; compreensão";Crítica;"Auditar fontes existentes e incorporar literatura consultável com direitos e proveniência; não criar cards como substituto.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-019;Intervenção humana proporcional;A;Procedimentais;Crítica;"Deliberação humana nas decisões consequenciais; agrupar decisões relacionadas sem aprovação implícita.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-020;Indicadores de eficiência;C;Acompanhamento;Alta;"Medir ações, esforço, tempo, retrabalho e qualidade por tarefa; sem escore agregado.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-021;Lotes adaptativos;B;Procedimentais;Alta;"Meta por capacidade e custo; checkpoint real; distinguir tentado, processado, resolvido e bloqueado.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-022;Compatibilidade entre versões;A;Correção e recuperação;Crítica;"Identificar versões e preservar esquema; migração explícita, testada e reversível, sem alterar legado silenciosamente.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-023;Consulta versus evidência;B;"Compreensão; acompanhamento";Crítica;Contagens distintas por unidade: buscas, candidatos, resumos, textos lidos e evidências.;CANDIDATA_NAO_IMPLEMENTADA
+IDEA-024;Integridade das filas;B;Correção e recuperação;Crítica;"Associar por identificador estável e identidade de projeto; testar reordenação, duplicatas e registros órfãos.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-025;Decisões e entregáveis;A;Acompanhamento;Alta;"Decisão vinculada à alteração ou dependência explícita; diferenciar deliberado, implementado e verificado.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-026;Sobrecarga documental;A;"Documentais; procedimentais";Alta;"Usar registros existentes; nenhuma nova rodada sem objetivo ou ganho justificável; sem remover evidência necessária.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-027;Identidade do projeto;A;"Fragmentação; recuperação";Crítica;"Validar identidade persistente do projeto antes da escrita; nenhuma mistura de DEC/TRACE entre projetos.";CANDIDATA_NAO_IMPLEMENTADA
+IDEA-028;Fricção digital transversal;C;Todas as dez dimensões;Crítica;"Comparar jornadas normais e excepcionais; preservar qualidade e governança; medir experiência subjetiva separadamente.";CANDIDATA_NAO_IMPLEMENTADA

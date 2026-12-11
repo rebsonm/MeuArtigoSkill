@@ -1,0 +1,43 @@
+{
+  "scope": "ORIGINAL_SOURCE_ROUTE_NOT_VALIDATED_RAG",
+  "results": [
+    {
+      "id": "callaway-santanna",
+      "title": "Difference-in-Differences with Multiple Time Periods",
+      "author": "Brantly Callaway; Pedro H. C. Sant'Anna",
+      "url": "https://psantanna.com/files/Callaway_SantAnna_2020.pdf",
+      "format": "pdf",
+      "topics": [
+        "did",
+        "difference in differences",
+        "diferenças em diferenças",
+        "staggered",
+        "multiple periods",
+        "group time att",
+        "parallel trends"
+      ],
+      "access": "author-hosted manuscript; consultation only; redistribution not established",
+      "status": "UNAVAILABLE_OR_FAILED",
+      "semantic_support": "NOT_ASSESSED",
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "id": "did-synthesis",
+      "title": "What's Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature",
+      "author": "Jonathan Roth; Pedro H. C. Sant'Anna; Alyssa Bilinski; John Poe",
+      "url": "https://arxiv.org/abs/2201.01194",
+      "format": "abstract",
+      "topics": [
+        "did",
+        "staggered",
+        "parallel trends",
+        "robustness",
+        "inference"
+      ],
+      "access": "public abstract; follow original manuscript after access verification",
+      "status": "UNAVAILABLE_OR_FAILED",
+      "semantic_support": "NOT_ASSESSED",
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    }
+  ]
+}

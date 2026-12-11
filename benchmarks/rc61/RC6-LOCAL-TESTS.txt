@@ -1,0 +1,32 @@
+test_01_workspace (__main__.Tests.test_01_workspace) ... ok
+test_02_no_auth (__main__.Tests.test_02_no_auth) ... ok
+test_03_cross_project (__main__.Tests.test_03_cross_project) ... ok
+test_04_continue (__main__.Tests.test_04_continue) ... ok
+test_05_pending_choice (__main__.Tests.test_05_pending_choice) ... ok
+test_06_nonblocking (__main__.Tests.test_06_nonblocking) ... ok
+test_07_blocking (__main__.Tests.test_07_blocking) ... ok
+test_08_partial_sync (__main__.Tests.test_08_partial_sync) ... ok
+test_09_modes (__main__.Tests.test_09_modes) ... ok
+test_10_optional_tools (__main__.Tests.test_10_optional_tools) ... ok
+test_11_queue (__main__.Tests.test_11_queue) ... ok
+test_12_doi_not_read (__main__.Tests.test_12_doi_not_read) ... ok
+test_13_rights (__main__.Tests.test_13_rights) ... ok
+test_14_quant_retrieval_synthetic (__main__.Tests.test_14_quant_retrieval_synthetic) ... ok
+test_15_legacy_schema (__main__.Tests.test_15_legacy_schema) ... ok
+test_16_independence (__main__.Tests.test_16_independence) ... ok
+test_17_zero_gain (__main__.Tests.test_17_zero_gain) ... ok
+test_18_compare (__main__.Tests.test_18_compare) ... ok
+test_19_no_auto_gate (__main__.Tests.test_19_no_auto_gate) ... ok
+test_20_decision_unchanged (__main__.Tests.test_20_decision_unchanged) ... ok
+test_21_decision_recovery (__main__.Tests.test_21_decision_recovery) ... ok
+test_22_semantic (__main__.Tests.test_22_semantic) ... ok
+test_23_no_fake_tool (__main__.Tests.test_23_no_fake_tool) ... ok
+test_24_no_micro_pause (__main__.Tests.test_24_no_micro_pause) ... ok
+test_25_retrieval_failed (__main__.Tests.test_25_retrieval_failed) ... ok
+test_26_deliverable (__main__.Tests.test_26_deliverable) ... ok
+test_27_no_invented_counts (__main__.Tests.test_27_no_invented_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.006s
+
+OK
