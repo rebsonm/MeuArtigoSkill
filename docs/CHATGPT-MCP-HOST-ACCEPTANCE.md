@@ -1,5 +1,7 @@
 # Host acceptance: Meu Artigo Skill + available MCP tools
 
+**RC.6.1:** 37 synthetic tests passed; 18 real acceptance journeys remain NOT_RUN. Test actual per-record native screening, Continue, storage/read-back, source retrieval and partial decisions in an authorized host.
+
 **Observation date:** 2026-10-15
 **Purpose:** Differentiate an installed Skill coordinating an existing connected
 tool from a custom Meu Artigo MCP server or MCP Apps widget deployment.

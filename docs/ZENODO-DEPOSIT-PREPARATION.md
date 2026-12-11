@@ -1,5 +1,7 @@
 # Historical RC.3 deposit preparation — archived procedure
 
+**RC.6.1:** source candidate only; use a new version-specific record only after actual publication and archive parity verification. Do not overwrite or inherit the RC.5.1 DOI.
+
 > Historical snapshot. For the current published RC.5.1 release and maintainer-provided Zenodo DOI and pending independent verification see [GitHub–Zenodo version parity](GITHUB-ZENODO-VERSION-PARITY.md). Do not create a duplicate manual deposit.
 
 **Status:** The maintainer provided a new Zenodo RC.2 software DOI,

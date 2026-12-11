@@ -1,5 +1,7 @@
 # Native visual dashboard in ChatGPT (Skill-only pilot)
 
+**RC.6.1 candidate:** dashboard counts derive from verified canonical records; no fabricated UI. Screening controls must keep evidence, recommendation, decision and justification together per record.
+
 The researcher can use **Meu Artigo as a Skill** and ask the assistant to
 display a visual research dashboard inside the chat. This does **not**
 require adopting a custom external application or hosting any server.
