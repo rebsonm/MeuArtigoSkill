@@ -1,6 +1,6 @@
 # Current release and candidate — verified status
 
-**Current published release: [RC.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (December 11, 2026 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.6.1/MeuArtigoPlugin-v1.0.0-rc.6.1.zip) and checksum verified. 1,118 tests in the main audit suite, two skipped; 18 real host journeys remain NOT_RUN. Zenodo DOI unverified.
+**Current published release: [RC.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (December 11, 2026 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.6.1/MeuArtigoPlugin-v1.0.0-rc.6.1.zip) and checksum verified. 1,118 tests in the main audit suite, two skipped; 18 real host journeys remain NOT_RUN. Zenodo DOI: [10.5281/zenodo.25075375](https://doi.org/10.5281/zenodo.25075375); record label v6, description identifies RC.6.1. Archive parity not verified.
 
 **Historical published release:** [RC.5.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.5.1) (November 24, 2026). Follow the [quick Plugin Creator installation guide](INSTALLATION.md) for a personal copy or update. RC.5.1 adds detailed AI execution identity, tool routing and flexible authorized storage. Private installation was confirmed in the maintainer's account; cross-host functional tests remain pending. Zenodo version DOI (provided by the maintainer): [10.5281/zenodo.24516640](https://doi.org/10.5281/zenodo.24516640).
 

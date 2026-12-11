@@ -7,10 +7,14 @@
     }
   ],
   "license": "Apache-2.0",
-  "status": "UNPUBLISHED_CANDIDATE",
-  "description": "Experimental plugin-only candidate with verified workspace continuity, contextual screening, human-controlled scientific gates and quantitative original-source retrieval. 37 synthetic local tests passed; real host acceptance and independent scientific validation remain pending. No public release or DOI is claimed.",
+  "status": "PUBLISHED_RECORD_OBSERVED",
+  "description": "Published experimental RC.6.1 plugin. Real host acceptance and independent scientific validation remain pending.",
   "repository": "https://github.com/rebsonm/MeuArtigoSkill",
   "historical_rc51_doi": "10.5281/zenodo.24516640",
-  "publication_date": null,
-  "doi": null
+  "publication_date": "2026-12-11",
+  "doi": "10.5281/zenodo.25075375",
+  "zenodo_record_url": "https://zenodo.org/records/25075375",
+  "zenodo_version_label": "v6",
+  "version_description": "1.0.0-rc.6.1",
+  "archive_parity": "NOT_VERIFIED"
 }
