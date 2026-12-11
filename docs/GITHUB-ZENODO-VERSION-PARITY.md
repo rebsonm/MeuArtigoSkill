@@ -1,6 +1,6 @@
 # GitHub–Zenodo source and release identity — plugin-only releases
 
-**RC.6.1 source candidate:** no verified public release, tag, ZIP or DOI yet. Preserve all historical version records and the RC.5.1 DOI; verify actual tag, source commit, checksum and archive parity before claiming RC.6.1 publication.
+**RC.6.1 PUBLISHED 2026-12-11 UTC:** [GitHub release](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1); exact audited source `ca62bb3aa6c27b9ff43b0a922e574fef400aafb8`; plugin SHA-256 `c64b77e1adc9a716906d8b6e01d5c00d8eca36c75172c46f842d649f680dd6e3`. Zenodo DOI and archive parity remain NOT_VERIFIED. Preserve all historical DOIs.
 
 ## Current verifiable history
 

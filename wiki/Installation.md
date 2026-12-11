@@ -1,8 +1,8 @@
 # Installing Meu Artigo
 
-**RC.6.1 is a source candidate, not yet a published ZIP.** Use the latest verified RC.5.1 download below. Do not treat source archives or incremental overlays as installable packages.
+**RC.6.1 is a published plugin-only prerelease.** Use the verified download below. Do not treat source archives or incremental overlays as installable packages.
 
-**Current published experimental release: [v1.0.0-rc.5.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.5.1) (2026-11-24 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.5.1/MeuArtigoPlugin-v1.0.0-rc.5.1.zip) and checksum are attached. RC.3 and earlier Skill packages are historical; RC.4 began plugin-only distribution. Zenodo version DOI (provided by the maintainer): [10.5281/zenodo.24516640](https://doi.org/10.5281/zenodo.24516640).
+**Current published experimental release: [v1.0.0-rc.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (2026-12-11 UTC).** [Plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.6.1/MeuArtigoPlugin-v1.0.0-rc.6.1.zip) and checksum verified. RC.5.1 remains historical with its own DOI. RC.6.1 Zenodo DOI not yet verified.
 
 ## First installation — no coding
 
@@ -12,7 +12,7 @@
 
    > Using Plugin Creator, create a new personal plugin directly from the attached Meu Artigo ZIP. Preserve all package contents and the declared version. Do not search the public directory or request access to the maintainer's private plugin. Return my own plugin link and the installed version only after confirming creation.
 
-4. Open the returned link, activate your independent copy and verify its installed version. The maintainer reported success with an independent RC.4 account using this approach; success in every account, plan and RC.5.1 host is not established.
+4. Open the returned link, activate your independent copy and verify its installed version. The maintainer reported success with an independent RC.4 account using this approach; success in every account, plan and RC.6.1 host is not established.
 5. Use the same plugin in normal chat or Work where supported. Request guidance in your preferred language. No separate Skill installer or publisher-hosted MCP server is required.
 
 ## Update an existing installation
