@@ -24,6 +24,30 @@ expected folder and file counts, correct parents and remote readback. Report
 INCOMPLETE until verified; never overwrite files or infer scientific-gate
 approval from delivery status.
 
+## Mandatory container hierarchy in Google Drive
+
+The canonical location is **My Drive/MeuArtigo/ARTIGO_<short-title>_<YYYY>/**.
+`MeuArtigo` is one shared container folder **directly under My Drive root**;
+every canonical project root is a **direct child** of that container. Existing
+project folders may retain previously approved names; their verified parent
+relationship remains mandatory. Never create a new project directly at Drive
+root, in another container, or in a guessed same-name folder.
+
+Before creation, obtain real Drive folder IDs and parent IDs: locate the
+unique `MeuArtigo` container by checking its parent is My Drive's root;
+reconcile duplicates before mutation; identify any existing project by ID
+and parent; create only when the correct parent is verified. After creation,
+read back the project's parent ID and validate it equals the verified
+`MeuArtigo` ID. If parentage cannot be verified, **stop creation**, report
+the blocker, and do not silently fall back to My Drive root.
+
+Existing misplaced projects require a separately verified relocation plan;
+never move or duplicate a canonical workspace without checking all source
+references, permissions, and preserving scientific decisions and records.
+For isolated offline projection checks use
+`scripts/drive_hierarchy_policy.py`, which never authenticates Google Drive
+or performs remote writes.
+
 ## Folder tree
 
 Use a project root named `ARTIGO_<short-title>_<YYYY>` unless the user supplies another title.
