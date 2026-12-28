@@ -20,6 +20,8 @@ Examples:
 """
 from __future__ import annotations
 
+from transaction_coordinator import serialized_project_args
+
 import argparse
 import json
 import csv
@@ -136,6 +138,7 @@ def record_trace(root:Path, *, stage:str, cada_id:str, action_type:str,
     })
     return tid
 
+@serialized_project_args
 def record_decision(args)->int:
     root=Path(args.project).resolve()
     # Method-route selection invokes this decision writer inside its journal.
@@ -195,6 +198,7 @@ def record_decision(args)->int:
     print(f"trace_id={tid}")
     return 0
 
+@serialized_project_args
 def record_gate(args)->int:
     root=Path(args.project).resolve()
     require_no_conflict(root, allow=("gate_snapshot",))
@@ -424,7 +428,7 @@ def record_gate(args)->int:
         print(f"snapshot_id={snapshot_id}")
     return 0
 
-def main()->int:
+def main(argv=None)->int:
     ap=argparse.ArgumentParser()
     sub=ap.add_subparsers(dest="command",required=True)
 
@@ -468,7 +472,7 @@ def main()->int:
     rec.set_defaults(func=lambda a: print(json.dumps(recover_gate_snapshot(Path(a.project))))
                      or 0)
 
-    args=ap.parse_args()
+    args=ap.parse_args(argv)
     return args.func(args)
 
 if __name__=="__main__":

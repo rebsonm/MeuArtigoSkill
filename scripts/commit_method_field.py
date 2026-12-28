@@ -10,6 +10,8 @@ this command and must be detected at gate validation.
 """
 from __future__ import annotations
 
+from transaction_coordinator import serialized_project_write
+
 import argparse
 import contextlib
 import csv
@@ -86,6 +88,7 @@ def _read_state(root: Path, field: str) -> tuple[dict, dict]:
         raise ValueError("Approved/closed scientific gate requires explicit reopening/revision before editing")
     return cfg,profile
 
+@serialized_project_write
 def commit(root: Path, *, field: str, proposed_text: str,
            decided_by: str, evidence: str, rationale: str,
            confirmed_by_researcher: bool,

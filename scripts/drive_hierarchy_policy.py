@@ -27,6 +27,8 @@ def validate(state: dict) -> dict:
     if not isinstance(state, dict):
         raise ValueError("STATE_MUST_BE_OBJECT")
     issues = []
+    legacy = state.get("legacy_authorization")
+    legacy_valid = False
     drive_root = state.get("my_drive_root_id")
     container = state.get("meuartigo_folder")
     project = state.get("project_folder")
@@ -47,13 +49,21 @@ def validate(state: dict) -> dict:
         issues.append("PROJECT_FOLDER_ID_OR_PARENT_MISSING")
     elif isinstance(container, dict) and valid_id(container.get("id")):
         if project["parent_id"] != container["id"]:
-            issues.append("PROJECT_NOT_CHILD_OF_MEUARTIGO")
+            legacy_valid = (isinstance(legacy, dict)
+                and legacy.get("existing_project") is True
+                and legacy.get("operation") == "RESUME_EXISTING"
+                and legacy.get("project_folder_id") == project.get("id")
+                and legacy.get("parent_id") == project.get("parent_id")
+                and isinstance(legacy.get("human_authorization_receipt"), str)
+                and bool(legacy["human_authorization_receipt"].strip()))
+            if not legacy_valid:
+                issues.append("PROJECT_NOT_CHILD_OF_MEUARTIGO")
     if isinstance(container, dict) and isinstance(project, dict):
         if container.get("id") == project.get("id"):
             issues.append("PROJECT_AND_CONTAINER_SAME_ID")
-    if state.get("duplicate_meuartigo_folders") not in (None, 0):
+    if type(state.get("duplicate_meuartigo_folders")) is not int or state["duplicate_meuartigo_folders"] != 0:
         issues.append("MEUARTIGO_DUPLICATE_RECONCILIATION_REQUIRED")
-    if state.get("project_duplicate_count") not in (None, 0):
+    if type(state.get("project_duplicate_count")) is not int or state["project_duplicate_count"] != 0:
         issues.append("PROJECT_DUPLICATE_RECONCILIATION_REQUIRED")
     if state.get("provider_readback_verified") is not True:
         issues.append("PROVIDER_READBACK_NOT_VERIFIED")
@@ -61,6 +71,7 @@ def validate(state: dict) -> dict:
         "schema": SCHEMA,
         "status": "HIERARCHY_VERIFIED_IN_PROJECTION" if not issues else "BLOCK_OR_RECONCILE",
         "issues": sorted(set(issues)),
+        "legacy_existing_project_exception": legacy_valid and not issues,
         "remote_state_modified": False,
         "scientific_gate_modified": False,
         "validation_scope": "SUPPLIED_PROVIDER_METADATA_ONLY_NOT_INDEPENDENT_DRIVE_ACCESS",

@@ -8,6 +8,8 @@ receive explicit staging exports; actual sync must be confirmed separately.
 """
 from __future__ import annotations
 
+from transaction_coordinator import serialized_project_write
+
 import argparse
 import csv
 from datetime import datetime, timezone
@@ -247,6 +249,7 @@ def _validate_staged_export(root: Path, outcome, export_path: Path) -> tuple[str
     return export_path.relative_to(root).as_posix(), checksum
 
 
+@serialized_project_write
 def commit_to_authorized_local_project(root: Path, outcome, export_path: Path) -> dict:
     """Append real retrieved rows to canonical registers without replacing files.
 

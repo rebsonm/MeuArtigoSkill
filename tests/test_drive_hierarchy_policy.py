@@ -22,6 +22,8 @@ def good():
             "parent_id": "meuArtigoParent001",
         },
         "provider_readback_verified": True,
+        "duplicate_meuartigo_folders": 0,
+        "project_duplicate_count": 0,
     }
 
 

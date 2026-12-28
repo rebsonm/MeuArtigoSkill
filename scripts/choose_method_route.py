@@ -7,11 +7,16 @@ Only projects initialized with route governance can use this command.
 """
 from __future__ import annotations
 
+from transaction_coordinator import serialized_project_write
+
 import argparse
 import csv
 import json
 from pathlib import Path
 import subprocess
+import io
+from contextlib import redirect_stdout
+from governance_events import main as governance_main
 import sys
 import tempfile
 
@@ -28,6 +33,7 @@ def _load_csv(path: Path) -> tuple[list[str], list[dict]]:
         return reader.fieldnames or [], list(reader)
 
 
+@serialized_project_write
 def choose(root: Path, route: str, reviewer: str, evidence: str, rationale: str) -> str:
     root = Path(root).resolve()
     require_no_conflict(root, allow=("method_route",))
@@ -84,9 +90,8 @@ def choose(root: Path, route: str, reviewer: str, evidence: str, rationale: str)
         require_authorized_local_canonical_storage(
             json.loads(config_path.read_text(encoding="utf-8")))
         # Preserve real human-decision provenance in existing tables first.
-        script = Path(__file__).with_name("governance_events.py")
-        result = subprocess.run([
-            sys.executable, str(script), "decision", str(root),
+        output = io.StringIO()
+        arguments = ["decision", str(root),
             "--type", "METHOD", "--stage", "02-03",
             "--question", "Qual desenho científico orientará este projeto?",
             "--decision", route, "--status", "APPROVED",
@@ -94,10 +99,12 @@ def choose(root: Path, route: str, reviewer: str, evidence: str, rationale: str)
             "--evidence", evidence.strip(), "--rationale", rationale.strip(),
             "--alternatives", f"Previous proposed route: {previous}",
             "--artifacts", "00_Gestao_e_Continuidade/METHOD_PROFILE.json; 00_Gestao_e_Continuidade/PROJECT_CONFIG.json; 00_Gestao_e_Continuidade/18_Human_Validation_Gates.csv",
-        ], capture_output=True, text=True)
-        if result.returncode:
-            raise ValueError("Could not preserve human route decision: " + (result.stderr or result.stdout)[:300])
-        did = next((line.split("=",1)[1].strip() for line in result.stdout.splitlines()
+        ]
+        with redirect_stdout(output):
+            status = governance_main(arguments)
+        if status:
+            raise ValueError("Could not preserve human route decision")
+        did = next((line.split("=",1)[1].strip() for line in output.getvalue().splitlines()
                     if line.startswith("decision_id=")), "")
         if not did:
             raise ValueError("Human method decision was logged but lacked a returned DEC_ID")

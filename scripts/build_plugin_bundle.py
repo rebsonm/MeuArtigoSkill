@@ -51,7 +51,7 @@ def source_payload(root: Path) -> dict[str, bytes]:
     files = list_sources(root)
     payload = {p.relative_to(root).as_posix(): p.read_bytes() for p in files}
     # Plugin-only exception: one reviewed metadata file, never the remote corpus.
-    if read_version(root).startswith("1.0.0-rc.6"):
+    if read_version(root).startswith(("1.0.0-rc.6", "1.0.0-rc.7")):
         rel = "knowledge/quantitative/sources.json"
         catalog = root / rel
         if not catalog.is_file() or catalog.is_symlink():

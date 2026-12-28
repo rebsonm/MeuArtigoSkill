@@ -17,6 +17,7 @@ import re
 import sys
 
 import cada_continuity_transaction as tx
+from transaction_coordinator import serialized_project_write
 from next_step_router import (EXECUTABLE, TERMINAL, clean, resolve,
                               pending_human_gate, next_eligible_task, upper)
 from trace_execution import (ALLOWED_SCRIPTS, CANONICAL_ACTIONS, RECEIPTS,
@@ -212,6 +213,7 @@ def update_dashboard(headers: list[str], rows: list[dict], tasks: list[dict],
     return rows
 
 
+@serialized_project_write
 def complete(root: Path, cada_id: str, trace_id: str) -> dict:
     root = Path(root).resolve()
     path = root / CONFIG
