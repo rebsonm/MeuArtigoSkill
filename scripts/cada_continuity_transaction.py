@@ -5,6 +5,8 @@ authenticate a researcher, prove a scientific result, or verify Drive sync.
 """
 from __future__ import annotations
 
+from transaction_coordinator import serialized_project_write
+
 import hashlib
 import json
 import os
@@ -68,6 +70,7 @@ def _manifest(journal: Path) -> dict:
     return value
 
 
+@serialized_project_write
 def recover(root: Path) -> dict:
     """Explicit recovery of a verified partial local write.
 
@@ -111,6 +114,7 @@ def recover(root: Path) -> dict:
     return {"status": "PREPARED_CADA_CONTINUITY_ROLLED_BACK"}
 
 
+@serialized_project_write
 def apply(root: Path, new_contents: dict[str, bytes]) -> None:
     root = Path(root).resolve()
     require_no_conflict(root)

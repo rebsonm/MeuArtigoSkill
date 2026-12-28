@@ -28,6 +28,10 @@ class InstalledBundleIdentityTests(unittest.TestCase):
                         "files": {p: hashlib.sha256(v).hexdigest() for p,v in data.items()}}
             (root / "BUNDLE_MANIFEST.json").write_text(json.dumps(manifest))
             self.assertEqual(verify(root)["status"], "PASS")
+            self.assertEqual(verify(root)["activation_identity"], "UNKNOWN")
+            pin = hashlib.sha256((root / "BUNDLE_MANIFEST.json").read_bytes()).hexdigest()
+            self.assertEqual(verify(root, expected_manifest_sha256=pin, expected_commit="a"*40)["activation_identity"], "VERIFIED")
+            self.assertEqual(verify(root, expected_manifest_sha256=pin, expected_commit="b"*40)["activation_identity"], "CONFLICT")
             (root / "agents/openai.yaml").write_text("changed", encoding="utf-8")
             (root / "assets/icon.svg").write_text("<svg>changed</svg>", encoding="utf-8")
             failed = verify(root)

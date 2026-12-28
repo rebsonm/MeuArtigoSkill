@@ -4,7 +4,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from rc6_guard import check, batch_size, compare, DIMENSIONS
 from rc6_quantitative import select, retrieve, CAT
 
-def base(): return dict(project_id='p1',root_id='root1',storage_authorized=True,continuity_verified=True,matrix_verified=True,turn=3,substantive_work=True,write_requested=True,target_project_id='p1',target_root_id='root1',schema_compatible=True)
+def all_gates(): return [dict(id=f'GATE-{i:04d}',status='PENDING') for i in range(1,8)]
+def base(): return dict(storage_provider='WORK_FALLBACK',fallback_authorization_receipt='synthetic consent',installation_identity=dict(status='VERIFIED',expected_version='candidate',observed_version='candidate',expected_manifest_sha256='a'*64,observed_manifest_sha256='a'*64,expected_commit='b'*40,observed_commit='b'*40,verification_receipt='synthetic fixture'),gates=all_gates(),project_id='p1',root_id='root1',storage_authorized=True,continuity_verified=True,matrix_verified=True,turn=3,substantive_work=True,write_requested=True,target_project_id='p1',target_root_id='root1',schema_compatible=True)
 class Tests(unittest.TestCase):
     def issue(self,s,i): self.assertIn(i,check(s)['issues'])
     def test_01_workspace(self):
@@ -14,7 +15,7 @@ class Tests(unittest.TestCase):
     def test_04_continue(self): self.assertEqual(check(dict(base(),remaining_authorized_routine=5,stopping=True,pause_reason='host_limit',show_continue=True))['status'],'CHECKS_PASS')
     def test_05_pending_choice(self): self.issue(dict(base(),remaining_authorized_routine=5,pause_reason='host_limit',show_continue=True,pending_scientific_decision=True),'INVALID_CONTINUE')
     def test_06_nonblocking(self):
-        g=dict(id='GATE-0001',status='COMPLETED',human_approval_evidence='human-record',criteria_met=True,readback_verified=True,reservations=[dict(id='r',blocking=False,resolved=False)],previous_open_reservation_ids=['r']); self.assertEqual(check(dict(base(),gates=[g]))['status'],'CHECKS_PASS');g['reservations']=[];self.issue(dict(base(),gates=[g]),'RESERVATION_LOST')
+        g=dict(id='GATE-0001',status='COMPLETED',human_approval_evidence='human-record',criteria_met=True,readback_verified=True,reservations=[dict(id='r',blocking=False,resolved=False)],previous_open_reservation_ids=['r']); self.assertEqual(check(dict(base(),gates=[g]+all_gates()[1:]))['status'],'CHECKS_PASS');g['reservations']=[];self.issue(dict(base(),gates=[g]+all_gates()[1:]),'RESERVATION_LOST')
     def test_07_blocking(self): self.issue(dict(base(),gates=[dict(id='GATE-0001',status='COMPLETED',human_approval_evidence='x',criteria_met=True,readback_verified=True,reservations=[dict(id='r',blocking=True,resolved=False)])]),'BLOCKING_RESERVATION')
     def test_08_partial_sync(self): self.issue(dict(base(),reported_synced=True,readback_verified=False,partial_write=True),'SYNC_NOT_VERIFIED')
     def test_09_modes(self):

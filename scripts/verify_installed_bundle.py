@@ -148,7 +148,8 @@ def draft_host_receipt(root: Path, *, expected_version="1.0.0-rc.1") -> dict:
 
 def verify(root: Path, *, expected_version="1.0.0-rc.1",
            host_receipt: Path | None = None,
-           expected_manifest_sha256: str | None = None) -> dict:
+           expected_manifest_sha256: str | None = None,
+           expected_commit: str | None = None) -> dict:
     root = root.resolve()
     manifest_path = root / "BUNDLE_MANIFEST.json"
     if not manifest_path.is_file() or manifest_path.is_symlink():
@@ -198,10 +199,12 @@ def verify(root: Path, *, expected_version="1.0.0-rc.1",
               "manifest_matches_executable": declared == version,
               "manifest_pinned": (expected_manifest_sha256 is None or
                                   manifest_sha == expected_manifest_sha256),
-              "payload_integrity": not (unresolved or missing)}
+              "payload_integrity": not (unresolved or missing),
+              "commit_matches_pin": (expected_commit is None or (re.fullmatch(r"[0-9a-f]{40}", expected_commit) is not None and manifest.get("build_source_commit") == expected_commit and manifest.get("source_verification") == "CLEAN_GIT_CHECKOUT"))}
     status = "PASS" if all(checks.values()) else "FAIL"
     return {"status": status, "checks": checks,
             "expected_version": expected_version,
+            "activation_identity": ("VERIFIED" if status == "PASS" and expected_commit and expected_manifest_sha256 else "CONFLICT" if status == "FAIL" else "UNKNOWN"),
             "manifest_version": declared, "executable_version": version,
             "manifest_build_source_commit": manifest.get("build_source_commit"),
             "source_verification": manifest.get("source_verification"),
@@ -222,6 +225,7 @@ def main(argv=None):
     p.add_argument("--expected-version", default="1.0.0-rc.1")
     p.add_argument("--host-receipt", type=Path, help="Operator-reviewed receipt stored OUTSIDE the Skill installation")
     p.add_argument("--expected-manifest-sha256", help="Immutable manifest SHA from independently verified release")
+    p.add_argument("--expected-commit", help="Independently pinned source commit")
     p.add_argument("--emit-host-receipt-draft", action="store_true", help="Print an UNAPPROVED host presentation receipt draft, never approves it")
     args = p.parse_args(argv)
     try:
@@ -229,7 +233,7 @@ def main(argv=None):
                   if args.emit_host_receipt_draft else verify(
                       args.root, expected_version=args.expected_version,
                       host_receipt=args.host_receipt,
-                      expected_manifest_sha256=args.expected_manifest_sha256))
+                      expected_manifest_sha256=args.expected_manifest_sha256, expected_commit=args.expected_commit))
     except (ValueError, OSError, UnicodeError, json.JSONDecodeError) as exc:
         result = {"status": "FAIL", "reason": str(exc)}
     print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))

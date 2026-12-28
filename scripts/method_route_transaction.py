@@ -6,6 +6,8 @@ filesystem consistency only, never evidence of synced Google Drive state.
 """
 from __future__ import annotations
 
+from transaction_coordinator import serialized_project_write
+
 from contextlib import contextmanager
 import hashlib
 import json
@@ -72,6 +74,7 @@ def _manifest_write(folder: Path, content: dict) -> None:
         tmp.unlink(missing_ok=True)
 
 
+@serialized_project_write
 def recover_method_route(root: Path) -> dict:
     """Explicitly reconcile a pending local journal; never infer a gate approval."""
     root = Path(root).resolve()

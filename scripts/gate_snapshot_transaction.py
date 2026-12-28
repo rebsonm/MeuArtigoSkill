@@ -6,6 +6,8 @@ Drive synchronization is outside this local filesystem transaction.
 """
 from __future__ import annotations
 
+from transaction_coordinator import serialized_project_write
+
 from contextlib import contextmanager
 import hashlib
 import json
@@ -66,6 +68,7 @@ def _snapshot_names(root: Path) -> set[str]:
     return {p.name for p in folder.iterdir()}
 
 
+@serialized_project_write
 def recover_gate_snapshot(root: Path) -> dict:
     """Restore PREPARED registers if no new immutable snapshot appeared.
 
