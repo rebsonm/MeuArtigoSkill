@@ -51,6 +51,7 @@ def scoped_files(root: Path) -> list[Path]:
         corpus_data = rel.as_posix() in {
             "knowledge/methodology/pdf_catalog.json",
             "knowledge/methodology/catalog.json",
+            "references/methodology-lookup-index.json",  # generated pinned original metadata
             "knowledge/methodology/source_registry_catalog.json",
             "knowledge/methodology/pdfs/README.md",
         } or any(rel.as_posix().startswith(prefix) for prefix in (

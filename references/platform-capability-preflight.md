@@ -43,8 +43,8 @@ are preflight communication, not new spreadsheets or required IDs.
 - **Gemini:** Google documents `SKILL.md` upload, folder and ZIP with
   root entry into eligible accounts/areas; warns that there is no
   support for scripts that require internet access in Skills and that
-  binary attachments like `.xlsx` are not accepted reference formats
-  on upload. Resources and availability are gradual.
+  current Google documentation lists `.xlsx` among supported
+  reference formats; this does not prove access to or safe replacement of a canonical workbook. Resources and availability are gradual.
   [Source](https://support.google.com/gemini/answer/17094296?hl=pt-BR)
 
 The pages list external products subject to change. Don't
