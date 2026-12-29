@@ -162,6 +162,8 @@ def _csv_safe(v: str) -> str:
 
 def export_staging(root: Path | None, out_dir: Path, outcome) -> dict:
     """Export only metadata, never tokens or licensed fulltext."""
+    if outcome.search_intent not in ("DISCOVERY","COUNTER_EVIDENCE","REPLICATION","UPDATE"):
+        raise ValueError("INVALID_SEARCH_INTENT")
     if out_dir.is_symlink():
         raise ValueError("STAGING_SYMLINK_NOT_ALLOWED")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -175,6 +177,8 @@ def export_staging(root: Path | None, out_dir: Path, outcome) -> dict:
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     outcome.export_sha256 = digest
     receipt = {
+        "search_intent": outcome.search_intent,
+        "coverage_scope": "BOUNDED_PROVIDER_RESPONSE_NOT_EXHAUSTIVE_LITERATURE",
         "kind": "LOCAL_EXECUTION_RECORD_NOT_INDEPENDENT_PROVIDER_RECEIPT",
         "provider": outcome.provider, "literal_query": outcome.query,
         "status": outcome.status, "error_code": outcome.error_code,
@@ -226,6 +230,8 @@ def _validate_staged_export(root: Path, outcome, export_path: Path) -> tuple[str
         raise ValueError("INVALID_STAGED_RECEIPT")
     checksum = hashlib.sha256(export_path.read_bytes()).hexdigest()
     fields = {
+        "search_intent": outcome.search_intent,
+        "coverage_scope": "BOUNDED_PROVIDER_RESPONSE_NOT_EXHAUSTIVE_LITERATURE",
         "provider": outcome.provider,
         "literal_query": outcome.query,
         "status": outcome.status,
@@ -288,7 +294,7 @@ def commit_to_authorized_local_project(root: Path, outcome, export_path: Path) -
         "Notes": "API metadata-only, researcher screening still pending. "
                  "Local record; no remote Drive sync asserted. "
                  f"Export_SHA256={export_sha}; provider_pages={outcome.pages_received}; "
-                 f"provider_status={outcome.status}; "
+                 f"provider_status={outcome.status}; search_intent={outcome.search_intent}; "
                  f"provider_error={outcome.error_code or 'NONE'}.",
     })
     # Canonical records retain individual source IDs, with no invented abstract.
@@ -371,6 +377,7 @@ def run(argv: list[str] | None = None) -> int:
     retrieve.add_argument("--provider", required=True, choices=list(SUPPORTED) + list(LOCKED))
     retrieve.add_argument("--query", required=True, help="Literal query for THIS provider")
     retrieve.add_argument("--limit", type=int, default=50)
+    retrieve.add_argument("--intent",choices=["DISCOVERY","COUNTER_EVIDENCE","REPLICATION","UPDATE"],default="DISCOVERY")
     retrieve.add_argument("--project", help="Existing authorized project, optional for export")
     retrieve.add_argument("--out-dir", required=True, help="Private staging directory")
     retrieve.add_argument("--allow-network", action="store_true", help="Explicitly opt in to provider HTTP")
@@ -424,6 +431,7 @@ def run(argv: list[str] | None = None) -> int:
         email = os.environ.get("MEU_ARTIGO_CONTACT_EMAIL", "")
         result = search(args.provider, args.query, limit=args.limit,
                         execute=args.allow_network, email=email, api_key=key)
+        result.search_intent=args.intent
         if result.status == "NOT_EXECUTED":
             print(json.dumps({"status": result.status,
                               "manual_mode_available": True,

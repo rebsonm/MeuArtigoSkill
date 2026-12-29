@@ -5,6 +5,9 @@ import argparse, json, math
 from pathlib import Path
 from drive_hierarchy_policy import validate as validate_drive
 import re
+import hashlib
+import json
+from methodology_receipt import validate as validate_method_receipt, TRIGGERS, PINNED_CORPUS
 
 ROUTINE_STOPS={'host_limit','cost_boundary','permission_boundary','material_conflict','scientific_choice','gate_review','completed','blocked'}
 EVIDENCE_STAGES=('search_attempts','sources_identified','abstracts_read','texts_read','claims_supported','independent_reviews')
@@ -54,7 +57,7 @@ def invalid_projection(state):
     for key in ('batch_counts','evidence_counts'):
         if key in state and not isinstance(state[key],dict):
             return True
-    for key in ('storage_authorized','continuity_verified','matrix_verified','substantive_work','write_requested','schema_compatible','reported_synced','readback_verified','partial_write','pending_scientific_decision','show_continue','plain_continue','stopping','round_finished','changed_mode','legacy_project','user_mode_choice','reask_confirmed_decision','material_change','claims_independent_validation'):
+    for key in ('storage_authorized','continuity_verified','matrix_verified','substantive_work','write_requested','schema_compatible','reported_synced','readback_verified','partial_write','pending_scientific_decision','show_continue','plain_continue','stopping','round_finished','changed_mode','legacy_project','user_mode_choice','reask_confirmed_decision','material_change','claims_independent_validation','methodology_applied'):
         if key in state and type(state[key]) is not bool:
             return True
     return False
@@ -93,6 +96,31 @@ def check(state):
                 and re.fullmatch(r'[0-9a-f]{40}',identity['expected_commit']) is not None
                 and identity.get('expected_commit')==identity.get('observed_commit')
                 and nonblank(identity.get('verification_receipt')), 'INSTALLATION_IDENTITY_NOT_VERIFIED')
+    if state.get('methodology_applied') or state.get('methodology_trigger'):
+        require(isinstance(state.get('methodology_trigger'),str) and state.get('methodology_trigger') in TRIGGERS, 'METHODOLOGY_TRIGGER_INVALID')
+        receipt=state.get('methodology_receipt')
+        fallback=state.get('methodology_fallback')
+        explicit_not_run=(isinstance(fallback,dict) and fallback.get('status')=='NOT_RUN'
+                          and nonblank(fallback.get('capability_blocker')) and nonblank(fallback.get('foundation_reference'))
+                          and fallback.get('trigger')==state.get('methodology_trigger') and not state.get('methodology_applied'))
+        require((validate_method_receipt(receipt) and receipt.get('trigger')==state.get('methodology_trigger')) or explicit_not_run, 'METHODOLOGY_LOOKUP_RECEIPT_REQUIRED')
+        if explicit_not_run: warnings.append('METHODOLOGY_LOOKUP_NOT_RUN')
+        if state.get('methodology_applied'):
+            require(validate_method_receipt(receipt) and receipt.get('status')=='RETRIEVED_WITH_REVIEW_REQUIRED' and receipt.get('commit')==PINNED_CORPUS, 'METHODOLOGY_APPLICATION_SOURCE_UNVERIFIED')
+            binding=state.get('methodology_application_binding')
+            require(isinstance(binding,dict) and binding.get('project_id')==project and binding.get('root_id')==root
+                    and isinstance(state.get('methodology_application_trace'),str)
+                    and re.fullmatch(r'TRACE-[0-9]{4,8}',state['methodology_application_trace'])
+                    and nonblank(state.get('methodology_application_artifact'))
+                    and binding.get('trace_id')==state.get('methodology_application_trace')
+                    and binding.get('artifact')==state.get('methodology_application_artifact')
+                    and validate_method_receipt(receipt)
+                    and binding.get('lookup_query_sha256')==receipt.get('query_sha256')
+                    and isinstance(binding.get('artifact_sha256'),str)
+                    and re.fullmatch(r'[a-f0-9]{64}',binding['artifact_sha256'])
+                    and isinstance(binding.get('source_sha256'),str)
+                    and binding['source_sha256'] in {h['sha256'] for h in receipt['hits'] if h['kind'] in ('EDITORIAL','PDF')},
+                    'METHODOLOGY_APPLICATION_NOT_TRACED')
     if state.get('substantive_work') or state.get('write_requested'):
         require(allowed and initialized,'STORAGE_NOT_VERIFIED')
         require(state.get('storage_provider') in ('DRIVE','WORK_FALLBACK'),'STORAGE_PROVIDER_UNKNOWN')

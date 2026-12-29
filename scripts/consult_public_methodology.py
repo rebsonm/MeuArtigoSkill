@@ -6,6 +6,7 @@ Lexical two-channel discovery is not scientifically validated semantic RAG.
 Read-only; no private corpus, credentials, remote model or automatic gates.
 """
 from __future__ import annotations
+from methodology_snapshot import PINNED_CORPUS
 
 import argparse
 import json
@@ -19,7 +20,7 @@ import public_method_pdf as pdf_reader
 SCHEMA = "MEU_ARTIGO_HYBRID_METHOD_RETRIEVAL_V1"
 # This source snapshot contains 174 provisional editorial methodology cards and 51
 # separately licensed public PDFs. No automatic gate or host approval.
-DEFAULT_PUBLIC_SNAPSHOT = "0ae1a4e2a76548232f011569f92c1f03de99008d"
+DEFAULT_PUBLIC_SNAPSHOT = PINNED_CORPUS
 MAX_CONTEXT = 6000
 MIN_CONTEXT = 1200
 
@@ -32,6 +33,7 @@ def query(
     max_cards: int = 3,
     card_fetch: Callable | None = None,
     pdf_fetch: Callable | None = None,
+    ranker="legacy",
 ) -> dict:
     """Retrieve editorial [I] cards and independently licensed PDF page evidence.
 
@@ -81,7 +83,7 @@ def query(
     try:
         cards = card_reader.query(
             question, ref=ref, top=max_cards, max_chars=card_budget,
-            fetch=card_fetcher,
+            fetch=card_fetcher, ranker=ranker,
         )
         result["card_status"] = cards["status"]
         for hit in cards["hits"]:
@@ -90,6 +92,7 @@ def query(
                 "citation_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
                 "must_not_claim_primary_source_read": True,
                 "title": hit["title"],
+                "canonical_id":hit.get("canonical_id"),
                 "path": hit["path"],
                 "sha256": hit["sha256"],
                 "editorial_status": hit.get("editorial_status", "NOT_INDEPENDENTLY_REVIEWED"),
@@ -98,6 +101,9 @@ def query(
                 "bibliographic_lead_url": hit.get("source_url"),
                 "excerpt": hit["excerpt"],
                 "excerpt_truncated": hit["excerpt_truncated"],
+                "operational_disposition":hit.get("operational_disposition"),
+                "rights_review":hit.get("rights_review"),
+                "mandatory_limitation":hit.get("mandatory_limitation"),
                 "github_commit": ref,
             })
     except (OSError, ValueError, urllib.error.URLError, TimeoutError):

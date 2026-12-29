@@ -65,9 +65,16 @@ class MethodControlledWriterTests(unittest.TestCase):
               "rationale":RATIONALE,
               "confirmed_by_researcher":True,
               "option_id":None,
-              "acknowledge_warnings":False}
+              "acknowledge_warnings":False,"methodology_fallback":"Synthetic unavailable connector; use foundation guidance."}
         opts.update(changes)
         return field_writer.commit(self.root,**opts)
+
+    def test_first_field_requires_trace_or_explicit_fallback(self):
+        self.choose()
+        before=self.state()
+        with self.assertRaisesRegex(ValueError,"METHODOLOGY_LOOKUP_TRACE_OR_EXPLICIT_FALLBACK_REQUIRED"):
+            self.commit(methodology_fallback=None)
+        self.assertEqual(before,self.state())
 
     def test_unverified_or_drive_canonical_storage_rejects_method_field_write(self):
         self.choose()
@@ -273,7 +280,7 @@ class MethodControlledWriterTests(unittest.TestCase):
         first=subprocess.run(cmd,capture_output=True,text=True)
         self.assertEqual(first.returncode,2)
         self.assertEqual(before,self.state())
-        committed=subprocess.run(cmd+["--researcher-reviewed"],capture_output=True,text=True)
+        committed=subprocess.run(cmd+["--researcher-reviewed","--methodology-fallback","Synthetic unavailable connector; use foundation guidance."],capture_output=True,text=True)
         self.assertEqual(committed.returncode,0,committed.stderr)
         self.assertNotIn(draft_fixture,committed.stdout)
         obj=json.loads(committed.stdout)

@@ -1,0 +1,61 @@
+family	language	query	targets
+reviews	pt	como justificar uma revisão integrativa	reviews;snyder-2019-literature-review-designs;elsbach-van-knippenberg-2020-integrative-reviews
+reviews	en	systematic review reporting PRISMA 2020	prisma-2020-reporting;prisma-2020-operational-reporting
+reviews	pt	protocolo prévio de revisão sistemática PRISMA-P	prisma-p-2015-protocol
+reviews	en	search strategy reporting PRISMA-S	prisma-s-2021-search-reporting
+reviews	pt	revisão de escopo PRISMA-ScR	prisma-scr-2018-scoping
+reviews	en	evidence maps and ROSES reporting	roses-systematic-maps;prisma-roses-selection
+reviews	pt	tipologia SALSA de Grant e Booth	grant-booth-2009-salsa-review-typology
+reviews	en	how to distinguish narrative and systematic literature reviews	literature-review-writing-practice;snyder-2019-literature-review-designs;reviews
+reviews	pt	bibliometria integrada à revisão sistemática B-SLR Marzi	marzi-et-al-2025-bslr-ten-steps
+reviews	en	repair a leaking kitchen faucet	-
+qualitative	pt	análise temática reflexiva Braun Clarke	braun-clarke-2022-reflexive-thematic-guide;reflexive-thematic-analysis;byrne-2022-reflexive-thematic-worked-example
+qualitative	en	qualitative sample size before saturation	sim-etal-2018-qualitative-sample-size;thematic-saturation;sampling-saturation-compatibility
+qualitative	pt	saturação de códigos versus significados	hennink-kaiser-2022-saturation-review
+qualitative	en	focus group interaction versus interviews	focus-group-design
+qualitative	pt	teoria fundamentada construção iterativa de categorias	grounded-theory-analytic-logic;suddaby-2006-grounded-theory-not
+qualitative	en	case study bounded case and unit of analysis	case-study-bounded-design;yin-2018-case-study-design
+qualitative	pt	análise documental de políticas públicas	cardno-2018-policy-document-analysis;source-review-0011;morgan-2022-qualitative-document-analysis
+qualitative	en	audit reliability in qualitative coding	source-checked-0146;content-analysis-reliability
+qualitative	pt	pesquisa ação participação e ciclos de melhoria	tripp-2005-action-research-iterative-evidence;koerich-et-al-2009-action-research
+qualitative	pt	receita de bolo de cenoura	-
+quantitative	pt	diferenças em diferenças tendências paralelas	roth-etal-2023-did-identification;santanna-2025-classical-2x2-did;source-review-0259
+quantitative	en	regression discontinuity identification assumptions	cattaneo-titiunik-2022-rdd;imbens-lemieux-2007-rdd-practice
+quantitative	pt	série temporal interrompida efeito causal	interrupted-time-series-inference
+quantitative	en	meta analysis effect sizes and dependent estimates	harrer-etal-2022-meta-analysis-r;meta-analysis-design-and-reporting
+quantitative	pt	amostragem aleatória simples com R	source-review-0158
+quantitative	en	questionnaire wording measurement quality	lietz-2009-survey-questionnaire
+quantitative	pt	viés de não resposta em survey	survey-mode-nonresponse-bias;survey-invitation-participation
+quantitative	en	Monte Carlo simulation introduction	source-review-0298
+quantitative	pt	regressão ecológica espacial dependência geográfica	conceicao-et-al-2026-spatial-ecological-regression;source-review-0270
+quantitative	en	how to tune a guitar string	-
+design	pt	cebola de pesquisa Saunders coerência do desenho	saunders-lewis-thornhill-2023-onion
+design	en	mixed methods integration beyond two datasets	mixed-methods-integration;creswell-creswell-2021-mixed-research-design
+design	pt	design science avaliação de artefatos	design-science;hevner-2004-design-science;peffers-2008-dsrm-process
+design	en	theory building from multiple case studies	eisenhardt-1989-building-theory-cases
+design	pt	problematização de pressupostos Alvesson Sandberg	alvesson-sandberg-2011-problematization
+design	en	conceptual article typology adaptation synthesis Jaakkola	jaakkola-2020-four-conceptual-approaches
+design	pt	análise comparativa qualitativa calibração necessidade suficiência	thiem-2017-qca;couto-albala-2022-public-policy-qca
+design	en	process tracing evidentiary tests	bennett-fairfield-soifer-2019-process-tracing
+design	pt	gramática institucional codificação de regras	institutional-grammar-2-2021-encoding-design;siddiki-basurto-weible-2012-institutional-grammar-compliance
+design	pt	horário de voo para Marte	-
+integrity	pt	reprodutibilidade computacional cadeia de insumos e resultados	reproducible-computational-workflow;computational-research-notebook
+integrity	en	how to use public datasets with appropriate research fit	reusing-public-datasets
+integrity	pt	privacidade ao compartilhar dados de pesquisa humana	open-human-research-privacy;davison-et-al-2024-ethics-sharing-qualitative-data
+integrity	en	transparent collaborative manuscript author accountability	multi-author-manuscript-governance
+integrity	pt	bibliometria não demonstra qualidade do conhecimento	bibliometrics-claim-boundary;zupic-cater-2015-bibliometric-methods;source-review-0353
+integrity	en	reproducible bibliometric analysis Donthu	donthu-2021-bibliometric-how-to
+integrity	pt	referências responsáveis evidência em vez de prestígio	responsible-referencing-practice
+integrity	en	scientific supplements complete audit trail	scientific-supplement-evidence
+integrity	pt	testes de software não são validação científica	research-software-robustness
+integrity	en	best ice cream flavors	-
+ai	pt	reflexividade tecnológica no uso de LLM	ibrahim-voyer-2025-technological-reflexivity;ibrahim-voyer-2025-llm-reflexivity
+ai	en	AI thematic interpretation and human ownership	vikan-2025-rta-llm-support;vikan-et-al-2025-rta-offline-llm-limitations;wise-gresalfi-spencer-smith-2026-ai-in-the-loop
+ai	pt	declarar uso de GenAI heurística rastreabilidade	jones-2025-genai-disclosure-heuristic;sampaio-sabbatini-limongi-2024-research-ai
+ai	en	AbductivAI qualitative collaboration	costa-et-al-2025-abductivai-collaboration
+ai	pt	GAITA ACTOR análise temática assistida	nguyen-trung-2025-gaita-actor-thematic
+ai	en	AI hallucinated quotations thematic analysis	jowsey-et-al-2025-frankenstein-copilot-validity
+ai	pt	contestação ao uso de GenAI pesquisa qualitativa reflexiva	jowsey-2025-reject-genai-reflexive-qualitative;nguyen-welch-2025-engaged-scholarship-anti-genai
+ai	en	commercial AI analysis claims do not establish scientific validity	paulus-marone-2024-commercial-claims;responsible-ai-research-assistance
+ai	pt	comparar códigos de LLM e humanos sem confundir validade	misra-et-al-2026-inductive-deductive-code-comparison;castellanos-et-al-2025-llm-human-theme-agreement
+ai	en	change a bicycle tire	-

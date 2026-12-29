@@ -99,6 +99,15 @@ def audit(root: Path) -> dict:
         # Legacy Portuguese heading slugs are stable URL identifiers, not prose.
         if path.suffix.lower() == ".md":
             content = re.sub(r'(?m)^\s*<a\s+id="[^"]+"></a>\s*$', '', content)
+        # Remove only validated bibliographic metadata fields, retaining all operational prose.
+        rel=path.relative_to(root).as_posix()
+        if rel=="knowledge/methodology/retrieval_manifest.json":
+            data=json.loads(content)
+            index=data["columns"].index("title")
+            for row in data["records"]: row[index]=""
+            content=json.dumps(data,ensure_ascii=False)
+        elif rel=="references/rc7-methodology-native-index.md":
+            content=re.sub(r"(?m)^- `[a-z0-9-]+` — [^\n]+$", "", content)
         words = PORTUGUESE_WORDS.findall(content)
         # A few Portuguese source titles or user-language examples are fine.
         threshold=7 if path.suffix.lower()==".md" else 12

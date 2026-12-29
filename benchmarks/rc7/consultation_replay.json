@@ -1,0 +1,2140 @@
+{
+  "scope": "PINNED_PUBLIC_CORPUS_LOCAL_FILES_NOT_HOST_NOT_SCIENTIFIC_VALIDATION",
+  "commit": "970f6f3d599532071234a4550d1d2e09a9616874",
+  "attempts": 60,
+  "valid_receipts": 60,
+  "rows": [
+    {
+      "id": 1,
+      "family": "reviews",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/elsbach-van-knippenberg-2020-integrative-reviews.md",
+          "sha256": "ec5a98dff630e171dd22e6e2953c7b91a7d82d5866e2fc5e35a5f81ecf16f186",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:elsbach-van-knippenberg-2020-integrative-reviews",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/reviews.md",
+          "sha256": "59c17017becb127659cac8292df6b3cf0adda6272ff1baadb67798df140a1479",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:reviews",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/snyder-2019-literature-review-designs.md",
+          "sha256": "ca9f2b7a21c4a932ae4d032172f3c4b1d4ec87b1fe5c24ee600240f05af124f6",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:snyder-2019-literature-review-designs",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 6,
+        "bytes": 935363,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "ANALYSIS_CHANGE"
+    },
+    {
+      "id": 2,
+      "family": "reviews",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/prisma-2020-reporting.md",
+          "sha256": "5dd99bd4bce2f2a713e6f15f88e96f6c4c4b34267d49c319403fc07ed05d77b4",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:prisma-2020-reporting",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/prisma-2020-operational-reporting.md",
+          "sha256": "1abf228f1f45abd4be5ba804f90495a98926a8992cad98433db3d94117562e0f",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:prisma-2020-operational-reporting",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/prisma-roses-selection.md",
+          "sha256": "79c4059dfa76a41a0124515222956975fa6f704dd39ae958422367b0350195ef",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:prisma-roses-selection",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 6,
+        "bytes": 935689,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "COLLECTION_CHANGE"
+    },
+    {
+      "id": 3,
+      "family": "reviews",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/prisma-p-2015-protocol.md",
+          "sha256": "fba504a0bfd3fc83deb8a873384086448b5ff64b050239517460ceaa3fc011e4",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:prisma-p-2015-protocol",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/prisma-2020-reporting.md",
+          "sha256": "5dd99bd4bce2f2a713e6f15f88e96f6c4c4b34267d49c319403fc07ed05d77b4",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:prisma-2020-reporting",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/sampaio-mancini-2007-systematic-review.md",
+          "sha256": "a8b93433d1b2cd5742e3a303cca663ace914e681b096177207a643632777a974",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:sampaio-mancini-2007-systematic-review",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 6,
+        "bytes": 935633,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "DESIGN_CHANGE"
+    },
+    {
+      "id": 4,
+      "family": "reviews",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/prisma-s-2021-search-reporting.md",
+          "sha256": "5f4b4fb8b8e732bc563aad18d4b777c141777894be59882d1fd5646a6f2ab3c9",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:prisma-s-2021-search-reporting",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931578,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "EVALUATION_CHANGE"
+    },
+    {
+      "id": 5,
+      "family": "reviews",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/prisma-scr-2018-scoping.md",
+          "sha256": "22bd3968503c583a548f47c8075806f153e57d4fff80c495332f262c4258fd51",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:prisma-scr-2018-scoping",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931524,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "FIRST_METHOD_QUESTION"
+    },
+    {
+      "id": 6,
+      "family": "reviews",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/roses-systematic-maps.md",
+          "sha256": "cea628d1079fbdcb2cb8fa637b8c047016be936ffb4c474f090f6e522dddec63",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:roses-systematic-maps",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931247,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "REVIEW_CHANGE"
+    },
+    {
+      "id": 7,
+      "family": "reviews",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/grant-booth-2009-salsa-review-typology.md",
+          "sha256": "42735c10f4f37297e4f53fd715718ffeaee59127a424b9d33015c374045be566",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:grant-booth-2009-salsa-review-typology",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931345,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "ANALYSIS_CHANGE"
+    },
+    {
+      "id": 8,
+      "family": "reviews",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "RETRIEVED_PDF_PAGES",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/literature-review-writing-practice.md",
+          "sha256": "ad217b701d06e740638f28c00c8970bfdbd66d763f91682060dd58f6e8c84ea3",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:literature-review-writing-practice",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/reviews.md",
+          "sha256": "59c17017becb127659cac8292df6b3cf0adda6272ff1baadb67798df140a1479",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:reviews",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "PDF",
+          "path": "knowledge/methodology/pdfs/marzi-balzano-caputo-pellegrini-2025-bslr.pdf",
+          "sha256": "0a40cb1cdf36acff0446d6d4ce80597ea64afbb4ffaf20b2df386c8f66ccf117",
+          "pdf_page": 2,
+          "evidence_grade": "PDF_TEXT_EXTRACTED_REVIEW_PENDING",
+          "source_id": null,
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 6,
+        "bytes": 1460775,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "COLLECTION_CHANGE"
+    },
+    {
+      "id": 9,
+      "family": "reviews",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "RETRIEVED_PDF_PAGES",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/marzi-et-al-2025-bslr-ten-steps.md",
+          "sha256": "52498f7167745298c1e876f787df37718d3830c3a407c2a04741c406278b57ce",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:marzi-et-al-2025-bslr-ten-steps",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "PDF",
+          "path": "knowledge/methodology/pdfs/marzi-balzano-caputo-pellegrini-2025-bslr.pdf",
+          "sha256": "0a40cb1cdf36acff0446d6d4ce80597ea64afbb4ffaf20b2df386c8f66ccf117",
+          "pdf_page": 3,
+          "evidence_grade": "PDF_TEXT_EXTRACTED_REVIEW_PENDING",
+          "source_id": null,
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 5,
+        "bytes": 1460205,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "DESIGN_CHANGE"
+    },
+    {
+      "id": 10,
+      "family": "reviews",
+      "negative": true,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "EVALUATION_CHANGE"
+    },
+    {
+      "id": 11,
+      "family": "qualitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "RETRIEVED_PDF_PAGES",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/braun-clarke-2022-reflexive-thematic-guide.md",
+          "sha256": "6d22fdf0f688a5e2de3624fc56d73a9e87bea1826fd161606a25a10640e41fd3",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:braun-clarke-2022-reflexive-thematic-guide",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/byrne-2022-reflexive-thematic-worked-example.md",
+          "sha256": "cceb602dec48fa29bf720523b386fbc5e8a4996cb3837bd43b2e07632d24e911",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:byrne-2022-reflexive-thematic-worked-example",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/reflexive-thematic-analysis.md",
+          "sha256": "344ba709864f3e8d777c5d4dca8c615e6e6375de6f59cc8cb57e47ad680df56a",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:reflexive-thematic-analysis",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "PDF",
+          "path": "knowledge/methodology/pdfs/byrne-2022-reflexive-thematic-analysis.pdf",
+          "sha256": "fbe98aa82d7caea73f1bad2785eabe70c88c58a6f4b4037d8cb1d331f3abab3c",
+          "pdf_page": 21,
+          "evidence_grade": "PDF_TEXT_EXTRACTED_REVIEW_PENDING",
+          "source_id": null,
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0125.md",
+          "sha256": "c668304aebcc1b872c22d40ea76723fe5a43e001038d550a20b10726c7733c8b",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0125",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0128.md",
+          "sha256": "dfba6bfb598fe62acdae2ee5f416571fdfb294af9ff0f9a3af3166c16e007721",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0128",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 9,
+        "bytes": 3799430,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "FIRST_METHOD_QUESTION"
+    },
+    {
+      "id": 12,
+      "family": "qualitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "RETRIEVED_PDF_PAGES",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/sim-etal-2018-qualitative-sample-size.md",
+          "sha256": "270900540abf3109a5a582ca481e4f654716b3c9af8c9d90a4b23b14392013b9",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:sim-etal-2018-qualitative-sample-size",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/rijnsoever-2017-saturation-simulation.md",
+          "sha256": "acf11fae0407e9a26ea754fc2d5c943434d45238efca4094af998bc58057c563",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:rijnsoever-2017-saturation-simulation",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/hennink-kaiser-2022-saturation-review.md",
+          "sha256": "d5c66f9eeb846d890030869df70fb2ca5b76776d5e2e004f2dcdb6be6f68f1f5",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:hennink-kaiser-2022-saturation-review",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "PDF",
+          "path": "knowledge/methodology/pdfs/plos-pone-0181689.pdf",
+          "sha256": "cfcab6a0959325bcda344db383354c22664309782497d28348179a9dd3230701",
+          "pdf_page": 16,
+          "evidence_grade": "PDF_TEXT_EXTRACTED_REVIEW_PENDING",
+          "source_id": null,
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0185.md",
+          "sha256": "77d45f67f8a4f522525ed011fa43b56bc3ee97bd95d7b4aecb68db6533b0e9fc",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0185",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0186.md",
+          "sha256": "5c8fe92c94cf379ca1ccbbe98d4460b99e38cea0d541b9c6cc01624fb91456c9",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0186",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 9,
+        "bytes": 5154567,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "REVIEW_CHANGE"
+    },
+    {
+      "id": 13,
+      "family": "qualitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "ANALYSIS_CHANGE"
+    },
+    {
+      "id": 14,
+      "family": "qualitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/focus-group-design.md",
+          "sha256": "89a0472fab7d13f0fb533cbb9b61d92bf567ba946f22e3786279a48af31dbb80",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:focus-group-design",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931218,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "COLLECTION_CHANGE"
+    },
+    {
+      "id": 15,
+      "family": "qualitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "RETRIEVED_PDF_PAGES",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/grounded-theory-analytic-logic.md",
+          "sha256": "1f4e534ae7305c3316a3f55c78de1194a620184bfefa076e8e6a0fec16192c3c",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:grounded-theory-analytic-logic",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "PDF",
+          "path": "knowledge/methodology/pdfs/prigol-behrens-2019.pdf",
+          "sha256": "01bce687bc27e3d3c7014a1927fe906082ba50069c19b8744bab4ce2773fddce",
+          "pdf_page": 1,
+          "evidence_grade": "PDF_TEXT_EXTRACTED_REVIEW_PENDING",
+          "source_id": null,
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 5,
+        "bytes": 1346078,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "DESIGN_CHANGE"
+    },
+    {
+      "id": 16,
+      "family": "qualitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/case-study-bounded-design.md",
+          "sha256": "c656b1917470f643af5da1d7ae9532297c91af9711281f44b7e4a9247399c172",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:case-study-bounded-design",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931223,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "EVALUATION_CHANGE"
+    },
+    {
+      "id": 17,
+      "family": "qualitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/cardno-2018-policy-document-analysis.md",
+          "sha256": "67c1a93ff49b52391ef98ce9648fdd23738062783cd314abec51b12b48271bad",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:cardno-2018-policy-document-analysis",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0233.md",
+          "sha256": "db6eae2d6069ab1417fd0007c36b25dd8bafc4d7ad734a5176a719909b94295b",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0233",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0452.md",
+          "sha256": "06758eef3f4f42b5eab9db36b00d8422ea68140d6a9a232aff20301f4530f61e",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0452",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 6,
+        "bytes": 935782,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "FIRST_METHOD_QUESTION"
+    },
+    {
+      "id": 18,
+      "family": "qualitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "BIBLIOGRAPHIC_LEADS_ONLY",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0041.md",
+          "sha256": "53b58021d9781f7e5f0b3f84ec50b76d20587568a888ada11e68e4659f1094a8",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0041",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0139.md",
+          "sha256": "1f7480bd535ea64e12be48433573b7a5df21e7dfceafc719bacd56482e05ef35",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0139",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 5,
+        "bytes": 933024,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "REVIEW_CHANGE"
+    },
+    {
+      "id": 19,
+      "family": "qualitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "RETRIEVED_PDF_PAGES",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/tripp-2005-action-research-iterative-evidence.md",
+          "sha256": "2405b660afd40fde21d692412974f301f8d4cfa50316c7da2dfa8ebc7d794308",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:tripp-2005-action-research-iterative-evidence",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/koerich-et-al-2009-action-research.md",
+          "sha256": "a266aba6510460e9a29511285652fa5e3ff21d0eb99a844f6b4ab51ec74e3cbf",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:koerich-et-al-2009-action-research",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "PDF",
+          "path": "knowledge/methodology/pdfs/koerich-et-al-2009-action-research.pdf",
+          "sha256": "178ca5ae19c4e3fb2afee735b6a1e5c74ad804a2640c8be092e6df7bd28797d6",
+          "pdf_page": 3,
+          "evidence_grade": "PDF_TEXT_EXTRACTED_REVIEW_PENDING",
+          "source_id": null,
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 6,
+        "bytes": 1014007,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "ANALYSIS_CHANGE"
+    },
+    {
+      "id": 20,
+      "family": "qualitative",
+      "negative": true,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "COLLECTION_CHANGE"
+    },
+    {
+      "id": 21,
+      "family": "quantitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "DESIGN_CHANGE"
+    },
+    {
+      "id": 22,
+      "family": "quantitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/cattaneo-titiunik-2022-rdd.md",
+          "sha256": "b4a0e97e0bdf767f10c8887ffce6fd59bf135aaf44226c7f0484bad3cf125b3e",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:cattaneo-titiunik-2022-rdd",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/imbens-lemieux-2007-rdd-practice.md",
+          "sha256": "595f9a95e62426df8ff7561d313c4c0855ce10e4243997c3d3d1f3d490c8f92a",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:imbens-lemieux-2007-rdd-practice",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0261.md",
+          "sha256": "3161a7e51020e13757326f126a466ce0f62ae09fc0318f9c4ffe1a7e5828eefa",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0261",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0262.md",
+          "sha256": "4a96399a1e8f8a128a102e4251bd026d25d5805945e6b280aec6d276969eb33c",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0262",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 7,
+        "bytes": 936770,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "EVALUATION_CHANGE"
+    },
+    {
+      "id": 23,
+      "family": "quantitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "RETRIEVED_PDF_PAGES",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/interrupted-time-series-inference.md",
+          "sha256": "f0d420f9db1b57cec993581df330f1fc7816ec9bc10db30f9c08230fc77d114b",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:interrupted-time-series-inference",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "PDF",
+          "path": "knowledge/methodology/pdfs/lopez-bernal-cummins-gasparrini-2017.pdf",
+          "sha256": "9232ae91f9cdb1de826e3f14d78bd9c82acf96a7b7e7524c52cebf658352e5ff",
+          "pdf_page": 8,
+          "evidence_grade": "PDF_TEXT_EXTRACTED_REVIEW_PENDING",
+          "source_id": null,
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 5,
+        "bytes": 1413275,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "FIRST_METHOD_QUESTION"
+    },
+    {
+      "id": 24,
+      "family": "quantitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/harrer-etal-2022-meta-analysis-r.md",
+          "sha256": "8006030e79250b8eeb2e544c45d95e50800abe9fea95dbe8fc70d84a42eb8a9c",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:harrer-etal-2022-meta-analysis-r",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931251,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "REVIEW_CHANGE"
+    },
+    {
+      "id": 25,
+      "family": "quantitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/source-review-0158.md",
+          "sha256": "0dc196f18b1e8ab971c016715f51c56ed5a5983a01fa6c91aab08aea9425a614",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:source-review-0158",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0158.md",
+          "sha256": "e7e990c2fe0a8e6324f909071ae3eac667a0f9374ef297898c9accda8a7c93e7",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0158",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 5,
+        "bytes": 933503,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "ANALYSIS_CHANGE"
+    },
+    {
+      "id": 26,
+      "family": "quantitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/lietz-2009-survey-questionnaire.md",
+          "sha256": "61736b7c519202e35f93d2ed883ec21530a01019aed63f4875f3de56b6f953f4",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:lietz-2009-survey-questionnaire",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931275,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "COLLECTION_CHANGE"
+    },
+    {
+      "id": 27,
+      "family": "quantitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/lietz-2009-survey-questionnaire.md",
+          "sha256": "61736b7c519202e35f93d2ed883ec21530a01019aed63f4875f3de56b6f953f4",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:lietz-2009-survey-questionnaire",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931275,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "DESIGN_CHANGE"
+    },
+    {
+      "id": 28,
+      "family": "quantitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/source-review-0298.md",
+          "sha256": "b8daa781a3b032d16363c95cb6d713a7a42c69df278d9a6969aebaf0443576f3",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:source-review-0298",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0299.md",
+          "sha256": "a0191a1179c66d85f823b7fa41f24a04ebbe5a10f4e565dcff4da9e5f92bef92",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0299",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0298.md",
+          "sha256": "8962fd67a36488aa5839d6ecb01266fc20970f2c558e2fa33b53537b12697df5",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0298",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 6,
+        "bytes": 935071,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "EVALUATION_CHANGE"
+    },
+    {
+      "id": 29,
+      "family": "quantitative",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/conceicao-et-al-2026-spatial-ecological-regression.md",
+          "sha256": "5b36f25559823594461695df356578868d7a580a2928a02dcfeea281093951da",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:conceicao-et-al-2026-spatial-ecological-regression",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931657,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "FIRST_METHOD_QUESTION"
+    },
+    {
+      "id": 30,
+      "family": "quantitative",
+      "negative": true,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "REVIEW_CHANGE"
+    },
+    {
+      "id": 31,
+      "family": "design",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/saunders-lewis-thornhill-2023-onion.md",
+          "sha256": "61e567684c6a444ca39fbbfe03eb1fc98144ed64d0fe7bb9ed99ca3adc41e0f1",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:saunders-lewis-thornhill-2023-onion",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/design.md",
+          "sha256": "f0a704adb416980575f655ab90e31b739852f2cc3fdf294b8efdc06c39de0b25",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:design",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 5,
+        "bytes": 933594,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "ANALYSIS_CHANGE"
+    },
+    {
+      "id": 32,
+      "family": "design",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/mixed-methods-integration.md",
+          "sha256": "e69b4bf0e54519088d7cf83dc9983ee085e179588f3d549551d2babb186f1c05",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:mixed-methods-integration",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931115,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "COLLECTION_CHANGE"
+    },
+    {
+      "id": 33,
+      "family": "design",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/design-science.md",
+          "sha256": "7a0f36a80dade4e360f283f0981d4e58cd988f1d60b9a8104252edd5965e9e3c",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:design-science",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/hevner-2004-design-science.md",
+          "sha256": "39cf7785a5163e16a423453383fe32771c83c702a48ec54f37623c7ae2f63394",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:hevner-2004-design-science",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/peffers-2008-dsrm-process.md",
+          "sha256": "8b73141c36cf83eaf010febfdffec9fa9dac4b4d2fec37d3295ae2633a2971c2",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:peffers-2008-dsrm-process",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0154.md",
+          "sha256": "4aaa7921d3f23cbbdf5ff5f7e2c002b9e9c7512dc4f8c4d685c25032aa614ca1",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0154",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 7,
+        "bytes": 936935,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "DESIGN_CHANGE"
+    },
+    {
+      "id": 34,
+      "family": "design",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/eisenhardt-1989-building-theory-cases.md",
+          "sha256": "9c1d0b9ad6aaaaf683aa59f4189aa8869a38bf094a4fc33a473ba3331262a506",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:eisenhardt-1989-building-theory-cases",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931451,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "EVALUATION_CHANGE"
+    },
+    {
+      "id": 35,
+      "family": "design",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/alvesson-sandberg-2011-problematization.md",
+          "sha256": "ecd8d97ebf517c467c8ed845b6a10c78f3ad2970d18db0c0c0dbe93cc1255900",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:alvesson-sandberg-2011-problematization",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931614,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "FIRST_METHOD_QUESTION"
+    },
+    {
+      "id": 36,
+      "family": "design",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "RETRIEVED_PDF_PAGES",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/jaakkola-2020-four-conceptual-approaches.md",
+          "sha256": "f4f239bee2f34f18480c10bc1ceb0ca429bffca8d1d9d47ce6b3588083449d00",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:jaakkola-2020-four-conceptual-approaches",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "PDF",
+          "path": "knowledge/methodology/pdfs/jaakkola-2020-designing-conceptual-articles.pdf",
+          "sha256": "3ec15c06890a713057418e1a687a277ba86efe73f960cff558d84dc153260a66",
+          "pdf_page": 4,
+          "evidence_grade": "PDF_TEXT_EXTRACTED_REVIEW_PENDING",
+          "source_id": null,
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 5,
+        "bytes": 1254649,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "REVIEW_CHANGE"
+    },
+    {
+      "id": 37,
+      "family": "design",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "BIBLIOGRAPHIC_LEADS_ONLY",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0289.md",
+          "sha256": "3609cd033283322cad77b596604159d308529e5f40d37aa612dd5ac662178a2b",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0289",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 930990,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "ANALYSIS_CHANGE"
+    },
+    {
+      "id": 38,
+      "family": "design",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/bennett-fairfield-soifer-2019-process-tracing.md",
+          "sha256": "20e395738b5072fd1802fda4c8eb6e38c8859da1ece162d50f3be167b2207307",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:bennett-fairfield-soifer-2019-process-tracing",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0278.md",
+          "sha256": "ed4ded97cbfd6e6407d8371e4810cd9c104650a7c800d505b62a67eecee40e71",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0278",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0279.md",
+          "sha256": "c91e6bd22d62e7004225716c7e1100b4f7a0aa3528bfdb3859b6017c08327170",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0279",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 6,
+        "bytes": 934840,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "COLLECTION_CHANGE"
+    },
+    {
+      "id": 39,
+      "family": "design",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/institutional-grammar-2-2021-encoding-design.md",
+          "sha256": "16d2e4ca980cd2a7766fd5f346712045d6eaa070afb07ef985e1cb3c392a6e40",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:institutional-grammar-2-2021-encoding-design",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/siddiki-basurto-weible-2012-institutional-grammar-compliance.md",
+          "sha256": "b45543cf6afb11daae566f650d14b4a262b4f426045c03475edf92af8ffec702",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:siddiki-basurto-weible-2012-institutional-grammar-compliance",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0003.md",
+          "sha256": "48d28a1dd07de015df911c846846bebd5dcf0faad2386630215511e3d1202c8a",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0003",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0001.md",
+          "sha256": "0aaa9367f98d08fbc5052a42c471e18c804574beb2cc0d9829ef8459de7efa4b",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0001",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 7,
+        "bytes": 938951,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "DESIGN_CHANGE"
+    },
+    {
+      "id": 40,
+      "family": "design",
+      "negative": true,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "EVALUATION_CHANGE"
+    },
+    {
+      "id": 41,
+      "family": "integrity",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "FIRST_METHOD_QUESTION"
+    },
+    {
+      "id": 42,
+      "family": "integrity",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "REVIEW_CHANGE"
+    },
+    {
+      "id": 43,
+      "family": "integrity",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "ANALYSIS_CHANGE"
+    },
+    {
+      "id": 44,
+      "family": "integrity",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/multi-author-manuscript-governance.md",
+          "sha256": "f03fa84d1d360493dee398b3382348f5676cc33f9aaed38f7caaf0a4d6e47391",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:multi-author-manuscript-governance",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931114,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "COLLECTION_CHANGE"
+    },
+    {
+      "id": 45,
+      "family": "integrity",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "DESIGN_CHANGE"
+    },
+    {
+      "id": 46,
+      "family": "integrity",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/donthu-2021-bibliometric-how-to.md",
+          "sha256": "c88aeaf7908f8401f11ed80159f64c47b009a1b6da66e78b1d35f1eff3dfd3c6",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:donthu-2021-bibliometric-how-to",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 930988,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "EVALUATION_CHANGE"
+    },
+    {
+      "id": 47,
+      "family": "integrity",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "FIRST_METHOD_QUESTION"
+    },
+    {
+      "id": 48,
+      "family": "integrity",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/scientific-supplement-evidence.md",
+          "sha256": "a6d1216a8ac108a5d5596d8fc42664e6598065b0f6e0d72c6479707384fc51c5",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:scientific-supplement-evidence",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 930964,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "REVIEW_CHANGE"
+    },
+    {
+      "id": 49,
+      "family": "integrity",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "ANALYSIS_CHANGE"
+    },
+    {
+      "id": 50,
+      "family": "integrity",
+      "negative": true,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "COLLECTION_CHANGE"
+    },
+    {
+      "id": 51,
+      "family": "ai",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "DESIGN_CHANGE"
+    },
+    {
+      "id": 52,
+      "family": "ai",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/vikan-2025-rta-llm-support.md",
+          "sha256": "c600a58b01396c73c2f9eae8556283aacad89bc5e60226b9b85a311b719417fd",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:vikan-2025-rta-llm-support",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0052.md",
+          "sha256": "08750a4b6bdf3262cd3175d4f0310ace42a813b3144aa534f7fd81e34cd6532d",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0052",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0062.md",
+          "sha256": "5e5a862d3df6edbdc703a1a28d37510494f39a5d0b36cc1dc5c521da55aa3e4c",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0062",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 6,
+        "bytes": 935480,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "EVALUATION_CHANGE"
+    },
+    {
+      "id": 53,
+      "family": "ai",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/jones-2025-genai-disclosure-heuristic.md",
+          "sha256": "80b57469d06f3839212e508639c19901fd20e8a9a61e8da800f1985c0242348b",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:jones-2025-genai-disclosure-heuristic",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931635,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "FIRST_METHOD_QUESTION"
+    },
+    {
+      "id": 54,
+      "family": "ai",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "RETRIEVED_PDF_PAGES",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "PDF",
+          "path": "knowledge/methodology/pdfs/costa-bryda-christou-kasperiuniene-2025-ai-coresearcher.pdf",
+          "sha256": "46cc9ba2e44ea25cf888ff9f250a0431ab180474e611ba92464b3002f511240c",
+          "pdf_page": 11,
+          "evidence_grade": "PDF_TEXT_EXTRACTED_REVIEW_PENDING",
+          "source_id": null,
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0045.md",
+          "sha256": "64c218b3bd752a90b0acf72a92fe6959702cf7709ac4d0a9dad54490d8944f1b",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0045",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 5,
+        "bytes": 1692607,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "REVIEW_CHANGE"
+    },
+    {
+      "id": 55,
+      "family": "ai",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/nguyen-trung-2025-gaita-actor-thematic.md",
+          "sha256": "dce5a1a82b7edc6c7f4278ea33930e85642f810e6e70a654dbd621fd2bfe99b7",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:nguyen-trung-2025-gaita-actor-thematic",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931647,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "ANALYSIS_CHANGE"
+    },
+    {
+      "id": 56,
+      "family": "ai",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "BIBLIOGRAPHIC_LEADS_ONLY",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0043.md",
+          "sha256": "561588a108d6622d510f62a92ec262cd2d3e9af4bfddf8cea4f1e4acc4b89bf2",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0043",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0048.md",
+          "sha256": "e0fa837f1ab5fb47c11af14d10218c0bdb280b7430dd4bbca2fb40f5f0f985bf",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0048",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 5,
+        "bytes": 933302,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "COLLECTION_CHANGE"
+    },
+    {
+      "id": 57,
+      "family": "ai",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "BIBLIOGRAPHIC_LEADS_ONLY"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/jowsey-2025-reject-genai-reflexive-qualitative.md",
+          "sha256": "afa1c762bc64e1e4af37c54d5418de8c6ea8785e37864f16ebcda330ce6879db",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:jowsey-2025-reject-genai-reflexive-qualitative",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/jones-2025-genai-disclosure-heuristic.md",
+          "sha256": "80b57469d06f3839212e508639c19901fd20e8a9a61e8da800f1985c0242348b",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:jones-2025-genai-disclosure-heuristic",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        },
+        {
+          "kind": "LEAD",
+          "path": "knowledge/methodology/source_cards/src-0336.md",
+          "sha256": "6a912ca5370720f042a6a78c5de8debc9a675c21cff48a013c95b50bb0a232f1",
+          "pdf_page": null,
+          "evidence_grade": "P_BIBLIOGRAPHIC_PROSPECTING_NOT_SOURCE_EVIDENCE",
+          "source_id": "SRC-0336",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 6,
+        "bytes": 936659,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "DESIGN_CHANGE"
+    },
+    {
+      "id": 58,
+      "family": "ai",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "EVALUATION_CHANGE"
+    },
+    {
+      "id": 59,
+      "family": "ai",
+      "negative": false,
+      "valid_receipt": true,
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "channels": {
+        "editorial": "RETRIEVED",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [
+        {
+          "kind": "EDITORIAL",
+          "path": "knowledge/methodology/cards/misra-et-al-2026-inductive-deductive-code-comparison.md",
+          "sha256": "89483c376213886bee72dbd5b1565f7b472ac279a0c9a9312744b4d85cdc1ce0",
+          "pdf_page": null,
+          "evidence_grade": "I_EDITORIAL_SYNTHESIS_ONLY",
+          "source_id": "EDITORIAL:misra-et-al-2026-inductive-deductive-code-comparison",
+          "commit": "970f6f3d599532071234a4550d1d2e09a9616874"
+        }
+      ],
+      "transport": {
+        "requests": 4,
+        "bytes": 931696,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "FIRST_METHOD_QUESTION"
+    },
+    {
+      "id": 60,
+      "family": "ai",
+      "negative": true,
+      "valid_receipt": true,
+      "status": "NO_MATCH",
+      "channels": {
+        "editorial": "NO_MATCH_IN_CATALOG",
+        "pdf": "NO_MATCH_IN_PUBLIC_PDF_CATALOG",
+        "lead": "NO_MATCH"
+      },
+      "hits": [],
+      "transport": {
+        "requests": 3,
+        "bytes": 929235,
+        "max_requests": 10,
+        "max_bytes": 24000000,
+        "soft_deadline_seconds": 40
+      },
+      "trigger": "REVIEW_CHANGE"
+    }
+  ]
+}

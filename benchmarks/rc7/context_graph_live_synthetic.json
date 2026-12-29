@@ -1,0 +1,64 @@
+{
+  "synthetic_project": true,
+  "actual_subprocess": true,
+  "cli_exit": 0,
+  "query": "qualitative document analysis interviews source selection",
+  "decision": {
+    "status": "DECLARED_RESEARCHER_METHOD_FIELD_RECORDED_NOT_AUTHENTICATED",
+    "decision_id": "DEC-0002",
+    "route": "QUALITATIVE",
+    "field": "material_sources",
+    "value_sha256": "810ca34edb9a6eba7ff1e71dfec0eedc5c4363645404d6ae5ea9f52d9219d196",
+    "preflight_status": "DRAFT_REQUIRES_HUMAN_REVIEW",
+    "methodology_consultation": {
+      "trace_id": "TRACE-0002",
+      "status": "RETRIEVED_WITH_REVIEW_REQUIRED",
+      "pinned_corpus_verified": true,
+      "source_ids": [
+        "EDITORIAL:morgan-2022-qualitative-document-analysis",
+        "SRC-0009",
+        "SRC-0016"
+      ],
+      "application_assessed": false
+    },
+    "warning_count_acknowledged": 0,
+    "field_value_echoed": false,
+    "real_researcher_identity_independently_authenticated": false,
+    "scientific_suitability_validated": false,
+    "scientific_gate_approved": false,
+    "local_transaction_committed": true,
+    "google_drive_sync_verified": false
+  },
+  "lookup_source_edges": [
+    [
+      "TRACE-0002",
+      "SOURCE:EDITORIAL:morgan-2022-qualitative-document-analysis",
+      "VERIFIED_LOOKUP_OUTPUT"
+    ],
+    [
+      "TRACE-0002",
+      "SOURCE:SRC-0009",
+      "VERIFIED_LOOKUP_OUTPUT"
+    ],
+    [
+      "TRACE-0002",
+      "SOURCE:SRC-0016",
+      "VERIFIED_LOOKUP_OUTPUT"
+    ]
+  ],
+  "recorded_lookup_edges": [
+    [
+      "DEC-0002",
+      "TRACE-0002",
+      "DECLARED_METHOD_LOOKUP_REFERENCE"
+    ]
+  ],
+  "context_issues": [
+    "REGISTER_UNAVAILABLE:11_CADA_Control.csv",
+    "REGISTER_UNAVAILABLE:05_Evidence_Matrix.csv",
+    "REGISTER_UNAVAILABLE:03_Screening.csv",
+    "REGISTER_UNAVAILABLE:02_Search_Log.csv",
+    "REGISTER_UNAVAILABLE:09_Claims_Ledger.csv",
+    "REGISTER_UNAVAILABLE:19_Snapshots.csv"
+  ]
+}
