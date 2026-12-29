@@ -152,7 +152,7 @@ def run_script(args):
                 raise ValueError("CACHE_REQUIRES_EXPLICIT_CORPUS_PIN")
             private_dir(options["--cache-dir"],root)
         output=options["--receipt-output"]
-        if options.get("--ranker","legacy") not in {"legacy","hybrid_experimental","progressive_experimental"}:
+        if options.get("--ranker","quality_guarded") not in {"legacy","hybrid_experimental","progressive_experimental","quality_guarded"}:
             raise ValueError("METHOD_LOOKUP_RANKER_INVALID")
         if "--ref" in options and options["--ref"]!=PINNED_CORPUS:
             raise ValueError("METHOD_LOOKUP_PIN_REQUIRED")
@@ -192,7 +192,7 @@ def run_script(args):
         from methodology_receipt import validate
         try:
             recorded=json.loads(dest.read_text(encoding="utf-8"))
-            methodology_output_valid=validate(recorded) and recorded.get("trigger")==options["--trigger"] and recorded.get("query_sha256")==hashlib.sha256(options["--question"].encode()).hexdigest() and ("--ref" not in options or recorded.get("commit")==options["--ref"]) and recorded.get("ranker","legacy")==options.get("--ranker","legacy")
+            methodology_output_valid=validate(recorded) and recorded.get("trigger")==options["--trigger"] and recorded.get("query_sha256")==hashlib.sha256(options["--question"].encode()).hexdigest() and ("--ref" not in options or recorded.get("commit")==options["--ref"]) and recorded.get("ranker","legacy")==options.get("--ranker","quality_guarded")
         except (OSError,ValueError,TypeError):
             methodology_output_valid=False
     outputs_exist = all(entry["exists"] for entry in outputs_after)

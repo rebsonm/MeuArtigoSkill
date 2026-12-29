@@ -104,6 +104,7 @@ def query(
                 "operational_disposition":hit.get("operational_disposition"),
                 "rights_review":hit.get("rights_review"),
                 "mandatory_limitation":hit.get("mandatory_limitation"),
+                "retrieval_basis":hit.get("retrieval_basis"),
                 "github_commit": ref,
             })
     except (OSError, ValueError, urllib.error.URLError, TimeoutError):

@@ -31,8 +31,8 @@ and all existing logical request/byte/context bounds still apply.
 Different pins, unpinned records and changed bytes cannot hit. A corrupt
 local entry blocks that channel; do not silently trust it or replace it.
 The cache does not bypass rights checks or validate scientific meaning.
-The existing legacy ranker remains the default; no experimental ranking
-promotion in this step.
+Step 2 retained the legacy ranker. Step 3 uses the guarded legacy-first fallback
+for pinned live consultations; the broader experimental ranker stays opt-in.
 
 `consult_live_methodology.py --compact` is an explicit metadata-only view
 for locating material previously reviewed; it strips passages and is

@@ -20,6 +20,8 @@ def build(question,trigger,result):
     for kind,records in (("EDITORIAL",method.get("card_hits",[])),("PDF",method.get("pdf_hits",[])),("LEAD",result.get("bibliographic_leads",{}).get("hits",[]))):
         for hit in records:
             hits.append(dict(kind=kind,path=hit.get("path"),sha256=hit.get("sha256") or hit.get("origin_sha256"),pdf_page=hit.get("pdf_page"),evidence_grade=hit.get("citation_grade"),source_id=hit.get("canonical_id") or hit.get("source_id"),commit=hit.get("github_commit")))
+            if "evidence_state" in hit: hits[-1]["evidence_state"]=hit["evidence_state"]
+            if hit.get("retrieval_basis"): hits[-1]["retrieval_basis"]=hit["retrieval_basis"]
     receipt=dict(schema="MEU_ARTIGO_METHOD_LOOKUP_V1",trigger=trigger,attempted=True,recorded_at=datetime.now(timezone.utc).isoformat(),query_sha256=hashlib.sha256(question.encode()).hexdigest(),ranker=result.get("ranker","legacy"),commit=result.get("commit"),commit_resolution=result.get("commit_resolution"),status=result.get("status"),channels=channels,hits=hits,application_status="NOT_ASSESSED",scientific_gate_approved=False,claims_full_text_read=False)
     if "transport_cache" in result: receipt["transport_cache"]=result["transport_cache"]
     return receipt
@@ -64,7 +66,7 @@ def validate(receipt):
         c=receipt["transport_cache"]
         fields={"cache_hits","upstream_fetch_calls","cache_bytes","upstream_bytes","not_stored_capacity"}
         if not isinstance(c,dict) or set(c)!=fields|{"pinned_corpus"} or c["pinned_corpus"]!=PINNED_CORPUS or any(type(c[k]) is not int or c[k]<0 for k in fields) or c["cache_hits"]+c["upstream_fetch_calls"]>10 or c["cache_bytes"]+c["upstream_bytes"]>24_000_000: return False
-    if receipt.get("ranker","legacy") not in ("legacy","hybrid_experimental","progressive_experimental"): return False
+    if receipt.get("ranker","legacy") not in ("legacy","hybrid_experimental","progressive_experimental","quality_guarded"): return False
     if not isinstance(receipt.get("hits"),list): return False
     commit=receipt.get("commit")
     if receipt["hits"] and (not isinstance(commit,str) or not COMMIT.fullmatch(commit)): return False
@@ -73,6 +75,11 @@ def validate(receipt):
     for h in receipt["hits"]:
         if not isinstance(h,dict) or h.get("kind") not in ("EDITORIAL","PDF","LEAD") or not isinstance(h.get("path"),str) or not h["path"].startswith("knowledge/methodology/") or h.get("commit")!=commit or not isinstance(h.get("sha256"),str) or not SHA.fullmatch(h["sha256"]): return False
         if h.get("evidence_grade")!=GRADES[h["kind"]] or h.get("source_id")=="SRC-0385": return False
+        if "retrieval_basis" in h and h["retrieval_basis"] not in {"CONCEPT_FALLBACK_REVIEW_REQUIRED","RANKED_METADATA_REVIEW_REQUIRED"}: return False
+        if h.get("retrieval_basis")=="CONCEPT_FALLBACK_REVIEW_REQUIRED" and (h["kind"]!="EDITORIAL" or receipt.get("ranker")!="quality_guarded" or commit!=PINNED_CORPUS): return False
+        if "evidence_state" in h:
+            from methodology_quality import evidence_state
+            if h["evidence_state"] not in (evidence_state(h["kind"]),evidence_state(h["kind"],compact=True)): return False
         if commit==PINNED_CORPUS and not pinned_hit(h): return False
         if h["kind"]=="PDF" and (type(h.get("pdf_page")) is not int or h["pdf_page"]<1): return False
     kinds={h["kind"] for h in receipt["hits"]}

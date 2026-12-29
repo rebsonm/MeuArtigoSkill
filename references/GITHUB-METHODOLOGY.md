@@ -11,9 +11,9 @@ a command. Do not repeat on greetings or unchanged administrative turns.
 Installing a Skill does not itself make a request or grant new tools.
 
 - Preferred host operation: `python scripts/consult_live_methodology.py --question
-  'qualitative case study research design'`, substituting a *generic* method
+  'qualitative case study research design' --ref 970f6f3d599532071234a4550d1d2e09a9616874`, substituting a *generic* method
   query (not private project data). It needs real Python and outbound HTTPS.
-- Resolve the public main to one immutable commit and retrieve only relevant
+- Use the reviewed immutable corpus pin above for guarded lookup and cache reuse; explicitly requested current main discovery resolves to one immutable commit. Retrieve only relevant
   hash-checked cards, bibliographic leads and eligible PDF pages. If main
   resolution is unavailable the client labels its immutable historical fallback.
   If Python is absent but actual authorized GitHub/web read-only tools exist,
@@ -42,17 +42,17 @@ be installed and activated by the host.
 Preferred installed router:
 
 ```sh
-python scripts/consult_live_methodology.py --question 'integrative literature review'
+python scripts/consult_live_methodology.py --question 'integrative literature review' --ref 970f6f3d599532071234a4550d1d2e09a9616874
 ```
 
-With real Python and HTTPS, it resolves `refs/heads/main` via the public
+When the explicit reviewed pin is omitted, it resolves `refs/heads/main` via the public
 GitHub API to a 40-hex commit once, then queries at exactly that commit:
 `knowledge/methodology/catalog.json` (174 provisional editorial cards),
 `knowledge/methodology/source_registry_catalog.json` (475 [P] bibliographic
 prospecting cards) and `knowledge/methodology/pdf_catalog.json` (51
 individually catalogued public PDFs at the time of this change). Future
 published additions become discoverable through those **current catalogues**,
-not through filenames or bulk directory downloads. A card/PDF must be
+not through filenames or bulk directory downloads. The guarded fallback and pinned cross-channel link index are deliberately unavailable at an unreviewed commit. A card/PDF must be
 catalogued with compatible rights metadata and hashes. The clients restrict
 paths, number of results and excerpts, and reject digest mismatches.
 
@@ -205,6 +205,6 @@ python scripts/trace_execution.py run --action METHODOLOGY_LOOKUP_ATTEMPT --summ
 
 The recorder checks the output, query hash and trigger; a successful local execution is not independent proof of the remote provider. No-match and unavailable attempts remain visible, not successful evidence. Under native Drive, persist and independently read back the actual result and TRACE through authorized connector operations; no local sync assertion.
 
-The router pins each lookup to one SHA, limits shared calls/bytes and checks the 40-second soft deadline before each request (the current request can still run until its per-request timeout). The independent channel limits and structured disclaimers remain. The experimental FTS5/alias/RRF editorial ranker is opt-in via `--ranker hybrid_experimental`; the default legacy ranker is unchanged because the developer benchmark showed a precision reduction despite better recall. No external vector/graph service is installed. The public corpus and private research state must remain separate.
+The router pins each lookup to one SHA, limits shared calls/bytes and checks the 40-second soft deadline before each request (the current request can still run until its per-request timeout). The independent channel limits and structured disclaimers remain. The experimental FTS5/alias/RRF editorial ranker is opt-in via `--ranker hybrid_experimental`; the live router default is now quality_guarded: preserve every nonempty legacy editorial ranking; only a pinned-corpus miss permits a bounded two-concept fallback. Explicit legacy remains available; the broader experimental ranker is not promoted. See [methodological quality](methodological-quality.md). No external vector/graph service is installed. The public corpus and private research state must remain separate.
 
 For bibliographic metadata searches, retain exact provider query/date, provider counts, pagination and records; use `--intent COUNTER_EVIDENCE` where relevant and preserve that purpose in receipt/register. Provider COMPLETE is not exhaustive literature coverage; continue bounded batches and reconcile deduplication/eligibility. Read actual pages for full-text evidence, not DOI or abstract only.

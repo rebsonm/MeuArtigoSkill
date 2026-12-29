@@ -54,3 +54,10 @@ Before repeating discovery, apply the shared [scientific cache
 contract](scientific-cache.md). Gemini Web may inspect retained local
 proof if Python is available, but cannot execute the excluded network
 connectors. A changed or inaccessible local project binding is a miss.
+
+Step 3: follow [methodological quality](methodological-quality.md) and
+[matrix migration](matrix-migration.md). Never treat local stage approval or
+an observed Drive revision as atomic remote replacement. Both hosts must
+reopen the current baseline; use the same cooperative local transaction
+locks and reject stale worktrees. No remote migration without an actually
+available atomic multi-file transaction and readback.
