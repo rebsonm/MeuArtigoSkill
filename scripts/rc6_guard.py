@@ -8,6 +8,7 @@ import re
 import hashlib
 import json
 from methodology_receipt import validate as validate_method_receipt, TRIGGERS, PINNED_CORPUS
+from decision_presentation_guard import interaction_issues
 
 ROUTINE_STOPS={'host_limit','cost_boundary','permission_boundary','material_conflict','scientific_choice','gate_review','completed','blocked'}
 EVIDENCE_STAGES=('search_attempts','sources_identified','abstracts_read','texts_read','claims_supported','independent_reviews')
@@ -163,7 +164,7 @@ def check(state):
         require(len(current)==len(g.get('reservations',[])),'DUPLICATE_RESERVATION')
         require(set(g.get('previous_open_reservation_ids',[]))<=current,'RESERVATION_LOST')
     remaining=state.get('remaining_authorized_routine',0); reason=state.get('pause_reason')
-    if state.get('show_continue'):
+    if state.get('show_continue') or state.get('plain_continue'):
         require(remaining>0 and allowed and initialized and not pending and reason=='host_limit','INVALID_CONTINUE')
     if state.get('stopping'):
         require('remaining_authorized_routine' in state,'REMAINING_WORK_UNKNOWN')
@@ -173,6 +174,7 @@ def check(state):
         require(reason in ROUTINE_STOPS and reason!='completed','UNJUSTIFIED_PAUSE')
         if reason=='host_limit' and not pending:
             require(state.get('show_continue') is True or state.get('plain_continue') is True,'CONTINUATION_MISSING')
+    issues.extend(interaction_issues(state))
     if state.get('reask_confirmed_decision') and not state.get('material_change'):
         issues.append('REDUNDANT_DELIBERATION')
     if state.get('round_finished'):
