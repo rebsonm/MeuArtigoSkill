@@ -278,7 +278,10 @@ documented the actual methodological decision**:
       --evidence "Real original decision message/reference" \
       --rationale "Researcher's genuine substantive justification with limitations" \
       --option-id DOCUMENTS \
+      --methodology-trace TRACE-NNNN \
       --researcher-reviewed
+
+Use the generic query and trigger from the preflight to obtain the verified TRACE, or record an actual capability blocker with `--methodology-fallback`. See [scientific context](../references/scientific-context.md).
 
 The command is allowed only in an **explicitly authorized WORK_FALLBACK**
 local project (both `storage_mode=WORK_FALLBACK` and

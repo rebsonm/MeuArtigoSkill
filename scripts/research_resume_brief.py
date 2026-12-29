@@ -537,6 +537,14 @@ def guided_text(view: dict) -> str:
     ]
     if view["cycle_signal"] and view["cycle_signal"]["human_diagnostic_advised"]:
         lines.append("Attention: two equivalent executions produced no verified new output.")
+    context=view.get("scientific_context") or {}
+    if context:
+        lines.append("Recorded context references: "+", ".join(n["id"] for n in context.get("nodes",[])[:12]))
+        if context.get("issues") or context.get("unresolved_references"):
+            lines.append("Review context gaps in guided JSON before relying on these links.")
+    plan=view.get("methodology_context")
+    if plan and plan.get("required"):
+        lines.append("Method lookup required: "+plan["generic_query"]+" ("+plan["trigger"]+")")
     lines.append("Technical details are available on demand. No gate was approved.")
     return "\n".join(lines)
 
@@ -550,11 +558,22 @@ def main(argv: list[str] | None=None) -> int:
     try:
         snapshot = panel(a.project,mode=a.mode)
         result = from_panel(snapshot)
+        from scientific_context import graph, lookup_plan
+        field=result["recorded"].get("next_missing_method_field")
+        anchor="FIELD:"+field if field else result["recorded"].get("last_decision_id")
+        result["scientific_context"]=graph(a.project,anchor=anchor)
+        route=result["recorded"].get("method_route")
+        if field and route in ROUTES:
+            try: result["methodology_context"]=lookup_plan(route,field)
+            except ValueError: pass
         guided = (guided_view(result,root=a.project,overview=snapshot.get("overview"))
                   if a.format in {"guided","guided-json"} else None)
     except (ValueError,OSError,TypeError,KeyError,csv.Error,json.JSONDecodeError,UnicodeError) as exc:
         print("RESEARCH_RESUME_UNAVAILABLE: "+type(exc).__name__,file=sys.stderr)
         return 2
+    if guided is not None:
+        guided["scientific_context"]=result["scientific_context"]
+        guided["methodology_context"]=result.get("methodology_context")
     if a.format in {"json", "guided-json"}:
         print(json.dumps(result if a.format=="json" else guided,
                          sort_keys=True,ensure_ascii=False,indent=2))

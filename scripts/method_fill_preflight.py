@@ -280,6 +280,8 @@ def for_existing_project(project: Path, *, field: str|None=None,
         report["method_change_impact"] = preview_change(
             route, canonical_field, details.get(canonical_field), proposal,
             proposal_eligible=not invalid)
+        from scientific_context import lookup_plan
+        report["methodology_context"] = lookup_plan(route, canonical_field, details.get(canonical_field), proposal)
         # Keep the original quantitative response unchanged for clients of
         # the PR #95 pilot. Neither preview authorizes a field rewrite.
         if route == "QUANTITATIVE" and canonical_field == "inference_aim":

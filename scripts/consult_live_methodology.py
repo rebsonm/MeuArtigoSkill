@@ -148,7 +148,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--question", required=True)
     parser.add_argument("--ref", help="Optional immutable 40-hex commit for reproducibility")
-    parser.add_argument("--ranker",choices=["legacy","hybrid_experimental"],default="legacy")
+    parser.add_argument("--ranker",choices=["legacy","hybrid_experimental","progressive_experimental"],default="legacy")
     parser.add_argument("--trigger",choices=sorted(methodology_receipt.TRIGGERS))
     parser.add_argument("--receipt-output",type=Path,help="Exclusive NEW local metadata receipt, never a source transcript")
     args = parser.parse_args(argv)
@@ -175,7 +175,7 @@ def main(argv=None) -> int:
         result["consultation_receipt"]=receipt
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["status"] in {
-        "RETRIEVED_WITH_REVIEW_REQUIRED", "BIBLIOGRAPHIC_LEADS_ONLY"} else 2
+        "RETRIEVED_WITH_REVIEW_REQUIRED", "BIBLIOGRAPHIC_LEADS_ONLY", "NO_MATCH"} else 2
 
 
 if __name__ == "__main__":

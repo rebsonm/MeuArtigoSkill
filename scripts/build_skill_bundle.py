@@ -80,7 +80,7 @@ def list_sources(root: Path) -> list[Path]:
                     continue
                 if dirname=="assets" and path.suffix.lower()==".html" and path.name!="research_workspace.html":
                     raise ValueError(f"Only the exact reviewed UI template is permitted: {path}")
-                if path.suffix.lower() not in suffixes:
+                if path.suffix.lower() not in suffixes and path.relative_to(root).as_posix() != "references/methodology-source-pins.json":
                     raise ValueError(f"Unrecognized file could expose private material: {path}")
                 found.append(path)
     return sorted(found, key=lambda p: p.relative_to(root).as_posix())

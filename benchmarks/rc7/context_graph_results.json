@@ -1,0 +1,1563 @@
+{
+  "pinned_corpus": "970f6f3d599532071234a4550d1d2e09a9616874",
+  "field_coverage": {
+    "plain": 21,
+    "refined": 35,
+    "progressive": 42
+  },
+  "historical_results": {
+    "legacy": {
+      "positive_hit_queries": 39,
+      "negative_queries_with_hits": 0,
+      "cards_returned": 58
+    },
+    "hybrid_experimental": {
+      "positive_hit_queries": 47,
+      "negative_queries_with_hits": 0,
+      "cards_returned": 117
+    },
+    "progressive_experimental": {
+      "positive_hit_queries": 46,
+      "negative_queries_with_hits": 0,
+      "cards_returned": 76
+    }
+  },
+  "fields": [
+    {
+      "route": "INTEGRATIVE_REVIEW",
+      "field": "review_scope",
+      "plain": [
+        "reviews",
+        "elsbach-van-knippenberg-2020-integrative-reviews",
+        "grant-booth-2009-salsa-review-typology"
+      ],
+      "refined": [
+        "reviews",
+        "elsbach-van-knippenberg-2020-integrative-reviews",
+        "grant-booth-2009-salsa-review-typology"
+      ],
+      "progressive": [
+        "reviews",
+        "elsbach-van-knippenberg-2020-integrative-reviews",
+        "grant-booth-2009-salsa-review-typology"
+      ]
+    },
+    {
+      "route": "INTEGRATIVE_REVIEW",
+      "field": "selection_logic",
+      "plain": [],
+      "refined": [
+        "reviews"
+      ],
+      "progressive": [
+        "reviews"
+      ]
+    },
+    {
+      "route": "INTEGRATIVE_REVIEW",
+      "field": "appraisal_logic",
+      "plain": [],
+      "refined": [],
+      "progressive": [
+        "scientific-writing-productivity",
+        "literature-review-writing-practice"
+      ]
+    },
+    {
+      "route": "INTEGRATIVE_REVIEW",
+      "field": "synthesis_logic",
+      "plain": [
+        "reviews"
+      ],
+      "refined": [
+        "reviews"
+      ],
+      "progressive": [
+        "reviews"
+      ]
+    },
+    {
+      "route": "SYSTEMATIC_REVIEW",
+      "field": "review_scope",
+      "plain": [
+        "prisma-roses-selection",
+        "literature-review-writing-practice",
+        "grant-booth-2009-salsa-review-typology"
+      ],
+      "refined": [
+        "prisma-roses-selection",
+        "literature-review-writing-practice",
+        "grant-booth-2009-salsa-review-typology"
+      ],
+      "progressive": [
+        "prisma-roses-selection",
+        "literature-review-writing-practice",
+        "grant-booth-2009-salsa-review-typology"
+      ]
+    },
+    {
+      "route": "SYSTEMATIC_REVIEW",
+      "field": "eligibility_criteria",
+      "plain": [],
+      "refined": [
+        "prisma-2020-operational-reporting"
+      ],
+      "progressive": [
+        "prisma-2020-operational-reporting"
+      ]
+    },
+    {
+      "route": "SYSTEMATIC_REVIEW",
+      "field": "comprehensive_search_plan",
+      "plain": [],
+      "refined": [
+        "prisma-2020-operational-reporting",
+        "prisma-2020-reporting",
+        "prisma-roses-selection"
+      ],
+      "progressive": [
+        "prisma-2020-operational-reporting",
+        "prisma-2020-reporting",
+        "prisma-roses-selection"
+      ]
+    },
+    {
+      "route": "SYSTEMATIC_REVIEW",
+      "field": "screening_protocol",
+      "plain": [
+        "prisma-2020-operational-reporting"
+      ],
+      "refined": [
+        "prisma-2020-operational-reporting"
+      ],
+      "progressive": [
+        "prisma-2020-operational-reporting"
+      ]
+    },
+    {
+      "route": "SYSTEMATIC_REVIEW",
+      "field": "risk_of_bias_plan",
+      "plain": [],
+      "refined": [],
+      "progressive": [
+        "snyder-2019-literature-review-designs",
+        "marzi-et-al-2025-bslr-ten-steps"
+      ]
+    },
+    {
+      "route": "SYSTEMATIC_REVIEW",
+      "field": "synthesis_logic",
+      "plain": [
+        "literature-review-writing-practice",
+        "meta-analysis-design-and-reporting",
+        "reviews"
+      ],
+      "refined": [
+        "literature-review-writing-practice",
+        "meta-analysis-design-and-reporting",
+        "reviews"
+      ],
+      "progressive": [
+        "literature-review-writing-practice",
+        "meta-analysis-design-and-reporting",
+        "reviews"
+      ]
+    },
+    {
+      "route": "PROBLEMATIZING_REVIEW",
+      "field": "assumptions_to_question",
+      "plain": [],
+      "refined": [
+        "alvesson-sandberg-2011-problematization"
+      ],
+      "progressive": [
+        "alvesson-sandberg-2011-problematization"
+      ]
+    },
+    {
+      "route": "PROBLEMATIZING_REVIEW",
+      "field": "selection_logic",
+      "plain": [],
+      "refined": [],
+      "progressive": [
+        "alvesson-sandberg-2011-problematization",
+        "literature-review-writing-practice"
+      ]
+    },
+    {
+      "route": "PROBLEMATIZING_REVIEW",
+      "field": "counterpositions",
+      "plain": [],
+      "refined": [],
+      "progressive": []
+    },
+    {
+      "route": "PROBLEMATIZING_REVIEW",
+      "field": "interpretive_strategy",
+      "plain": [],
+      "refined": [],
+      "progressive": [
+        "alvesson-sandberg-2011-problematization"
+      ]
+    },
+    {
+      "route": "CONCEPTUAL_THEORY",
+      "field": "theoretical_problem",
+      "plain": [],
+      "refined": [],
+      "progressive": []
+    },
+    {
+      "route": "CONCEPTUAL_THEORY",
+      "field": "closest_prior_work",
+      "plain": [],
+      "refined": [],
+      "progressive": [
+        "literature-review-writing-practice"
+      ]
+    },
+    {
+      "route": "CONCEPTUAL_THEORY",
+      "field": "argument_strategy",
+      "plain": [],
+      "refined": [
+        "jaakkola-2020-four-conceptual-approaches"
+      ],
+      "progressive": [
+        "jaakkola-2020-four-conceptual-approaches"
+      ]
+    },
+    {
+      "route": "CONCEPTUAL_THEORY",
+      "field": "boundary_conditions",
+      "plain": [],
+      "refined": [],
+      "progressive": []
+    },
+    {
+      "route": "QUALITATIVE",
+      "field": "tradition",
+      "plain": [
+        "sampling-saturation-compatibility"
+      ],
+      "refined": [
+        "sampling-saturation-compatibility"
+      ],
+      "progressive": [
+        "sampling-saturation-compatibility"
+      ]
+    },
+    {
+      "route": "QUALITATIVE",
+      "field": "context_or_case",
+      "plain": [
+        "case-study-bounded-design"
+      ],
+      "refined": [
+        "case-study-bounded-design"
+      ],
+      "progressive": [
+        "case-study-bounded-design"
+      ]
+    },
+    {
+      "route": "QUALITATIVE",
+      "field": "sampling_logic",
+      "plain": [
+        "sampling-saturation-compatibility",
+        "qualitative-design-quality",
+        "qualitative-metaanalysis"
+      ],
+      "refined": [
+        "sampling-saturation-compatibility",
+        "qualitative-design-quality",
+        "qualitative-metaanalysis"
+      ],
+      "progressive": [
+        "sampling-saturation-compatibility",
+        "qualitative-design-quality",
+        "qualitative-metaanalysis"
+      ]
+    },
+    {
+      "route": "QUALITATIVE",
+      "field": "material_sources",
+      "plain": [],
+      "refined": [
+        "morgan-2022-qualitative-document-analysis"
+      ],
+      "progressive": [
+        "morgan-2022-qualitative-document-analysis"
+      ]
+    },
+    {
+      "route": "QUALITATIVE",
+      "field": "analysis_logic",
+      "plain": [
+        "morgan-2022-qualitative-document-analysis",
+        "source-checked-0009",
+        "qualitative-metaanalysis"
+      ],
+      "refined": [
+        "morgan-2022-qualitative-document-analysis",
+        "source-checked-0009",
+        "qualitative-metaanalysis"
+      ],
+      "progressive": [
+        "morgan-2022-qualitative-document-analysis",
+        "source-checked-0009",
+        "qualitative-metaanalysis"
+      ]
+    },
+    {
+      "route": "QUALITATIVE",
+      "field": "reflexivity_or_positioning",
+      "plain": [
+        "ibrahim-voyer-2025-llm-reflexivity",
+        "qualitative-design-quality",
+        "reflexive-thematic-analysis"
+      ],
+      "refined": [
+        "ibrahim-voyer-2025-llm-reflexivity",
+        "qualitative-design-quality",
+        "reflexive-thematic-analysis"
+      ],
+      "progressive": [
+        "ibrahim-voyer-2025-llm-reflexivity",
+        "qualitative-design-quality",
+        "reflexive-thematic-analysis"
+      ]
+    },
+    {
+      "route": "QUANTITATIVE",
+      "field": "inference_aim",
+      "plain": [
+        "design"
+      ],
+      "refined": [
+        "design"
+      ],
+      "progressive": [
+        "design"
+      ]
+    },
+    {
+      "route": "QUANTITATIVE",
+      "field": "population_or_unit",
+      "plain": [],
+      "refined": [],
+      "progressive": []
+    },
+    {
+      "route": "QUANTITATIVE",
+      "field": "sampling_logic",
+      "plain": [],
+      "refined": [
+        "rds-versus-snowball-sampling"
+      ],
+      "progressive": [
+        "rds-versus-snowball-sampling"
+      ]
+    },
+    {
+      "route": "QUANTITATIVE",
+      "field": "constructs_and_measures",
+      "plain": [],
+      "refined": [
+        "lietz-2009-survey-questionnaire"
+      ],
+      "progressive": [
+        "lietz-2009-survey-questionnaire"
+      ]
+    },
+    {
+      "route": "QUANTITATIVE",
+      "field": "data_sources",
+      "plain": [],
+      "refined": [
+        "reusing-public-datasets"
+      ],
+      "progressive": [
+        "reusing-public-datasets"
+      ]
+    },
+    {
+      "route": "QUANTITATIVE",
+      "field": "analysis_plan",
+      "plain": [
+        "meta-analysis-design-and-reporting"
+      ],
+      "refined": [
+        "meta-analysis-design-and-reporting"
+      ],
+      "progressive": [
+        "meta-analysis-design-and-reporting"
+      ]
+    },
+    {
+      "route": "QUANTITATIVE",
+      "field": "identification_or_inference_limits",
+      "plain": [],
+      "refined": [],
+      "progressive": [
+        "imbens-lemieux-2007-rdd-practice",
+        "cattaneo-titiunik-2022-rdd"
+      ]
+    },
+    {
+      "route": "MIXED_METHODS",
+      "field": "mixed_design",
+      "plain": [
+        "mixed-methods-integration",
+        "creswell-creswell-2021-mixed-research-design"
+      ],
+      "refined": [
+        "mixed-methods-integration",
+        "creswell-creswell-2021-mixed-research-design"
+      ],
+      "progressive": [
+        "mixed-methods-integration",
+        "creswell-creswell-2021-mixed-research-design"
+      ]
+    },
+    {
+      "route": "MIXED_METHODS",
+      "field": "quantitative_strand",
+      "plain": [
+        "mixed-methods-integration"
+      ],
+      "refined": [
+        "mixed-methods-integration"
+      ],
+      "progressive": [
+        "mixed-methods-integration"
+      ]
+    },
+    {
+      "route": "MIXED_METHODS",
+      "field": "qualitative_strand",
+      "plain": [
+        "mixed-methods-integration"
+      ],
+      "refined": [
+        "mixed-methods-integration"
+      ],
+      "progressive": [
+        "mixed-methods-integration"
+      ]
+    },
+    {
+      "route": "MIXED_METHODS",
+      "field": "integration_reason",
+      "plain": [
+        "mixed-methods-integration"
+      ],
+      "refined": [
+        "mixed-methods-integration"
+      ],
+      "progressive": [
+        "mixed-methods-integration"
+      ]
+    },
+    {
+      "route": "MIXED_METHODS",
+      "field": "integration_type",
+      "plain": [
+        "mixed-methods-integration"
+      ],
+      "refined": [
+        "mixed-methods-integration"
+      ],
+      "progressive": [
+        "mixed-methods-integration"
+      ]
+    },
+    {
+      "route": "MIXED_METHODS",
+      "field": "integration_point",
+      "plain": [
+        "mixed-methods-integration"
+      ],
+      "refined": [
+        "mixed-methods-integration"
+      ],
+      "progressive": [
+        "mixed-methods-integration"
+      ]
+    },
+    {
+      "route": "MIXED_METHODS",
+      "field": "meta_inference_plan",
+      "plain": [],
+      "refined": [
+        "mixed-methods-integration"
+      ],
+      "progressive": [
+        "mixed-methods-integration"
+      ]
+    },
+    {
+      "route": "MIXED_METHODS",
+      "field": "discordance_plan",
+      "plain": [],
+      "refined": [
+        "mixed-methods-integration"
+      ],
+      "progressive": [
+        "mixed-methods-integration"
+      ]
+    },
+    {
+      "route": "DESIGN_SCIENCE",
+      "field": "problem_context",
+      "plain": [],
+      "refined": [],
+      "progressive": [
+        "design",
+        "source-review-0182"
+      ]
+    },
+    {
+      "route": "DESIGN_SCIENCE",
+      "field": "artefact_type",
+      "plain": [],
+      "refined": [
+        "design-science",
+        "hevner-2004-design-science",
+        "peffers-2008-dsrm-process"
+      ],
+      "progressive": [
+        "design-science",
+        "hevner-2004-design-science",
+        "peffers-2008-dsrm-process"
+      ]
+    },
+    {
+      "route": "DESIGN_SCIENCE",
+      "field": "design_requirements",
+      "plain": [
+        "design-science",
+        "hevner-2004-design-science",
+        "peffers-2008-dsrm-process"
+      ],
+      "refined": [
+        "design-science",
+        "hevner-2004-design-science",
+        "peffers-2008-dsrm-process"
+      ],
+      "progressive": [
+        "design-science",
+        "hevner-2004-design-science",
+        "peffers-2008-dsrm-process"
+      ]
+    },
+    {
+      "route": "DESIGN_SCIENCE",
+      "field": "construction_plan",
+      "plain": [],
+      "refined": [
+        "design-science"
+      ],
+      "progressive": [
+        "design-science"
+      ]
+    },
+    {
+      "route": "DESIGN_SCIENCE",
+      "field": "evaluation_plan",
+      "plain": [
+        "design-science"
+      ],
+      "refined": [
+        "design-science"
+      ],
+      "progressive": [
+        "design-science"
+      ]
+    },
+    {
+      "route": "DESIGN_SCIENCE",
+      "field": "evaluation_criteria",
+      "plain": [
+        "design-science"
+      ],
+      "refined": [
+        "design-science"
+      ],
+      "progressive": [
+        "design-science"
+      ]
+    },
+    {
+      "route": "DESIGN_SCIENCE",
+      "field": "non_evaluated_claim_limits",
+      "plain": [],
+      "refined": [
+        "design-science"
+      ],
+      "progressive": [
+        "design-science"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "query": "como justificar uma revisão integrativa",
+      "targets": [
+        "elsbach-van-knippenberg-2020-integrative-reviews",
+        "reviews",
+        "snyder-2019-literature-review-designs"
+      ],
+      "legacy": [
+        "elsbach-van-knippenberg-2020-integrative-reviews",
+        "reviews",
+        "snyder-2019-literature-review-designs"
+      ],
+      "hybrid_experimental": [
+        "elsbach-van-knippenberg-2020-integrative-reviews",
+        "reviews",
+        "snyder-2019-literature-review-designs"
+      ],
+      "progressive_experimental": [
+        "elsbach-van-knippenberg-2020-integrative-reviews",
+        "reviews",
+        "snyder-2019-literature-review-designs"
+      ]
+    },
+    {
+      "query": "systematic review reporting PRISMA 2020",
+      "targets": [
+        "prisma-2020-operational-reporting",
+        "prisma-2020-reporting"
+      ],
+      "legacy": [
+        "prisma-2020-reporting",
+        "prisma-2020-operational-reporting",
+        "prisma-roses-selection"
+      ],
+      "hybrid_experimental": [
+        "prisma-2020-reporting",
+        "prisma-2020-operational-reporting",
+        "prisma-roses-selection"
+      ],
+      "progressive_experimental": [
+        "prisma-2020-reporting",
+        "prisma-2020-operational-reporting",
+        "prisma-roses-selection"
+      ]
+    },
+    {
+      "query": "protocolo prévio de revisão sistemática PRISMA-P",
+      "targets": [
+        "prisma-p-2015-protocol"
+      ],
+      "legacy": [
+        "prisma-p-2015-protocol",
+        "prisma-2020-reporting",
+        "sampaio-mancini-2007-systematic-review"
+      ],
+      "hybrid_experimental": [
+        "prisma-p-2015-protocol",
+        "prisma-2020-reporting",
+        "sampaio-mancini-2007-systematic-review"
+      ],
+      "progressive_experimental": [
+        "prisma-p-2015-protocol",
+        "prisma-2020-reporting",
+        "sampaio-mancini-2007-systematic-review"
+      ]
+    },
+    {
+      "query": "search strategy reporting PRISMA-S",
+      "targets": [
+        "prisma-s-2021-search-reporting"
+      ],
+      "legacy": [
+        "prisma-s-2021-search-reporting"
+      ],
+      "hybrid_experimental": [
+        "prisma-s-2021-search-reporting",
+        "prisma-2020-reporting",
+        "prisma-roses-selection"
+      ],
+      "progressive_experimental": [
+        "prisma-s-2021-search-reporting"
+      ]
+    },
+    {
+      "query": "revisão de escopo PRISMA-ScR",
+      "targets": [
+        "prisma-scr-2018-scoping"
+      ],
+      "legacy": [
+        "prisma-scr-2018-scoping"
+      ],
+      "hybrid_experimental": [
+        "prisma-scr-2018-scoping",
+        "reviews",
+        "grant-booth-2009-salsa-review-typology"
+      ],
+      "progressive_experimental": [
+        "prisma-scr-2018-scoping"
+      ]
+    },
+    {
+      "query": "evidence maps and ROSES reporting",
+      "targets": [
+        "prisma-roses-selection",
+        "roses-systematic-maps"
+      ],
+      "legacy": [
+        "roses-systematic-maps"
+      ],
+      "hybrid_experimental": [
+        "roses-systematic-maps",
+        "prisma-roses-selection"
+      ],
+      "progressive_experimental": [
+        "roses-systematic-maps"
+      ]
+    },
+    {
+      "query": "tipologia SALSA de Grant e Booth",
+      "targets": [
+        "grant-booth-2009-salsa-review-typology"
+      ],
+      "legacy": [
+        "grant-booth-2009-salsa-review-typology"
+      ],
+      "hybrid_experimental": [
+        "grant-booth-2009-salsa-review-typology",
+        "jaakkola-2020-four-conceptual-approaches"
+      ],
+      "progressive_experimental": [
+        "grant-booth-2009-salsa-review-typology"
+      ]
+    },
+    {
+      "query": "how to distinguish narrative and systematic literature reviews",
+      "targets": [
+        "literature-review-writing-practice",
+        "reviews",
+        "snyder-2019-literature-review-designs"
+      ],
+      "legacy": [
+        "literature-review-writing-practice",
+        "reviews"
+      ],
+      "hybrid_experimental": [
+        "literature-review-writing-practice",
+        "reviews",
+        "sampaio-mancini-2007-systematic-review"
+      ],
+      "progressive_experimental": [
+        "literature-review-writing-practice",
+        "reviews"
+      ]
+    },
+    {
+      "query": "bibliometria integrada à revisão sistemática B-SLR Marzi",
+      "targets": [
+        "marzi-et-al-2025-bslr-ten-steps"
+      ],
+      "legacy": [
+        "marzi-et-al-2025-bslr-ten-steps"
+      ],
+      "hybrid_experimental": [
+        "marzi-et-al-2025-bslr-ten-steps",
+        "snyder-2019-literature-review-designs",
+        "prisma-2020-reporting"
+      ],
+      "progressive_experimental": [
+        "marzi-et-al-2025-bslr-ten-steps"
+      ]
+    },
+    {
+      "query": "repair a leaking kitchen faucet",
+      "targets": [],
+      "legacy": [],
+      "hybrid_experimental": [],
+      "progressive_experimental": []
+    },
+    {
+      "query": "análise temática reflexiva Braun Clarke",
+      "targets": [
+        "braun-clarke-2022-reflexive-thematic-guide",
+        "byrne-2022-reflexive-thematic-worked-example",
+        "reflexive-thematic-analysis"
+      ],
+      "legacy": [
+        "braun-clarke-2022-reflexive-thematic-guide",
+        "byrne-2022-reflexive-thematic-worked-example",
+        "reflexive-thematic-analysis"
+      ],
+      "hybrid_experimental": [
+        "byrne-2022-reflexive-thematic-worked-example",
+        "braun-clarke-2022-reflexive-thematic-guide",
+        "reflexive-thematic-analysis"
+      ],
+      "progressive_experimental": [
+        "braun-clarke-2022-reflexive-thematic-guide",
+        "byrne-2022-reflexive-thematic-worked-example",
+        "reflexive-thematic-analysis"
+      ]
+    },
+    {
+      "query": "qualitative sample size before saturation",
+      "targets": [
+        "sampling-saturation-compatibility",
+        "sim-etal-2018-qualitative-sample-size",
+        "thematic-saturation"
+      ],
+      "legacy": [
+        "sim-etal-2018-qualitative-sample-size",
+        "rijnsoever-2017-saturation-simulation",
+        "hennink-kaiser-2022-saturation-review"
+      ],
+      "hybrid_experimental": [
+        "sim-etal-2018-qualitative-sample-size",
+        "rijnsoever-2017-saturation-simulation",
+        "hennink-kaiser-2022-saturation-review"
+      ],
+      "progressive_experimental": [
+        "sim-etal-2018-qualitative-sample-size",
+        "rijnsoever-2017-saturation-simulation",
+        "hennink-kaiser-2022-saturation-review"
+      ]
+    },
+    {
+      "query": "saturação de códigos versus significados",
+      "targets": [
+        "hennink-kaiser-2022-saturation-review"
+      ],
+      "legacy": [],
+      "hybrid_experimental": [
+        "thematic-saturation",
+        "rijnsoever-2017-saturation-simulation",
+        "sampling-saturation-compatibility"
+      ],
+      "progressive_experimental": [
+        "thematic-saturation",
+        "rijnsoever-2017-saturation-simulation"
+      ]
+    },
+    {
+      "query": "focus group interaction versus interviews",
+      "targets": [
+        "focus-group-design"
+      ],
+      "legacy": [
+        "focus-group-design"
+      ],
+      "hybrid_experimental": [
+        "focus-group-design",
+        "qualitative-design-quality",
+        "thematic-saturation"
+      ],
+      "progressive_experimental": [
+        "focus-group-design"
+      ]
+    },
+    {
+      "query": "teoria fundamentada construção iterativa de categorias",
+      "targets": [
+        "grounded-theory-analytic-logic",
+        "suddaby-2006-grounded-theory-not"
+      ],
+      "legacy": [
+        "grounded-theory-analytic-logic"
+      ],
+      "hybrid_experimental": [
+        "grounded-theory-analytic-logic",
+        "suddaby-2006-grounded-theory-not",
+        "eisenhardt-1989-building-theory-cases"
+      ],
+      "progressive_experimental": [
+        "grounded-theory-analytic-logic"
+      ]
+    },
+    {
+      "query": "case study bounded case and unit of analysis",
+      "targets": [
+        "case-study-bounded-design",
+        "yin-2018-case-study-design"
+      ],
+      "legacy": [
+        "case-study-bounded-design"
+      ],
+      "hybrid_experimental": [
+        "case-study-bounded-design",
+        "yin-2018-case-study-design"
+      ],
+      "progressive_experimental": [
+        "case-study-bounded-design"
+      ]
+    },
+    {
+      "query": "análise documental de políticas públicas",
+      "targets": [
+        "cardno-2018-policy-document-analysis",
+        "morgan-2022-qualitative-document-analysis",
+        "source-review-0011"
+      ],
+      "legacy": [
+        "cardno-2018-policy-document-analysis"
+      ],
+      "hybrid_experimental": [
+        "cardno-2018-policy-document-analysis",
+        "source-review-0268",
+        "source-review-0267"
+      ],
+      "progressive_experimental": [
+        "cardno-2018-policy-document-analysis"
+      ]
+    },
+    {
+      "query": "audit reliability in qualitative coding",
+      "targets": [
+        "content-analysis-reliability",
+        "source-checked-0146"
+      ],
+      "legacy": [],
+      "hybrid_experimental": [
+        "source-checked-0146",
+        "content-analysis-reliability",
+        "ibrahim-voyer-2025-llm-reflexivity"
+      ],
+      "progressive_experimental": [
+        "source-checked-0146",
+        "content-analysis-reliability"
+      ]
+    },
+    {
+      "query": "pesquisa ação participação e ciclos de melhoria",
+      "targets": [
+        "koerich-et-al-2009-action-research",
+        "tripp-2005-action-research-iterative-evidence"
+      ],
+      "legacy": [
+        "tripp-2005-action-research-iterative-evidence",
+        "koerich-et-al-2009-action-research"
+      ],
+      "hybrid_experimental": [
+        "tripp-2005-action-research-iterative-evidence",
+        "koerich-et-al-2009-action-research",
+        "sa-silva-2009-documentary-research"
+      ],
+      "progressive_experimental": [
+        "tripp-2005-action-research-iterative-evidence",
+        "koerich-et-al-2009-action-research"
+      ]
+    },
+    {
+      "query": "receita de bolo de cenoura",
+      "targets": [],
+      "legacy": [],
+      "hybrid_experimental": [],
+      "progressive_experimental": []
+    },
+    {
+      "query": "diferenças em diferenças tendências paralelas",
+      "targets": [
+        "roth-etal-2023-did-identification",
+        "santanna-2025-classical-2x2-did",
+        "source-review-0259"
+      ],
+      "legacy": [],
+      "hybrid_experimental": [
+        "roth-etal-2023-did-identification",
+        "source-review-0259"
+      ],
+      "progressive_experimental": [
+        "roth-etal-2023-did-identification",
+        "source-review-0259"
+      ]
+    },
+    {
+      "query": "regression discontinuity identification assumptions",
+      "targets": [
+        "cattaneo-titiunik-2022-rdd",
+        "imbens-lemieux-2007-rdd-practice"
+      ],
+      "legacy": [
+        "cattaneo-titiunik-2022-rdd",
+        "imbens-lemieux-2007-rdd-practice"
+      ],
+      "hybrid_experimental": [
+        "cattaneo-titiunik-2022-rdd",
+        "imbens-lemieux-2007-rdd-practice",
+        "interrupted-time-series-inference"
+      ],
+      "progressive_experimental": [
+        "cattaneo-titiunik-2022-rdd",
+        "imbens-lemieux-2007-rdd-practice"
+      ]
+    },
+    {
+      "query": "série temporal interrompida efeito causal",
+      "targets": [
+        "interrupted-time-series-inference"
+      ],
+      "legacy": [
+        "interrupted-time-series-inference"
+      ],
+      "hybrid_experimental": [
+        "interrupted-time-series-inference"
+      ],
+      "progressive_experimental": [
+        "interrupted-time-series-inference"
+      ]
+    },
+    {
+      "query": "meta analysis effect sizes and dependent estimates",
+      "targets": [
+        "harrer-etal-2022-meta-analysis-r",
+        "meta-analysis-design-and-reporting"
+      ],
+      "legacy": [
+        "harrer-etal-2022-meta-analysis-r"
+      ],
+      "hybrid_experimental": [
+        "harrer-etal-2022-meta-analysis-r",
+        "meta-analysis-design-and-reporting",
+        "qualitative-metaanalysis"
+      ],
+      "progressive_experimental": [
+        "harrer-etal-2022-meta-analysis-r"
+      ]
+    },
+    {
+      "query": "amostragem aleatória simples com R",
+      "targets": [
+        "source-review-0158"
+      ],
+      "legacy": [
+        "source-review-0158"
+      ],
+      "hybrid_experimental": [
+        "source-review-0158",
+        "sampling-saturation-compatibility",
+        "field-based-interview-sampling"
+      ],
+      "progressive_experimental": [
+        "source-review-0158"
+      ]
+    },
+    {
+      "query": "questionnaire wording measurement quality",
+      "targets": [
+        "lietz-2009-survey-questionnaire"
+      ],
+      "legacy": [
+        "lietz-2009-survey-questionnaire"
+      ],
+      "hybrid_experimental": [
+        "lietz-2009-survey-questionnaire"
+      ],
+      "progressive_experimental": [
+        "lietz-2009-survey-questionnaire"
+      ]
+    },
+    {
+      "query": "viés de não resposta em survey",
+      "targets": [
+        "survey-invitation-participation",
+        "survey-mode-nonresponse-bias"
+      ],
+      "legacy": [
+        "lietz-2009-survey-questionnaire"
+      ],
+      "hybrid_experimental": [
+        "lietz-2009-survey-questionnaire",
+        "survey-mode-nonresponse-bias",
+        "survey-invitation-participation"
+      ],
+      "progressive_experimental": [
+        "lietz-2009-survey-questionnaire"
+      ]
+    },
+    {
+      "query": "Monte Carlo simulation introduction",
+      "targets": [
+        "source-review-0298"
+      ],
+      "legacy": [
+        "source-review-0298"
+      ],
+      "hybrid_experimental": [
+        "source-review-0298"
+      ],
+      "progressive_experimental": [
+        "source-review-0298"
+      ]
+    },
+    {
+      "query": "regressão ecológica espacial dependência geográfica",
+      "targets": [
+        "conceicao-et-al-2026-spatial-ecological-regression",
+        "source-review-0270"
+      ],
+      "legacy": [
+        "conceicao-et-al-2026-spatial-ecological-regression"
+      ],
+      "hybrid_experimental": [
+        "conceicao-et-al-2026-spatial-ecological-regression"
+      ],
+      "progressive_experimental": [
+        "conceicao-et-al-2026-spatial-ecological-regression"
+      ]
+    },
+    {
+      "query": "how to tune a guitar string",
+      "targets": [],
+      "legacy": [],
+      "hybrid_experimental": [],
+      "progressive_experimental": []
+    },
+    {
+      "query": "cebola de pesquisa Saunders coerência do desenho",
+      "targets": [
+        "saunders-lewis-thornhill-2023-onion"
+      ],
+      "legacy": [
+        "saunders-lewis-thornhill-2023-onion",
+        "design"
+      ],
+      "hybrid_experimental": [
+        "saunders-lewis-thornhill-2023-onion",
+        "design",
+        "sa-silva-2009-documentary-research"
+      ],
+      "progressive_experimental": [
+        "saunders-lewis-thornhill-2023-onion",
+        "design"
+      ]
+    },
+    {
+      "query": "mixed methods integration beyond two datasets",
+      "targets": [
+        "creswell-creswell-2021-mixed-research-design",
+        "mixed-methods-integration"
+      ],
+      "legacy": [
+        "mixed-methods-integration"
+      ],
+      "hybrid_experimental": [
+        "mixed-methods-integration"
+      ],
+      "progressive_experimental": [
+        "mixed-methods-integration"
+      ]
+    },
+    {
+      "query": "design science avaliação de artefatos",
+      "targets": [
+        "design-science",
+        "hevner-2004-design-science",
+        "peffers-2008-dsrm-process"
+      ],
+      "legacy": [
+        "design-science",
+        "hevner-2004-design-science",
+        "peffers-2008-dsrm-process"
+      ],
+      "hybrid_experimental": [
+        "design-science",
+        "hevner-2004-design-science",
+        "peffers-2008-dsrm-process"
+      ],
+      "progressive_experimental": [
+        "design-science",
+        "hevner-2004-design-science",
+        "peffers-2008-dsrm-process"
+      ]
+    },
+    {
+      "query": "theory building from multiple case studies",
+      "targets": [
+        "eisenhardt-1989-building-theory-cases"
+      ],
+      "legacy": [
+        "eisenhardt-1989-building-theory-cases"
+      ],
+      "hybrid_experimental": [
+        "eisenhardt-1989-building-theory-cases",
+        "case-study-bounded-design",
+        "yin-2018-case-study-design"
+      ],
+      "progressive_experimental": [
+        "eisenhardt-1989-building-theory-cases"
+      ]
+    },
+    {
+      "query": "problematização de pressupostos Alvesson Sandberg",
+      "targets": [
+        "alvesson-sandberg-2011-problematization"
+      ],
+      "legacy": [
+        "alvesson-sandberg-2011-problematization"
+      ],
+      "hybrid_experimental": [
+        "alvesson-sandberg-2011-problematization"
+      ],
+      "progressive_experimental": [
+        "alvesson-sandberg-2011-problematization"
+      ]
+    },
+    {
+      "query": "conceptual article typology adaptation synthesis Jaakkola",
+      "targets": [
+        "jaakkola-2020-four-conceptual-approaches"
+      ],
+      "legacy": [
+        "jaakkola-2020-four-conceptual-approaches"
+      ],
+      "hybrid_experimental": [
+        "jaakkola-2020-four-conceptual-approaches"
+      ],
+      "progressive_experimental": [
+        "jaakkola-2020-four-conceptual-approaches"
+      ]
+    },
+    {
+      "query": "análise comparativa qualitativa calibração necessidade suficiência",
+      "targets": [
+        "couto-albala-2022-public-policy-qca",
+        "thiem-2017-qca"
+      ],
+      "legacy": [],
+      "hybrid_experimental": [
+        "thiem-2017-qca",
+        "morgan-2022-qualitative-document-analysis",
+        "qualitative-metaanalysis"
+      ],
+      "progressive_experimental": [
+        "thiem-2017-qca",
+        "morgan-2022-qualitative-document-analysis"
+      ]
+    },
+    {
+      "query": "process tracing evidentiary tests",
+      "targets": [
+        "bennett-fairfield-soifer-2019-process-tracing"
+      ],
+      "legacy": [
+        "bennett-fairfield-soifer-2019-process-tracing"
+      ],
+      "hybrid_experimental": [
+        "bennett-fairfield-soifer-2019-process-tracing"
+      ],
+      "progressive_experimental": [
+        "bennett-fairfield-soifer-2019-process-tracing"
+      ]
+    },
+    {
+      "query": "gramática institucional codificação de regras",
+      "targets": [
+        "institutional-grammar-2-2021-encoding-design",
+        "siddiki-basurto-weible-2012-institutional-grammar-compliance"
+      ],
+      "legacy": [
+        "institutional-grammar-2-2021-encoding-design",
+        "siddiki-basurto-weible-2012-institutional-grammar-compliance"
+      ],
+      "hybrid_experimental": [
+        "institutional-grammar-2-2021-encoding-design",
+        "siddiki-basurto-weible-2012-institutional-grammar-compliance"
+      ],
+      "progressive_experimental": [
+        "institutional-grammar-2-2021-encoding-design",
+        "siddiki-basurto-weible-2012-institutional-grammar-compliance"
+      ]
+    },
+    {
+      "query": "horário de voo para Marte",
+      "targets": [],
+      "legacy": [],
+      "hybrid_experimental": [],
+      "progressive_experimental": []
+    },
+    {
+      "query": "reprodutibilidade computacional cadeia de insumos e resultados",
+      "targets": [
+        "computational-research-notebook",
+        "reproducible-computational-workflow"
+      ],
+      "legacy": [],
+      "hybrid_experimental": [
+        "reproducible-computational-workflow"
+      ],
+      "progressive_experimental": [
+        "reproducible-computational-workflow"
+      ]
+    },
+    {
+      "query": "how to use public datasets with appropriate research fit",
+      "targets": [
+        "reusing-public-datasets"
+      ],
+      "legacy": [],
+      "hybrid_experimental": [
+        "reusing-public-datasets"
+      ],
+      "progressive_experimental": [
+        "reusing-public-datasets"
+      ]
+    },
+    {
+      "query": "privacidade ao compartilhar dados de pesquisa humana",
+      "targets": [
+        "davison-et-al-2024-ethics-sharing-qualitative-data",
+        "open-human-research-privacy"
+      ],
+      "legacy": [],
+      "hybrid_experimental": [
+        "nguyen-welch-2025-epistemic-risks-qualitative-ai",
+        "costa-et-al-2025-abductivai-collaboration",
+        "vikan-et-al-2025-rta-offline-llm-limitations"
+      ],
+      "progressive_experimental": [
+        "nguyen-welch-2025-epistemic-risks-qualitative-ai",
+        "costa-et-al-2025-abductivai-collaboration"
+      ]
+    },
+    {
+      "query": "transparent collaborative manuscript author accountability",
+      "targets": [
+        "multi-author-manuscript-governance"
+      ],
+      "legacy": [
+        "multi-author-manuscript-governance"
+      ],
+      "hybrid_experimental": [
+        "multi-author-manuscript-governance"
+      ],
+      "progressive_experimental": [
+        "multi-author-manuscript-governance"
+      ]
+    },
+    {
+      "query": "bibliometria não demonstra qualidade do conhecimento",
+      "targets": [
+        "bibliometrics-claim-boundary",
+        "source-review-0353",
+        "zupic-cater-2015-bibliometric-methods"
+      ],
+      "legacy": [],
+      "hybrid_experimental": [
+        "bibliometrics-claim-boundary",
+        "zupic-cater-2015-bibliometric-methods",
+        "marzi-et-al-2025-bslr-ten-steps"
+      ],
+      "progressive_experimental": [
+        "bibliometrics-claim-boundary",
+        "zupic-cater-2015-bibliometric-methods"
+      ]
+    },
+    {
+      "query": "reproducible bibliometric analysis Donthu",
+      "targets": [
+        "donthu-2021-bibliometric-how-to"
+      ],
+      "legacy": [
+        "donthu-2021-bibliometric-how-to"
+      ],
+      "hybrid_experimental": [
+        "donthu-2021-bibliometric-how-to",
+        "bibliometrics-claim-boundary",
+        "reproducible-computational-workflow"
+      ],
+      "progressive_experimental": [
+        "donthu-2021-bibliometric-how-to"
+      ]
+    },
+    {
+      "query": "referências responsáveis evidência em vez de prestígio",
+      "targets": [
+        "responsible-referencing-practice"
+      ],
+      "legacy": [],
+      "hybrid_experimental": [],
+      "progressive_experimental": []
+    },
+    {
+      "query": "scientific supplements complete audit trail",
+      "targets": [
+        "scientific-supplement-evidence"
+      ],
+      "legacy": [
+        "scientific-supplement-evidence"
+      ],
+      "hybrid_experimental": [
+        "scientific-supplement-evidence"
+      ],
+      "progressive_experimental": [
+        "scientific-supplement-evidence"
+      ]
+    },
+    {
+      "query": "testes de software não são validação científica",
+      "targets": [
+        "research-software-robustness"
+      ],
+      "legacy": [],
+      "hybrid_experimental": [],
+      "progressive_experimental": []
+    },
+    {
+      "query": "best ice cream flavors",
+      "targets": [],
+      "legacy": [],
+      "hybrid_experimental": [],
+      "progressive_experimental": []
+    },
+    {
+      "query": "reflexividade tecnológica no uso de LLM",
+      "targets": [
+        "ibrahim-voyer-2025-llm-reflexivity",
+        "ibrahim-voyer-2025-technological-reflexivity"
+      ],
+      "legacy": [],
+      "hybrid_experimental": [
+        "sampaio-sabbatini-limongi-2024-research-ai",
+        "ibrahim-voyer-2025-technological-reflexivity",
+        "ibrahim-voyer-2025-llm-reflexivity"
+      ],
+      "progressive_experimental": [
+        "sampaio-sabbatini-limongi-2024-research-ai",
+        "ibrahim-voyer-2025-technological-reflexivity"
+      ]
+    },
+    {
+      "query": "AI thematic interpretation and human ownership",
+      "targets": [
+        "vikan-2025-rta-llm-support",
+        "vikan-et-al-2025-rta-offline-llm-limitations",
+        "wise-gresalfi-spencer-smith-2026-ai-in-the-loop"
+      ],
+      "legacy": [
+        "vikan-2025-rta-llm-support"
+      ],
+      "hybrid_experimental": [
+        "vikan-2025-rta-llm-support"
+      ],
+      "progressive_experimental": [
+        "vikan-2025-rta-llm-support"
+      ]
+    },
+    {
+      "query": "declarar uso de GenAI heurística rastreabilidade",
+      "targets": [
+        "jones-2025-genai-disclosure-heuristic",
+        "sampaio-sabbatini-limongi-2024-research-ai"
+      ],
+      "legacy": [
+        "jones-2025-genai-disclosure-heuristic"
+      ],
+      "hybrid_experimental": [
+        "jones-2025-genai-disclosure-heuristic",
+        "sampaio-sabbatini-limongi-2024-research-ai",
+        "jowsey-2025-reject-genai-reflexive-qualitative"
+      ],
+      "progressive_experimental": [
+        "jones-2025-genai-disclosure-heuristic"
+      ]
+    },
+    {
+      "query": "AbductivAI qualitative collaboration",
+      "targets": [
+        "costa-et-al-2025-abductivai-collaboration"
+      ],
+      "legacy": [],
+      "hybrid_experimental": [],
+      "progressive_experimental": []
+    },
+    {
+      "query": "GAITA ACTOR análise temática assistida",
+      "targets": [
+        "nguyen-trung-2025-gaita-actor-thematic"
+      ],
+      "legacy": [
+        "nguyen-trung-2025-gaita-actor-thematic"
+      ],
+      "hybrid_experimental": [
+        "nguyen-trung-2025-gaita-actor-thematic",
+        "byrne-2022-reflexive-thematic-worked-example",
+        "vikan-2025-rta-llm-support"
+      ],
+      "progressive_experimental": [
+        "nguyen-trung-2025-gaita-actor-thematic"
+      ]
+    },
+    {
+      "query": "AI hallucinated quotations thematic analysis",
+      "targets": [
+        "jowsey-et-al-2025-frankenstein-copilot-validity"
+      ],
+      "legacy": [],
+      "hybrid_experimental": [
+        "byrne-2022-reflexive-thematic-worked-example",
+        "vikan-2025-rta-llm-support",
+        "nowell-2017-trustworthy-analysis"
+      ],
+      "progressive_experimental": [
+        "byrne-2022-reflexive-thematic-worked-example",
+        "vikan-2025-rta-llm-support"
+      ]
+    },
+    {
+      "query": "contestação ao uso de GenAI pesquisa qualitativa reflexiva",
+      "targets": [
+        "jowsey-2025-reject-genai-reflexive-qualitative",
+        "nguyen-welch-2025-engaged-scholarship-anti-genai"
+      ],
+      "legacy": [
+        "jowsey-2025-reject-genai-reflexive-qualitative",
+        "jones-2025-genai-disclosure-heuristic"
+      ],
+      "hybrid_experimental": [
+        "jowsey-2025-reject-genai-reflexive-qualitative",
+        "jones-2025-genai-disclosure-heuristic",
+        "sampaio-sabbatini-limongi-2024-research-ai"
+      ],
+      "progressive_experimental": [
+        "jowsey-2025-reject-genai-reflexive-qualitative",
+        "jones-2025-genai-disclosure-heuristic"
+      ]
+    },
+    {
+      "query": "commercial AI analysis claims do not establish scientific validity",
+      "targets": [
+        "paulus-marone-2024-commercial-claims",
+        "responsible-ai-research-assistance"
+      ],
+      "legacy": [],
+      "hybrid_experimental": [],
+      "progressive_experimental": []
+    },
+    {
+      "query": "comparar códigos de LLM e humanos sem confundir validade",
+      "targets": [
+        "castellanos-et-al-2025-llm-human-theme-agreement",
+        "misra-et-al-2026-inductive-deductive-code-comparison"
+      ],
+      "legacy": [
+        "misra-et-al-2026-inductive-deductive-code-comparison"
+      ],
+      "hybrid_experimental": [
+        "misra-et-al-2026-inductive-deductive-code-comparison"
+      ],
+      "progressive_experimental": [
+        "misra-et-al-2026-inductive-deductive-code-comparison"
+      ]
+    },
+    {
+      "query": "change a bicycle tire",
+      "targets": [],
+      "legacy": [],
+      "hybrid_experimental": [],
+      "progressive_experimental": []
+    }
+  ],
+  "independent_relevance_review": false
+}

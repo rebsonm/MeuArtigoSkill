@@ -133,7 +133,7 @@ def run_script(args):
         if not output_dir.is_relative_to(root):
             raise ValueError("Deduplication output directory must remain inside the workspace")
     if script == "consult_live_methodology.py":
-        from methodology_receipt import TRIGGERS
+        from methodology_receipt import TRIGGERS, PINNED_CORPUS
         cfg_path=root/MGMT/"PROJECT_CONFIG.json"
         if cfg_path.is_symlink() or not cfg_path.is_file():
             raise ValueError("CANONICAL_CONFIG_REQUIRED")
@@ -141,10 +141,15 @@ def run_script(args):
         if cfg.get("storage_mode")!="WORK_FALLBACK" or cfg.get("fallback_authorized") is not True:
             raise ValueError("AUTHORIZED_LOCAL_FALLBACK_REQUIRED")
         # Exactly these flags, each once; output must be a new project-relative receipt.
-        if len(argv)!=6 or set(argv[::2])!={"--question","--trigger","--receipt-output"}:
+        flags={"--question","--trigger","--receipt-output"}
+        if len(argv) not in (6,8,10) or not flags.issubset(set(argv[::2])) or not set(argv[::2]).issubset(flags|{"--ref","--ranker"}) or len(set(argv[::2]))!=len(argv[::2]):
             raise ValueError("REQUIRE_GENERIC_QUERY_TRIGGER_AND_RECEIPT_OUTPUT")
         options=dict(zip(argv[::2],argv[1::2]))
         output=options["--receipt-output"]
+        if options.get("--ranker","legacy") not in {"legacy","hybrid_experimental","progressive_experimental"}:
+            raise ValueError("METHOD_LOOKUP_RANKER_INVALID")
+        if "--ref" in options and options["--ref"]!=PINNED_CORPUS:
+            raise ValueError("METHOD_LOOKUP_PIN_REQUIRED")
         if options["--trigger"] not in TRIGGERS or args.outputs!=[output] or args.inputs:
             raise ValueError("METHODOLOGY_TRACE_OUTPUT_CONFLICT")
         dest=safe_file(root,output)
@@ -181,7 +186,7 @@ def run_script(args):
         from methodology_receipt import validate
         try:
             recorded=json.loads(dest.read_text(encoding="utf-8"))
-            methodology_output_valid=validate(recorded) and recorded.get("trigger")==options["--trigger"] and recorded.get("query_sha256")==hashlib.sha256(options["--question"].encode()).hexdigest()
+            methodology_output_valid=validate(recorded) and recorded.get("trigger")==options["--trigger"] and recorded.get("query_sha256")==hashlib.sha256(options["--question"].encode()).hexdigest() and ("--ref" not in options or recorded.get("commit")==options["--ref"]) and recorded.get("ranker","legacy")==options.get("--ranker","legacy")
         except (OSError,ValueError,TypeError):
             methodology_output_valid=False
     outputs_exist = all(entry["exists"] for entry in outputs_after)
@@ -210,7 +215,8 @@ def run_script(args):
         "inputs_before": before, "inputs_after": inputs_after,
         "outputs_before": outputs_before, "outputs_after": outputs_after,
         "limits": "Confirms a local script execution only, not an external service result or scientific conclusion.",
-        **({"methodology_output_valid":methodology_output_valid} if script=="consult_live_methodology.py" else {}),
+        **({"methodology_output_valid":methodology_output_valid,
+            "local_project_binding":hashlib.sha256(str(root.resolve()).encode()).hexdigest()} if script=="consult_live_methodology.py" else {}),
     }
     relative = f"{RECEIPTS}/{tid}.json"
     receipt_path = safe_file(root, relative)

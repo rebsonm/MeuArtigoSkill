@@ -200,7 +200,7 @@ At the first material methodological question or on design/collection/analysis/r
 In explicitly authorized local WORK_FALLBACK, `trace_execution.py run` can invoke the live router as an allowlisted action with a new project-local metadata receipt. Use the existing TRACE register; no new identifiers. For example, with PROJECT an authorized local project and a new output name:
 
 ```sh
-python scripts/trace_execution.py run PROJECT --action METHODOLOGY_LOOKUP_ATTEMPT --summary "Generic methodological lookup" --script consult_live_methodology.py --output 00_Gestao_e_Continuidade/method_lookup_01.json -- --question "qualitative case study" --trigger DESIGN_CHANGE --receipt-output 00_Gestao_e_Continuidade/method_lookup_01.json
+python scripts/trace_execution.py run --action METHODOLOGY_LOOKUP_ATTEMPT --summary "Generic methodological lookup" --script consult_live_methodology.py --output 00_Gestao_e_Continuidade/method_lookup_01.json PROJECT -- --question "qualitative case study" --trigger DESIGN_CHANGE --ref 970f6f3d599532071234a4550d1d2e09a9616874 --receipt-output 00_Gestao_e_Continuidade/method_lookup_01.json
 ```
 
 The recorder checks the output, query hash and trigger; a successful local execution is not independent proof of the remote provider. No-match and unavailable attempts remain visible, not successful evidence. Under native Drive, persist and independently read back the actual result and TRACE through authorized connector operations; no local sync assertion.
