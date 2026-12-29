@@ -83,7 +83,7 @@ class RetrievalBudget:
         return bounded
 
 def query(question: str, *, ref: str | None = None, head_resolver=None,
-          card_fetch=None, pdf_fetch=None, registry_fetch=None, ranker="legacy", cache_dir=None, compact=False) -> dict:
+          card_fetch=None, pdf_fetch=None, registry_fetch=None, ranker="quality_guarded", cache_dir=None, compact=False) -> dict:
     if not isinstance(question, str) or not question.strip() or len(question) > 800:
         raise ValueError("QUESTION_INVALID")
     source_status = "EXPLICIT_IMMUTABLE_COMMIT"
@@ -145,6 +145,16 @@ def query(question: str, *, ref: str | None = None, head_resolver=None,
         "private_sources_accessed": False,
         "scientific_quality_validated": False,
     }
+    from methodology_quality import evidence_state
+    for kind,hits in (("EDITORIAL",method_result["card_hits"]),("PDF",method_result["pdf_hits"]),("LEAD",lead_result.get("hits",[]))):
+        for hit in hits:
+            hit["evidence_state"]=evidence_state(kind,compact=compact)
+    if ref==PINNED_CORPUS:
+        try:
+            from offline_methodology_lookup import related_metadata
+            result["related_metadata"]=related_metadata(method_result["card_hits"]+method_result["pdf_hits"]+lead_result.get("hits",[]))
+        except (ValueError,OSError,KeyError,TypeError):
+            result["related_metadata"]={"status":"UNAVAILABLE_OR_BLOCKED","links":[]}
     if cache:
         result["transport_cache"] = cache.stats()
     if compact:
@@ -153,11 +163,16 @@ def query(question: str, *, ref: str | None = None, head_resolver=None,
         for _, hits in (("cards",method_result["card_hits"]),("pdf",method_result["pdf_hits"]),("leads",lead_result.get("hits",[]))):
             for hit in hits:
                 for k in list(hit):
-                    if k not in {"path","sha256","origin_sha256","github_commit","pdf_page","citation_grade","canonical_id","source_id","title","license","doi","mandatory_limitation","operational_disposition","page_label_verified","must_verify_printed_page_and_source","must_not_claim_primary_source_read","primary_source_directly_verified","rights_review"}:
+                    if k not in {"path","sha256","origin_sha256","github_commit","pdf_page","citation_grade","canonical_id","source_id","title","license","doi","mandatory_limitation","operational_disposition","page_label_verified","must_verify_printed_page_and_source","must_not_claim_primary_source_read","primary_source_directly_verified","rights_review","evidence_state","retrieval_basis","bibliographic_lead_doi"}:
                         del hit[k]
         method_result["retrieved_context_chars"]=method_result.get("returned_context_chars")
         method_result["returned_context_chars"]=0
         result["context_view"]="METADATA_ONLY_REVIEW_ORIGINAL_REQUIRED"
+        if result.get("related_metadata",{}).get("status")=="METADATA_LINKS_ONLY":
+            related=result["related_metadata"]
+            result["related_metadata"]={"status":"METADATA_LINKS_OMITTED_FOR_COMPACT_VIEW",
+                "link_count":len(related["links"]),"truncated":related["truncated"],
+                "source_read":False,"scientific_validation":False}
         # Preserve just the provenance/status fields used by the receipt.
         result["methodology"]={k:method_result[k] for k in
           ("card_status","pdf_status","card_hits","pdf_hits","returned_context_chars","retrieved_context_chars")}
@@ -170,7 +185,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--question", required=True)
     parser.add_argument("--ref", help="Optional immutable 40-hex commit for reproducibility")
-    parser.add_argument("--ranker",choices=["legacy","hybrid_experimental","progressive_experimental"],default="legacy")
+    parser.add_argument("--ranker",choices=["legacy","hybrid_experimental","progressive_experimental","quality_guarded"],default="quality_guarded")
     parser.add_argument("--cache-dir",type=Path,help="Existing private authorized cache directory")
     parser.add_argument("--compact",action="store_true",help="Metadata only; not a source text or appraisal")
     parser.add_argument("--trigger",choices=sorted(methodology_receipt.TRIGGERS))

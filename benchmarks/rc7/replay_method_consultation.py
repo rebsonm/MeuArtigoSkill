@@ -18,7 +18,7 @@ def run():
         rows=list(csv.DictReader(f,delimiter="\t"))
     triggers=sorted(TRIGGERS)
     for i,r in enumerate(rows):
-        result=query(r['query'],ref=PINNED_CORPUS,card_fetch=fetch,pdf_fetch=fetch,registry_fetch=fetch)
+        result=query(r['query'],ref=PINNED_CORPUS,card_fetch=fetch,pdf_fetch=fetch,registry_fetch=fetch,ranker="legacy")
         receipt=build(r['query'],triggers[i%len(triggers)],result)
         records.append(dict(id=i+1,family=r['family'],negative=r['targets']=='-',valid_receipt=validate(receipt),status=result['status'],channels=receipt['channels'],hits=receipt['hits'],transport=result['transport'],trigger=receipt['trigger']))
     return dict(scope="PINNED_PUBLIC_CORPUS_LOCAL_FILES_NOT_HOST_NOT_SCIENTIFIC_VALIDATION",commit=PINNED_CORPUS,attempts=len(records),valid_receipts=sum(r['valid_receipt'] for r in records),rows=records)

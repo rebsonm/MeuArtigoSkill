@@ -294,7 +294,7 @@ def commit(root,stage):
     root=root.resolve(); stage=stage.resolve(); work=stage/'project'
     state=json.loads((stage/STATE).read_text(encoding='utf-8'))
     if state['root']!=str(root) or root in stage.parents or stage in root.parents: raise ValueError('STAGE_PROJECT_MISMATCH')
-    with project_write_lock(root,allow_matrix=True):
+    with project_write_lock(root,allow_matrix=True), project_write_lock(work):
         require_no_conflict(root); verify(root)
         if inventory(root)!=state['baseline']: raise ValueError('STALE_PROJECT_BASELINE')
         require_no_conflict(work)
@@ -328,7 +328,10 @@ def commit(root,stage):
                     if (digest(p) if p.is_file() else None)!=entry['before']:
                         raise ValueError('PROJECT_CHANGED_DURING_COMMIT')
                 for rel,source in changed.items():
-                    atomic_copy(source,root/rel)
+                    if digest(source)!=plan[rel]["after"]: raise ValueError("STAGED_ARTIFACT_CHANGED_DURING_COMMIT")
+                    p=root/rel
+                    if (digest(p) if p.is_file() else None)!=plan[rel]["before"]: raise ValueError("PROJECT_CHANGED_DURING_COMMIT")
+                    atomic_copy(source,p)
                     if digest(root/rel)!=plan[rel]['after']: raise ValueError('READBACK_MISMATCH')
                 if read_workbook(original)!=data: raise ValueError('MASTER_MATRIX_READBACK_MISMATCH')
             except BaseException:

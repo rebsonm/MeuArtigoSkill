@@ -202,3 +202,7 @@ excluded) and 51 public-PDF locators. Results are metadata shortlists only;
 they do not establish retrieval, reading, support or application. Use actual
 authorized native tools to retrieve the selected records and verify the
 referenced origin. The offline helper does not emit a successful lookup receipt.
+
+Step 3 adds separately labelled guarded editorial candidates and exact
+catalogued DOI cross-channel links. They are discovery metadata, not source
+reading or version identity. See [methodological quality](methodological-quality.md).

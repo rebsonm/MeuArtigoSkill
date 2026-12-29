@@ -137,6 +137,7 @@ def query(question: str, *, ref: str, top: int = 3,
     matches = sorted(((_score(question, x), x) for x in docs),
                      key=lambda y: (-y[0], y[1]["path"]))
     candidates = [item for score, item in matches if score > 0][:top]
+    from methodology_quality import lead_limitation
     left = max_chars
     hits = []
     for item in candidates:
@@ -154,6 +155,8 @@ def query(question: str, *, ref: str, top: int = 3,
         excerpt = card[:min(left,max_chars//max(1,len(candidates)))]
         hits.append({
             "source_id": item["source_id"],
+            "doi": (item.get("public_work_metadata_screen") or {}).get("doi"),
+            "mandatory_limitation": lead_limitation(item["source_id"]),
             "title": item["title"],
             "topic": item["topic"],
             "path": item["path"],

@@ -45,7 +45,7 @@ class Hybrid(unittest.TestCase):
         self.assertGreater(r["identical_shared_files"], 180)
         self.assertIn("scripts/consult_live_methodology.py", r["excluded_files"])
         for p in ("SKILL.md", "scripts/matrix_workspace.py", "scripts/next_step_router.py",
-                  "scripts/scientific_cache.py", "scripts/scientific_context.py", "scripts/scientific_memory.py", "scripts/methodology_receipt.py",
+                  "scripts/scientific_cache.py", "scripts/matrix_migration.py", "scripts/methodology_quality.py", "references/methodology-doi-links.json", "scripts/scientific_context.py", "scripts/scientific_memory.py", "scripts/methodology_receipt.py",
                   "references/methodology-lookup-index.json"):
             self.assertEqual((self.c/p).read_bytes(), (self.g/p).read_bytes())
         self.assertEqual(verify(self.g, expected_version=read_version(ROOT))["status"], "PASS")

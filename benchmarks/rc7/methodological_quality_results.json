@@ -1,0 +1,1017 @@
+{
+  "scope": "DEVELOPER_ANNOTATED_PINNED_PUBLIC_FIXTURES_NOT_INDEPENDENT_SCIENTIFIC_VALIDATION",
+  "legacy_nonempty_unchanged": true,
+  "frozen_metrics": {
+    "legacy": {
+      "precision": 0.6654320987654321,
+      "recall": 0.595679012345679,
+      "negative_false_matches": 0,
+      "positive_with_target": 39
+    },
+    "guarded": {
+      "precision": 0.8506172839506173,
+      "recall": 0.7283950617283951,
+      "negative_false_matches": 0,
+      "positive_with_target": 49
+    }
+  },
+  "fresh_metrics": {
+    "legacy": {
+      "precision": 0.375,
+      "recall": 0.375,
+      "negative_false_matches": 0,
+      "positive_with_target": 3
+    },
+    "guarded": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "negative_false_matches": 0,
+      "positive_with_target": 8
+    }
+  },
+  "gap_replay": [
+    {
+      "id": 13,
+      "query": "saturação de códigos versus significados",
+      "targets": [
+        "hennink-kaiser-2022-saturation-review"
+      ],
+      "editorial": [
+        "hennink-kaiser-2022-saturation-review"
+      ],
+      "target_recovered": true,
+      "receipt_valid": true,
+      "requests": 4
+    },
+    {
+      "id": 21,
+      "query": "diferenças em diferenças tendências paralelas",
+      "targets": [
+        "roth-etal-2023-did-identification",
+        "santanna-2025-classical-2x2-did",
+        "source-review-0259"
+      ],
+      "editorial": [
+        "roth-etal-2023-did-identification"
+      ],
+      "target_recovered": true,
+      "receipt_valid": true,
+      "requests": 4
+    },
+    {
+      "id": 41,
+      "query": "reprodutibilidade computacional cadeia de insumos e resultados",
+      "targets": [
+        "reproducible-computational-workflow",
+        "computational-research-notebook"
+      ],
+      "editorial": [
+        "reproducible-computational-workflow"
+      ],
+      "target_recovered": true,
+      "receipt_valid": true,
+      "requests": 4
+    },
+    {
+      "id": 42,
+      "query": "how to use public datasets with appropriate research fit",
+      "targets": [
+        "reusing-public-datasets"
+      ],
+      "editorial": [
+        "reusing-public-datasets"
+      ],
+      "target_recovered": true,
+      "receipt_valid": true,
+      "requests": 4
+    },
+    {
+      "id": 43,
+      "query": "privacidade ao compartilhar dados de pesquisa humana",
+      "targets": [
+        "open-human-research-privacy",
+        "davison-et-al-2024-ethics-sharing-qualitative-data"
+      ],
+      "editorial": [
+        "open-human-research-privacy"
+      ],
+      "target_recovered": true,
+      "receipt_valid": true,
+      "requests": 4
+    },
+    {
+      "id": 45,
+      "query": "bibliometria não demonstra qualidade do conhecimento",
+      "targets": [
+        "bibliometrics-claim-boundary",
+        "zupic-cater-2015-bibliometric-methods",
+        "source-review-0353"
+      ],
+      "editorial": [
+        "bibliometrics-claim-boundary"
+      ],
+      "target_recovered": true,
+      "receipt_valid": true,
+      "requests": 4
+    },
+    {
+      "id": 47,
+      "query": "referências responsáveis evidência em vez de prestígio",
+      "targets": [
+        "responsible-referencing-practice"
+      ],
+      "editorial": [
+        "responsible-referencing-practice"
+      ],
+      "target_recovered": true,
+      "receipt_valid": true,
+      "requests": 4
+    },
+    {
+      "id": 49,
+      "query": "testes de software não são validação científica",
+      "targets": [
+        "research-software-robustness"
+      ],
+      "editorial": [
+        "research-software-robustness"
+      ],
+      "target_recovered": true,
+      "receipt_valid": true,
+      "requests": 4
+    },
+    {
+      "id": 51,
+      "query": "reflexividade tecnológica no uso de LLM",
+      "targets": [
+        "ibrahim-voyer-2025-technological-reflexivity",
+        "ibrahim-voyer-2025-llm-reflexivity"
+      ],
+      "editorial": [
+        "ibrahim-voyer-2025-llm-reflexivity",
+        "ibrahim-voyer-2025-technological-reflexivity"
+      ],
+      "target_recovered": true,
+      "receipt_valid": true,
+      "requests": 5
+    },
+    {
+      "id": 58,
+      "query": "commercial AI analysis claims do not establish scientific validity",
+      "targets": [
+        "paulus-marone-2024-commercial-claims",
+        "responsible-ai-research-assistance"
+      ],
+      "editorial": [
+        "paulus-marone-2024-commercial-claims"
+      ],
+      "target_recovered": true,
+      "receipt_valid": true,
+      "requests": 4
+    }
+  ],
+  "fresh_cases": [
+    {
+      "query": "How can meaning and code saturation differ in interviews?",
+      "targets": [
+        "hennink-kaiser-2022-saturation-review"
+      ],
+      "legacy": [],
+      "guarded": [
+        "hennink-kaiser-2022-saturation-review"
+      ]
+    },
+    {
+      "query": "Parallel trends assumption in difference-in-differences estimation",
+      "targets": [
+        "roth-etal-2023-did-identification"
+      ],
+      "legacy": [
+        "roth-etal-2023-did-identification"
+      ],
+      "guarded": [
+        "roth-etal-2023-did-identification"
+      ]
+    },
+    {
+      "query": "Inputs and outputs for computational reproducibility audit",
+      "targets": [
+        "reproducible-computational-workflow"
+      ],
+      "legacy": [
+        "reproducible-computational-workflow"
+      ],
+      "guarded": [
+        "reproducible-computational-workflow"
+      ]
+    },
+    {
+      "query": "Adequação na reutilização de bases públicas",
+      "targets": [
+        "reusing-public-datasets"
+      ],
+      "legacy": [],
+      "guarded": [
+        "reusing-public-datasets"
+      ]
+    },
+    {
+      "query": "Compartilhamento e confidencialidade em pesquisa com seres humanos",
+      "targets": [
+        "open-human-research-privacy"
+      ],
+      "legacy": [],
+      "guarded": [
+        "open-human-research-privacy"
+      ]
+    },
+    {
+      "query": "Prestígio e referenciamento responsável",
+      "targets": [
+        "responsible-referencing-practice"
+      ],
+      "legacy": [],
+      "guarded": [
+        "responsible-referencing-practice"
+      ]
+    },
+    {
+      "query": "Robustez de software versus validade científica",
+      "targets": [
+        "research-software-robustness"
+      ],
+      "legacy": [],
+      "guarded": [
+        "research-software-robustness"
+      ]
+    },
+    {
+      "query": "Reflexividade tecnológica com chatbots",
+      "targets": [
+        "ibrahim-voyer-2025-technological-reflexivity",
+        "ibrahim-voyer-2025-llm-reflexivity"
+      ],
+      "legacy": [
+        "ibrahim-voyer-2025-technological-reflexivity",
+        "ibrahim-voyer-2025-llm-reflexivity"
+      ],
+      "guarded": [
+        "ibrahim-voyer-2025-technological-reflexivity",
+        "ibrahim-voyer-2025-llm-reflexivity"
+      ]
+    },
+    {
+      "query": "Winter flowers for a garden",
+      "targets": [],
+      "legacy": [],
+      "guarded": []
+    },
+    {
+      "query": "software for restaurant menu",
+      "targets": [],
+      "legacy": [],
+      "guarded": []
+    },
+    {
+      "query": "prestige of a celebrity",
+      "targets": [],
+      "legacy": [],
+      "guarded": []
+    },
+    {
+      "query": "meaning of a song",
+      "targets": [],
+      "legacy": [],
+      "guarded": []
+    }
+  ],
+  "frozen_cases": [
+    {
+      "query": "como justificar uma revisão integrativa",
+      "targets": [
+        "reviews",
+        "snyder-2019-literature-review-designs",
+        "elsbach-van-knippenberg-2020-integrative-reviews"
+      ],
+      "legacy": [
+        "elsbach-van-knippenberg-2020-integrative-reviews",
+        "reviews",
+        "snyder-2019-literature-review-designs"
+      ],
+      "guarded": [
+        "elsbach-van-knippenberg-2020-integrative-reviews",
+        "reviews",
+        "snyder-2019-literature-review-designs"
+      ]
+    },
+    {
+      "query": "systematic review reporting PRISMA 2020",
+      "targets": [
+        "prisma-2020-reporting",
+        "prisma-2020-operational-reporting"
+      ],
+      "legacy": [
+        "prisma-2020-reporting",
+        "prisma-2020-operational-reporting",
+        "prisma-roses-selection"
+      ],
+      "guarded": [
+        "prisma-2020-reporting",
+        "prisma-2020-operational-reporting",
+        "prisma-roses-selection"
+      ]
+    },
+    {
+      "query": "protocolo prévio de revisão sistemática PRISMA-P",
+      "targets": [
+        "prisma-p-2015-protocol"
+      ],
+      "legacy": [
+        "prisma-p-2015-protocol",
+        "prisma-2020-reporting",
+        "sampaio-mancini-2007-systematic-review"
+      ],
+      "guarded": [
+        "prisma-p-2015-protocol",
+        "prisma-2020-reporting",
+        "sampaio-mancini-2007-systematic-review"
+      ]
+    },
+    {
+      "query": "search strategy reporting PRISMA-S",
+      "targets": [
+        "prisma-s-2021-search-reporting"
+      ],
+      "legacy": [
+        "prisma-s-2021-search-reporting"
+      ],
+      "guarded": [
+        "prisma-s-2021-search-reporting"
+      ]
+    },
+    {
+      "query": "revisão de escopo PRISMA-ScR",
+      "targets": [
+        "prisma-scr-2018-scoping"
+      ],
+      "legacy": [
+        "prisma-scr-2018-scoping"
+      ],
+      "guarded": [
+        "prisma-scr-2018-scoping"
+      ]
+    },
+    {
+      "query": "evidence maps and ROSES reporting",
+      "targets": [
+        "roses-systematic-maps",
+        "prisma-roses-selection"
+      ],
+      "legacy": [
+        "roses-systematic-maps"
+      ],
+      "guarded": [
+        "roses-systematic-maps"
+      ]
+    },
+    {
+      "query": "tipologia SALSA de Grant e Booth",
+      "targets": [
+        "grant-booth-2009-salsa-review-typology"
+      ],
+      "legacy": [
+        "grant-booth-2009-salsa-review-typology"
+      ],
+      "guarded": [
+        "grant-booth-2009-salsa-review-typology"
+      ]
+    },
+    {
+      "query": "how to distinguish narrative and systematic literature reviews",
+      "targets": [
+        "literature-review-writing-practice",
+        "snyder-2019-literature-review-designs",
+        "reviews"
+      ],
+      "legacy": [
+        "literature-review-writing-practice",
+        "reviews"
+      ],
+      "guarded": [
+        "literature-review-writing-practice",
+        "reviews"
+      ]
+    },
+    {
+      "query": "bibliometria integrada à revisão sistemática B-SLR Marzi",
+      "targets": [
+        "marzi-et-al-2025-bslr-ten-steps"
+      ],
+      "legacy": [
+        "marzi-et-al-2025-bslr-ten-steps"
+      ],
+      "guarded": [
+        "marzi-et-al-2025-bslr-ten-steps"
+      ]
+    },
+    {
+      "query": "repair a leaking kitchen faucet",
+      "targets": [],
+      "legacy": [],
+      "guarded": []
+    },
+    {
+      "query": "análise temática reflexiva Braun Clarke",
+      "targets": [
+        "braun-clarke-2022-reflexive-thematic-guide",
+        "reflexive-thematic-analysis",
+        "byrne-2022-reflexive-thematic-worked-example"
+      ],
+      "legacy": [
+        "braun-clarke-2022-reflexive-thematic-guide",
+        "byrne-2022-reflexive-thematic-worked-example",
+        "reflexive-thematic-analysis",
+        "vikan-et-al-2025-rta-offline-llm-limitations",
+        "jowsey-2025-reject-genai-reflexive-qualitative"
+      ],
+      "guarded": [
+        "braun-clarke-2022-reflexive-thematic-guide",
+        "byrne-2022-reflexive-thematic-worked-example",
+        "reflexive-thematic-analysis",
+        "vikan-et-al-2025-rta-offline-llm-limitations",
+        "jowsey-2025-reject-genai-reflexive-qualitative"
+      ]
+    },
+    {
+      "query": "qualitative sample size before saturation",
+      "targets": [
+        "sim-etal-2018-qualitative-sample-size",
+        "thematic-saturation",
+        "sampling-saturation-compatibility"
+      ],
+      "legacy": [
+        "sim-etal-2018-qualitative-sample-size",
+        "rijnsoever-2017-saturation-simulation",
+        "hennink-kaiser-2022-saturation-review"
+      ],
+      "guarded": [
+        "sim-etal-2018-qualitative-sample-size",
+        "rijnsoever-2017-saturation-simulation",
+        "hennink-kaiser-2022-saturation-review"
+      ]
+    },
+    {
+      "query": "saturação de códigos versus significados",
+      "targets": [
+        "hennink-kaiser-2022-saturation-review"
+      ],
+      "legacy": [],
+      "guarded": [
+        "hennink-kaiser-2022-saturation-review"
+      ]
+    },
+    {
+      "query": "focus group interaction versus interviews",
+      "targets": [
+        "focus-group-design"
+      ],
+      "legacy": [
+        "focus-group-design"
+      ],
+      "guarded": [
+        "focus-group-design"
+      ]
+    },
+    {
+      "query": "teoria fundamentada construção iterativa de categorias",
+      "targets": [
+        "grounded-theory-analytic-logic",
+        "suddaby-2006-grounded-theory-not"
+      ],
+      "legacy": [
+        "grounded-theory-analytic-logic"
+      ],
+      "guarded": [
+        "grounded-theory-analytic-logic"
+      ]
+    },
+    {
+      "query": "case study bounded case and unit of analysis",
+      "targets": [
+        "case-study-bounded-design",
+        "yin-2018-case-study-design"
+      ],
+      "legacy": [
+        "case-study-bounded-design"
+      ],
+      "guarded": [
+        "case-study-bounded-design"
+      ]
+    },
+    {
+      "query": "análise documental de políticas públicas",
+      "targets": [
+        "cardno-2018-policy-document-analysis",
+        "source-review-0011",
+        "morgan-2022-qualitative-document-analysis"
+      ],
+      "legacy": [
+        "cardno-2018-policy-document-analysis"
+      ],
+      "guarded": [
+        "cardno-2018-policy-document-analysis"
+      ]
+    },
+    {
+      "query": "audit reliability in qualitative coding",
+      "targets": [
+        "source-checked-0146",
+        "content-analysis-reliability"
+      ],
+      "legacy": [],
+      "guarded": []
+    },
+    {
+      "query": "pesquisa ação participação e ciclos de melhoria",
+      "targets": [
+        "tripp-2005-action-research-iterative-evidence",
+        "koerich-et-al-2009-action-research"
+      ],
+      "legacy": [
+        "tripp-2005-action-research-iterative-evidence",
+        "koerich-et-al-2009-action-research"
+      ],
+      "guarded": [
+        "tripp-2005-action-research-iterative-evidence",
+        "koerich-et-al-2009-action-research"
+      ]
+    },
+    {
+      "query": "receita de bolo de cenoura",
+      "targets": [],
+      "legacy": [],
+      "guarded": []
+    },
+    {
+      "query": "diferenças em diferenças tendências paralelas",
+      "targets": [
+        "roth-etal-2023-did-identification",
+        "santanna-2025-classical-2x2-did",
+        "source-review-0259"
+      ],
+      "legacy": [],
+      "guarded": [
+        "roth-etal-2023-did-identification"
+      ]
+    },
+    {
+      "query": "regression discontinuity identification assumptions",
+      "targets": [
+        "cattaneo-titiunik-2022-rdd",
+        "imbens-lemieux-2007-rdd-practice"
+      ],
+      "legacy": [
+        "cattaneo-titiunik-2022-rdd",
+        "imbens-lemieux-2007-rdd-practice"
+      ],
+      "guarded": [
+        "cattaneo-titiunik-2022-rdd",
+        "imbens-lemieux-2007-rdd-practice"
+      ]
+    },
+    {
+      "query": "série temporal interrompida efeito causal",
+      "targets": [
+        "interrupted-time-series-inference"
+      ],
+      "legacy": [
+        "interrupted-time-series-inference"
+      ],
+      "guarded": [
+        "interrupted-time-series-inference"
+      ]
+    },
+    {
+      "query": "meta analysis effect sizes and dependent estimates",
+      "targets": [
+        "harrer-etal-2022-meta-analysis-r",
+        "meta-analysis-design-and-reporting"
+      ],
+      "legacy": [
+        "harrer-etal-2022-meta-analysis-r"
+      ],
+      "guarded": [
+        "harrer-etal-2022-meta-analysis-r"
+      ]
+    },
+    {
+      "query": "amostragem aleatória simples com R",
+      "targets": [
+        "source-review-0158"
+      ],
+      "legacy": [
+        "source-review-0158"
+      ],
+      "guarded": [
+        "source-review-0158"
+      ]
+    },
+    {
+      "query": "questionnaire wording measurement quality",
+      "targets": [
+        "lietz-2009-survey-questionnaire"
+      ],
+      "legacy": [
+        "lietz-2009-survey-questionnaire"
+      ],
+      "guarded": [
+        "lietz-2009-survey-questionnaire"
+      ]
+    },
+    {
+      "query": "viés de não resposta em survey",
+      "targets": [
+        "survey-mode-nonresponse-bias",
+        "survey-invitation-participation"
+      ],
+      "legacy": [
+        "lietz-2009-survey-questionnaire"
+      ],
+      "guarded": [
+        "lietz-2009-survey-questionnaire"
+      ]
+    },
+    {
+      "query": "Monte Carlo simulation introduction",
+      "targets": [
+        "source-review-0298"
+      ],
+      "legacy": [
+        "source-review-0298"
+      ],
+      "guarded": [
+        "source-review-0298"
+      ]
+    },
+    {
+      "query": "regressão ecológica espacial dependência geográfica",
+      "targets": [
+        "conceicao-et-al-2026-spatial-ecological-regression",
+        "source-review-0270"
+      ],
+      "legacy": [
+        "conceicao-et-al-2026-spatial-ecological-regression"
+      ],
+      "guarded": [
+        "conceicao-et-al-2026-spatial-ecological-regression"
+      ]
+    },
+    {
+      "query": "how to tune a guitar string",
+      "targets": [],
+      "legacy": [],
+      "guarded": []
+    },
+    {
+      "query": "cebola de pesquisa Saunders coerência do desenho",
+      "targets": [
+        "saunders-lewis-thornhill-2023-onion"
+      ],
+      "legacy": [
+        "saunders-lewis-thornhill-2023-onion",
+        "design"
+      ],
+      "guarded": [
+        "saunders-lewis-thornhill-2023-onion",
+        "design"
+      ]
+    },
+    {
+      "query": "mixed methods integration beyond two datasets",
+      "targets": [
+        "mixed-methods-integration",
+        "creswell-creswell-2021-mixed-research-design"
+      ],
+      "legacy": [
+        "mixed-methods-integration"
+      ],
+      "guarded": [
+        "mixed-methods-integration"
+      ]
+    },
+    {
+      "query": "design science avaliação de artefatos",
+      "targets": [
+        "design-science",
+        "hevner-2004-design-science",
+        "peffers-2008-dsrm-process"
+      ],
+      "legacy": [
+        "design-science",
+        "hevner-2004-design-science",
+        "peffers-2008-dsrm-process"
+      ],
+      "guarded": [
+        "design-science",
+        "hevner-2004-design-science",
+        "peffers-2008-dsrm-process"
+      ]
+    },
+    {
+      "query": "theory building from multiple case studies",
+      "targets": [
+        "eisenhardt-1989-building-theory-cases"
+      ],
+      "legacy": [
+        "eisenhardt-1989-building-theory-cases"
+      ],
+      "guarded": [
+        "eisenhardt-1989-building-theory-cases"
+      ]
+    },
+    {
+      "query": "problematização de pressupostos Alvesson Sandberg",
+      "targets": [
+        "alvesson-sandberg-2011-problematization"
+      ],
+      "legacy": [
+        "alvesson-sandberg-2011-problematization"
+      ],
+      "guarded": [
+        "alvesson-sandberg-2011-problematization"
+      ]
+    },
+    {
+      "query": "conceptual article typology adaptation synthesis Jaakkola",
+      "targets": [
+        "jaakkola-2020-four-conceptual-approaches"
+      ],
+      "legacy": [
+        "jaakkola-2020-four-conceptual-approaches"
+      ],
+      "guarded": [
+        "jaakkola-2020-four-conceptual-approaches"
+      ]
+    },
+    {
+      "query": "análise comparativa qualitativa calibração necessidade suficiência",
+      "targets": [
+        "thiem-2017-qca",
+        "couto-albala-2022-public-policy-qca"
+      ],
+      "legacy": [],
+      "guarded": []
+    },
+    {
+      "query": "process tracing evidentiary tests",
+      "targets": [
+        "bennett-fairfield-soifer-2019-process-tracing"
+      ],
+      "legacy": [
+        "bennett-fairfield-soifer-2019-process-tracing"
+      ],
+      "guarded": [
+        "bennett-fairfield-soifer-2019-process-tracing"
+      ]
+    },
+    {
+      "query": "gramática institucional codificação de regras",
+      "targets": [
+        "institutional-grammar-2-2021-encoding-design",
+        "siddiki-basurto-weible-2012-institutional-grammar-compliance"
+      ],
+      "legacy": [
+        "institutional-grammar-2-2021-encoding-design",
+        "siddiki-basurto-weible-2012-institutional-grammar-compliance"
+      ],
+      "guarded": [
+        "institutional-grammar-2-2021-encoding-design",
+        "siddiki-basurto-weible-2012-institutional-grammar-compliance"
+      ]
+    },
+    {
+      "query": "horário de voo para Marte",
+      "targets": [],
+      "legacy": [],
+      "guarded": []
+    },
+    {
+      "query": "reprodutibilidade computacional cadeia de insumos e resultados",
+      "targets": [
+        "reproducible-computational-workflow",
+        "computational-research-notebook"
+      ],
+      "legacy": [],
+      "guarded": [
+        "reproducible-computational-workflow"
+      ]
+    },
+    {
+      "query": "how to use public datasets with appropriate research fit",
+      "targets": [
+        "reusing-public-datasets"
+      ],
+      "legacy": [],
+      "guarded": [
+        "reusing-public-datasets"
+      ]
+    },
+    {
+      "query": "privacidade ao compartilhar dados de pesquisa humana",
+      "targets": [
+        "open-human-research-privacy",
+        "davison-et-al-2024-ethics-sharing-qualitative-data"
+      ],
+      "legacy": [],
+      "guarded": [
+        "open-human-research-privacy"
+      ]
+    },
+    {
+      "query": "transparent collaborative manuscript author accountability",
+      "targets": [
+        "multi-author-manuscript-governance"
+      ],
+      "legacy": [
+        "multi-author-manuscript-governance"
+      ],
+      "guarded": [
+        "multi-author-manuscript-governance"
+      ]
+    },
+    {
+      "query": "bibliometria não demonstra qualidade do conhecimento",
+      "targets": [
+        "bibliometrics-claim-boundary",
+        "zupic-cater-2015-bibliometric-methods",
+        "source-review-0353"
+      ],
+      "legacy": [],
+      "guarded": [
+        "bibliometrics-claim-boundary"
+      ]
+    },
+    {
+      "query": "reproducible bibliometric analysis Donthu",
+      "targets": [
+        "donthu-2021-bibliometric-how-to"
+      ],
+      "legacy": [
+        "donthu-2021-bibliometric-how-to"
+      ],
+      "guarded": [
+        "donthu-2021-bibliometric-how-to"
+      ]
+    },
+    {
+      "query": "referências responsáveis evidência em vez de prestígio",
+      "targets": [
+        "responsible-referencing-practice"
+      ],
+      "legacy": [],
+      "guarded": [
+        "responsible-referencing-practice"
+      ]
+    },
+    {
+      "query": "scientific supplements complete audit trail",
+      "targets": [
+        "scientific-supplement-evidence"
+      ],
+      "legacy": [
+        "scientific-supplement-evidence"
+      ],
+      "guarded": [
+        "scientific-supplement-evidence"
+      ]
+    },
+    {
+      "query": "testes de software não são validação científica",
+      "targets": [
+        "research-software-robustness"
+      ],
+      "legacy": [],
+      "guarded": [
+        "research-software-robustness"
+      ]
+    },
+    {
+      "query": "best ice cream flavors",
+      "targets": [],
+      "legacy": [],
+      "guarded": []
+    },
+    {
+      "query": "reflexividade tecnológica no uso de LLM",
+      "targets": [
+        "ibrahim-voyer-2025-technological-reflexivity",
+        "ibrahim-voyer-2025-llm-reflexivity"
+      ],
+      "legacy": [],
+      "guarded": [
+        "ibrahim-voyer-2025-llm-reflexivity",
+        "ibrahim-voyer-2025-technological-reflexivity"
+      ]
+    },
+    {
+      "query": "AI thematic interpretation and human ownership",
+      "targets": [
+        "vikan-2025-rta-llm-support",
+        "vikan-et-al-2025-rta-offline-llm-limitations",
+        "wise-gresalfi-spencer-smith-2026-ai-in-the-loop"
+      ],
+      "legacy": [
+        "vikan-2025-rta-llm-support"
+      ],
+      "guarded": [
+        "vikan-2025-rta-llm-support"
+      ]
+    },
+    {
+      "query": "declarar uso de GenAI heurística rastreabilidade",
+      "targets": [
+        "jones-2025-genai-disclosure-heuristic",
+        "sampaio-sabbatini-limongi-2024-research-ai"
+      ],
+      "legacy": [
+        "jones-2025-genai-disclosure-heuristic"
+      ],
+      "guarded": [
+        "jones-2025-genai-disclosure-heuristic"
+      ]
+    },
+    {
+      "query": "AbductivAI qualitative collaboration",
+      "targets": [
+        "costa-et-al-2025-abductivai-collaboration"
+      ],
+      "legacy": [],
+      "guarded": []
+    },
+    {
+      "query": "GAITA ACTOR análise temática assistida",
+      "targets": [
+        "nguyen-trung-2025-gaita-actor-thematic"
+      ],
+      "legacy": [
+        "nguyen-trung-2025-gaita-actor-thematic"
+      ],
+      "guarded": [
+        "nguyen-trung-2025-gaita-actor-thematic"
+      ]
+    },
+    {
+      "query": "AI hallucinated quotations thematic analysis",
+      "targets": [
+        "jowsey-et-al-2025-frankenstein-copilot-validity"
+      ],
+      "legacy": [],
+      "guarded": []
+    },
+    {
+      "query": "contestação ao uso de GenAI pesquisa qualitativa reflexiva",
+      "targets": [
+        "jowsey-2025-reject-genai-reflexive-qualitative",
+        "nguyen-welch-2025-engaged-scholarship-anti-genai"
+      ],
+      "legacy": [
+        "jowsey-2025-reject-genai-reflexive-qualitative",
+        "jones-2025-genai-disclosure-heuristic"
+      ],
+      "guarded": [
+        "jowsey-2025-reject-genai-reflexive-qualitative",
+        "jones-2025-genai-disclosure-heuristic"
+      ]
+    },
+    {
+      "query": "commercial AI analysis claims do not establish scientific validity",
+      "targets": [
+        "paulus-marone-2024-commercial-claims",
+        "responsible-ai-research-assistance"
+      ],
+      "legacy": [],
+      "guarded": [
+        "paulus-marone-2024-commercial-claims"
+      ]
+    },
+    {
+      "query": "comparar códigos de LLM e humanos sem confundir validade",
+      "targets": [
+        "misra-et-al-2026-inductive-deductive-code-comparison",
+        "castellanos-et-al-2025-llm-human-theme-agreement"
+      ],
+      "legacy": [
+        "misra-et-al-2026-inductive-deductive-code-comparison"
+      ],
+      "guarded": [
+        "misra-et-al-2026-inductive-deductive-code-comparison"
+      ]
+    },
+    {
+      "query": "change a bicycle tire",
+      "targets": [],
+      "legacy": [],
+      "guarded": []
+    }
+  ]
+}
