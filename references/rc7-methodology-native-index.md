@@ -190,3 +190,15 @@ Catalog SHA-256:
 - `source-checked-0015` — Análise documental como ferramenta metodológica em história da educação: um olhar para pesquisas locais
 - `source-checked-0146` — Intercoder Reliability in Qualitative Research: Debates and Practical Guidelines
 - `source-checked-0149` — Qualitative Quality: Eight ‘Big-Tent’ Criteria for Excellent Qualitative Research
+
+## Shared offline shortlist
+
+Both candidate delivery profiles include the same pinned metadata index
+(`references/methodology-lookup-index.json`) and local
+`scripts/offline_methodology_lookup.py`. Use a generic methodological question
+when Python is available; otherwise select from this editorial index and the
+metadata JSON. It covers 174 editorial records, 475 bibliographic leads (one
+excluded) and 51 public-PDF locators. Results are metadata shortlists only;
+they do not establish retrieval, reading, support or application. Use actual
+authorized native tools to retrieve the selected records and verify the
+referenced origin. The offline helper does not emit a successful lookup receipt.

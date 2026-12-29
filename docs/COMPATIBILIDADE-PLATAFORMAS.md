@@ -5,7 +5,7 @@
 **Current published release:** [RC.6.1](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1) (December 11, 2026 UTC). Follow the [quick Plugin Creator installation guide](INSTALLATION.md). RC.6.1 adds verified workspace continuity, contextual screening and bounded quantitative retrieval. Public package integrity and full release audit verified; real host acceptance remains pending. Zenodo record DOI: [10.5281/zenodo.25075375](https://doi.org/10.5281/zenodo.25075375); archive-source parity remains unverified.
 
 
-**Only the ChatGPT plugin was published for RC.4.** There will be no standalone RC.4 Skill ZIP or dedicated Claude/Gemini installation package. The GitHub repository remains public source code and historical Skill releases remain untouched.
+**Only the ChatGPT plugin was published for RC.4.** There was no standalone RC.4 Skill ZIP or dedicated Claude/Gemini installation package. The hybrid candidate now generates a separate Gemini profile for controlled review; see [Gemini](GEMINI.md). The GitHub repository remains public source code and historical Skill releases remain untouched.
 
 | Surface | RC.6.1 plan | Evidence status |
 | --- | --- | --- |
