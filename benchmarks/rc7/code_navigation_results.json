@@ -1,0 +1,345 @@
+{
+  "scope": "tracked public scripts only",
+  "file_count": 98,
+  "static_import_edges": 171,
+  "source_hashes": {
+    "adaptive_method_guide": "703df12272ec8f5cbc00f41f801326d645d5e19c0a00b0c12068adf553737815",
+    "ai_execution_identity": "c591dc5cf768c83000a7e8452a4c2819f4ff49f4c20e5f73b0ceeb4abf4035ca",
+    "appraise_evidence": "d19c34bf9888e7a47b3a03bed681b75cc95d004fadef03b50fa5b2b0e40f3efa",
+    "audit_all_markdown_language": "5d5115fc22a6250eb75109d7ed197e24f9d469612564c9e5cf2cfbe147ff9958",
+    "audit_anonymization": "3683de9fa412ca4dae60c4b9aae21918affe05e7f8a59cd3d1686c7b095b8ef1",
+    "audit_governance_boundary": "df6d1c67ed122f7694bae624cfa19d571d2a17d1745d90c0d25d654e48a1546d",
+    "audit_methodology_rights_history": "b1e30a7c8c6191ef6f15fdfbcfaed8d6ecbf24be4dd84fca26f2217b87438322",
+    "audit_public_docs": "afaf74c38d39622cf4a386775ade7f5613ca71faaef00c79567ca6a26f491116",
+    "audit_public_pdf_release": "7ba6a4d9a27dc17fbb0f5ea1a5ac65f3c664cc290736cd5a7089c0458b333ca0",
+    "audit_repository_secrets": "2423c2a5af4ebf2fcc759a487a41891ef8793ed978d18814b07fee0762ce6d7b",
+    "audit_source_language": "91683b5ea9c93e229a688e671c571e4a05abfae72977c4d774725605a158f0d4",
+    "bibliographic_connectors": "de3d0eab5f474b34a750be43ba83daf1ec3cd0821573db6fb733b2b71203893e",
+    "bibliographic_enrichment": "054ed4d504efe277d7cf6b8d886eeb8df6e142794fdf10e93830f35023d2ba3e",
+    "bibliographic_workflow": "a57e55e4437e3f4d07ea95f893744a54807b6ce6d86551d050d7c8a2dc242bd7",
+    "build_corpus_map": "9797b4f6da81373350cf64f87cc25d241809f9c6715d0b7b19365c894f893d4c",
+    "build_matrix_template": "cf5469488913d887e42e70e9b7b386d7b8824de4b316c49e44a72ea7d43ca79a",
+    "build_plugin_bundle": "42af2aae2e979c09a43ce41e0d258d0ec0a298546a0bb1328c4adcb081ef40b4",
+    "build_research_workspace": "7483b2806a1b7288a6394ee9d3f1a275530d43ae16dc67aef8900e3e2efaf182",
+    "build_reviewed_pdf_candidate": "b3bec5897315fd610dd321baed400923597ac70a155b5a270f365953d0eebf12",
+    "build_skill_bundle": "3122748c0d570eb499d47ea849d58ed54244fd98e7459da41aa9e4c02dd47e0a",
+    "build_zenodo_review_copy": "5b74a114ddc33f898753ef00da344f1353435188d4569034b1f07526d85c654a",
+    "bundle_dependency_audit": "a2d25bffb5cb5949a3ea4ac0a11d0063a0e67ad5898ec783ef373a819f43a4ad",
+    "cada_continuity_integrity": "4fce70543951eae2681812e9e4af8cd43eae0b183737465986f27e3a2d626242",
+    "cada_continuity_transaction": "4e2c755b9f0df9c12b90192d6e2394f094669d9da39d1f8951913a187a247e7e",
+    "check_documentation_links": "2c7e95b91cb0250e86798ceb284efa9d52964bd6e9d48bd947ccbd77cc18dd88",
+    "check_github_zenodo_parity": "376a4a5d83b121fd85024a420e8a4ef9295f91cfa4e91dcc5b151876aaa7235b",
+    "check_install_package": "c70bc20906c18e7dbb07cf0ec36510ed9399972e78a0b0e89b98e821392a2e12",
+    "check_release_metadata": "58bbc9d183b998a0ee5f239f9082dff553e71c56800fb08b2703b2115ee4e2b6",
+    "choose_method_route": "37206f2c5e0f9d398b22100a09a2ee1985f4e91e97c0a2475384ea0ee5407a99",
+    "claim_integrity": "198ef775e967d13146f5a490bfef0c3c82e3ac45b42e0778c5c08ad61c5088b1",
+    "claim_source_integrity": "e01497c4c34f4f246069660f65e059586dcbf939bc7229a13ce97e782fa17e9e",
+    "commit_method_field": "c16f0ee63f7cd07d02522bcf19e94f439b84d69ead59ed354025b56640b4628b",
+    "compare_snapshots": "e8303af63962c2d52bf37e0b13f9f7642e528539a101c35b55e49d6ffe0f5740",
+    "consult_full_library": "975d3e22d6c7e5c58ff851c2655ca01e4921d82f8e386dc08e11fdebc009a188",
+    "consult_github_methodology": "6eb8832a9261a5f316e333d86b9515979d134fea437bfe40c34dee4080a898fc",
+    "consult_live_methodology": "31fe93ffcff4c05be9a3097db3d2d47c33a0098fb3ec71c4be7240e4efa0a64d",
+    "consult_public_methodology": "26addc14a8a8ae051c0f5bd212ceb99f32e7d1ec8f475102b0c55e9e952cc0f1",
+    "consult_source_registry": "a1447d31a2faea8930b50689895af50ea192f22c0989d5ce547600f654bc3a74",
+    "create_snapshot": "7e0e576a9522f2d544929da0309db60d56ec43d971e80f449df186cf749210c4",
+    "decision_continuity": "1344627a5e964976fd5b337f9943e7ec2ef4a56e96dced74dfeec494365cb01b",
+    "dedupe_records": "2e8df04ecff0e9ecf1c7ce1cd8222eaaabf3a0f2c8ef03c72073b752c9d9b7bf",
+    "doi_recovery": "a5cedbb172575f4ea62047e7fb7cc9d3d0ee7901ddbb4823ff1fa53362eaab62",
+    "drive_create_guard": "d69482cde630ebbd471bdc6ca6d802a5204391deb88a20129dd624d1c6526c33",
+    "drive_delivery": "33e700ce761ae2b1c1dbbad2697cd3b3345f676bdfef9ac5eef9fce9eb07badd",
+    "drive_hierarchy_policy": "ee51942662de01c9bc78ed1c728fd56b3ed74f2a8374a144ca6ea84d14f749ce",
+    "editorial_ai_disclosure": "bc363f291f5cc58dee6d35cfb595996a816ab23ca83cc5fb34d422c36f59fdcd",
+    "export_provenance": "224b008acf941e78599236a212b9a30dad77c149cc00ef574d3a4dbddee4b556",
+    "formative_gates": "f277073c76e5a404db8fb27459e2756961741eb6a9f6c51e1fd820e19fec1a39",
+    "gate_snapshot_transaction": "b9c324302d3dca7dc27e5a393d3db155788505387e447b6c6260ddbca83fd90d",
+    "generate_transparency_report": "be70174c389317bb437ad1f4a69f8cf88cf8aa1568db240b43338deaaa3b143c",
+    "governance_events": "8dfae7853d8e070870dcae14221beec4a48cd4002fa90895b171f77d27e65ae9",
+    "homologate_integrated_skill": "69466eaf795df14fa504c31de4321c3698fadb5e7c0c897b8433183889231fdf",
+    "init_project": "d8d86ece290e4fb10ba552a47a2e4ba1c90052550e86c701b2c94f8ec32c777d",
+    "language_config": "7db0f39bf7626bd5f395906d62cfd6260ebff0da0c15c92bb5b33a425e259ef6",
+    "local_research_bridge": "c2db35704085236b65314a94985944a3001d5299e115ab682521aa8b478a1d23",
+    "method_change_impact": "c8b353787c3094a5ad90307f73996181d2a0ca585fc3a6f9c533f4836a9e25b2",
+    "method_choice_dialogue": "ef3ba2c802013ab96e65c9d28951be0b54b8b130c32af4081bf97cdcbaa4b47c",
+    "method_decision_dimensions": "364896f44632f41f6abc675677e4dd4d18c1867df65b543e17179a56ede697d6",
+    "method_fill_preflight": "dd9b4806c257237d1a0dd34cfe6f554d8e38291cf66fcdbf4985f4687d4254d1",
+    "method_route_transaction": "eac3c0064712ba06b6864218ecc980957e813b473a8da4346ef5b636ae4df7ae",
+    "method_routes": "6053c96052491ba113a654903fe25b6b39648aa4277c40ddf21f25f2664b4060",
+    "methodology_rank": "ab44a0b36c41d5b6db7177fdd4f9211d3ae68313c6c5e343b89d80c0b619f644",
+    "methodology_receipt": "e812615effc7da97e3e2e838fa62cd0d2c2d7502620c1a94864a6fcf42a05f10",
+    "methodology_snapshot": "7846ca64a052cd8ffe5ed28478bfe6b3ca7a5e463741237bebae22aeadd08cd2",
+    "native_chat_dashboard": "9f59f2a37bc2a6a6a58933b32e740bdfaf50f3745a23005e1bb793bdba984c28",
+    "next_step_router": "4ac38696bab304e497d7c90d8cbe8351eafe45cf33d6b0aff1a38f6be325128b",
+    "presentation_mode": "bf26ea2b61aefddcc637fecd178aa7cab52bb1bf88e55ab693aa6f519bc7e990",
+    "provider_http_security": "9e96547a274e1eb3c3fa608b6d6b453bd84cdffcc9c8a39fe9d8d98bbf080e66",
+    "public_method_pdf": "8a9d6774c55c8a853d9460c74ab8c451f034bd87401968717885b30a3ca9e7ff",
+    "quality_benchmark": "450fb2b85c63a8d01a4d5ffdbb6cfee43bc0cc62ce477c66d0ac99c3fb68a357",
+    "rc61_screening_check": "ba77fd1a4ef00f5c5741212f9be717e077812bfe8e528201033a94fb54f02686",
+    "rc6_guard": "390803f2d46780d1ddcf2b736e0d12a37ac72b2e9fbc6896f06c1a76f105afaa",
+    "rc6_quantitative": "4726cfceb40b65f3c6971ccb7045cbdfd4cef705bcf68796a25eedbf929bf662",
+    "reconcile_methodology_library": "96ae4a3957013bd51369f807693837c7778bd84768f55da839ca435fac84b4ce",
+    "register_transaction": "c403d1a2bd3174d4a59a7b3a6a5b8bd7ab2416508c3afe6d3319980f177d8838",
+    "release_audit": "749022e7552a351c294c51c9a28d158f56600c6fa44af84c4f398a73614721c2",
+    "research_blocker_guide": "ba8eab5f18110c9731733718b0b9c810f26fc38c27e589e06986500bc4ea0412",
+    "research_resume_brief": "a7e16d813540235991c32b822d7b5c1eeb74f46f45fcd34075b6eceb968775be",
+    "rights_audit": "40b631b5d5543465a2c935a4eb0f660394c8bdf28bee8e1697783631af689b02",
+    "sanitize_metadata": "5e9ac8df15dcc0fe9f0a83f47abad61a2768655c921a93ad4016c7258f51c10a",
+    "scientific_context": "73f663c56f00aeb48c8d4cdeccfa2f647345a2edcbad575dd5256b55a2ec3448",
+    "scientific_evidence_tiers": "aeb390c4a8ea99b4e62139957277d4325b9d8249e76188ea70eed7d00afd515c",
+    "screening_review": "da8a5ba288652763913cfe6382c3ed81c07d8226720998c7cd4ad47f9ae29cac",
+    "simulate_research_journeys": "f01483c150497a59fe7c283c8fa15c29e223b05f9a4bea720357478c98e6036a",
+    "smoke_test_provenance": "e1275a636cf7ee77d273963c286233180c869ca22f6cbeaa3f6eb5e9984aaab5",
+    "source_report_integrity": "ecb01b6eda761df41a73aabcdb7afad5003df94f699260b34375053d3b3a37fa",
+    "sync_version": "75cef3bdf783ffb299cf32b45ca3e90fe776cc76285cca562598b02f00f31e53",
+    "test_ai_execution_identity": "61058f4c8296d27625fdc9f7ef1ed581677a0a2b9cdfc656e5d2e789ca366d00",
+    "test_rc5_operational": "26f84f9d4e6c5c82e8be9e33dc76d01ba4eeb3174ff564e05c57b31778901737",
+    "trace_execution": "cdc2d23d596a0f60bd3f6df040613bcaed5807f9114156866f192afe033066e6",
+    "transaction_coordinator": "5d542263b271e5091a460fb88439f11d5df36301fa540b2a3f58d2ca19f158ce",
+    "update_cada_continuity": "1674d5c0d38d97dc7f18ec86b817de2cca35ae3f54b29a8710b032444934a029",
+    "v1_15_integrity_audit": "3820897b2b959da9e983f1918a06135b841016be50eda07a77d3ec685e11622e",
+    "validate_project": "95b91e4ce90a6416730c19398271cbe05be05c6c1cae701f6e7d4f1bad2cd4d1",
+    "validate_provenance_package": "1ca4b621a6884add09837c40b5439bf90286984a85cf97696b72794c0179689f",
+    "verify_installed_bundle": "233fc6cd065d665f33946126a206e5f3588080079561ac81f89da892b818e34c",
+    "verify_sources": "84ea7737a7a73213f5c25dc408d5c346e908061e12b2223ca73ff330794dd381",
+    "version_info": "db6f731dc00cc69a3cae6bc280836ff00c818f029d06a4b6add74904e01e4768"
+  },
+  "index_build_ms": 360.089,
+  "manual_expected_edges": 24,
+  "lexical_candidates": 25,
+  "ast_candidates": 24,
+  "lexical_true_hits": 24,
+  "ast_true_hits": 24,
+  "import_paths": [
+    [
+      "commit_method_field",
+      "scientific_context",
+      "methodology_receipt"
+    ],
+    [
+      "research_resume_brief",
+      "scientific_context",
+      "methodology_receipt"
+    ],
+    [
+      "validate_project",
+      "source_report_integrity"
+    ]
+  ],
+  "queries": [
+    {
+      "target": "scientific_context",
+      "manual_expected": [
+        "commit_method_field",
+        "method_fill_preflight",
+        "research_resume_brief"
+      ],
+      "lexical": [
+        "commit_method_field",
+        "method_fill_preflight",
+        "research_resume_brief"
+      ],
+      "ast": [
+        "commit_method_field",
+        "method_fill_preflight",
+        "research_resume_brief"
+      ],
+      "lexical_true_hits": 3,
+      "ast_true_hits": 3,
+      "ast_source_lines": {
+        "commit_method_field": [
+          139
+        ],
+        "method_fill_preflight": [
+          283
+        ],
+        "research_resume_brief": [
+          561
+        ]
+      }
+    },
+    {
+      "target": "methodology_receipt",
+      "manual_expected": [
+        "consult_live_methodology",
+        "rc6_guard",
+        "scientific_context",
+        "trace_execution"
+      ],
+      "lexical": [
+        "consult_live_methodology",
+        "rc6_guard",
+        "scientific_context",
+        "trace_execution"
+      ],
+      "ast": [
+        "consult_live_methodology",
+        "rc6_guard",
+        "scientific_context",
+        "trace_execution"
+      ],
+      "lexical_true_hits": 4,
+      "ast_true_hits": 4,
+      "ast_source_lines": {
+        "consult_live_methodology": [
+          20
+        ],
+        "rc6_guard": [
+          10
+        ],
+        "scientific_context": [
+          13
+        ],
+        "trace_execution": [
+          136,
+          186
+        ]
+      }
+    },
+    {
+      "target": "method_fill_preflight",
+      "manual_expected": [
+        "build_research_workspace",
+        "commit_method_field",
+        "decision_continuity",
+        "local_research_bridge",
+        "method_routes",
+        "native_chat_dashboard",
+        "simulate_research_journeys"
+      ],
+      "lexical": [
+        "build_research_workspace",
+        "commit_method_field",
+        "decision_continuity",
+        "local_research_bridge",
+        "method_routes",
+        "native_chat_dashboard",
+        "simulate_research_journeys"
+      ],
+      "ast": [
+        "build_research_workspace",
+        "commit_method_field",
+        "decision_continuity",
+        "local_research_bridge",
+        "method_routes",
+        "native_chat_dashboard",
+        "simulate_research_journeys"
+      ],
+      "lexical_true_hits": 7,
+      "ast_true_hits": 7,
+      "ast_source_lines": {
+        "build_research_workspace": [
+          23
+        ],
+        "commit_method_field": [
+          24
+        ],
+        "decision_continuity": [
+          18
+        ],
+        "local_research_bridge": [
+          26
+        ],
+        "method_routes": [
+          211
+        ],
+        "native_chat_dashboard": [
+          20
+        ],
+        "simulate_research_journeys": [
+          20
+        ]
+      }
+    },
+    {
+      "target": "source_report_integrity",
+      "manual_expected": [
+        "claim_source_integrity",
+        "governance_events",
+        "scientific_evidence_tiers",
+        "validate_project",
+        "verify_sources"
+      ],
+      "lexical": [
+        "claim_source_integrity",
+        "governance_events",
+        "scientific_evidence_tiers",
+        "validate_project",
+        "verify_sources"
+      ],
+      "ast": [
+        "claim_source_integrity",
+        "governance_events",
+        "scientific_evidence_tiers",
+        "validate_project",
+        "verify_sources"
+      ],
+      "lexical_true_hits": 5,
+      "ast_true_hits": 5,
+      "ast_source_lines": {
+        "claim_source_integrity": [
+          13
+        ],
+        "governance_events": [
+          330
+        ],
+        "scientific_evidence_tiers": [
+          59
+        ],
+        "validate_project": [
+          551
+        ],
+        "verify_sources": [
+          28,
+          389
+        ]
+      }
+    },
+    {
+      "target": "claim_integrity",
+      "manual_expected": [
+        "claim_source_integrity",
+        "governance_events",
+        "scientific_context",
+        "scientific_evidence_tiers",
+        "validate_project"
+      ],
+      "lexical": [
+        "claim_source_integrity",
+        "governance_events",
+        "release_audit",
+        "scientific_context",
+        "scientific_evidence_tiers",
+        "validate_project"
+      ],
+      "ast": [
+        "claim_source_integrity",
+        "governance_events",
+        "scientific_context",
+        "scientific_evidence_tiers",
+        "validate_project"
+      ],
+      "lexical_true_hits": 5,
+      "ast_true_hits": 5,
+      "ast_source_lines": {
+        "claim_source_integrity": [
+          12
+        ],
+        "governance_events": [
+          316
+        ],
+        "scientific_context": [
+          121
+        ],
+        "scientific_evidence_tiers": [
+          18
+        ],
+        "validate_project": [
+          9
+        ]
+      }
+    }
+  ],
+  "actual_spannercg_executed": false,
+  "runtime_calls_verified": false,
+  "independent_gold_review": false,
+  "token_savings_measured": false
+}

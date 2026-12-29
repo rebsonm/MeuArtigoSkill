@@ -1,0 +1,46 @@
+{
+  "synthetic_only": true,
+  "runs": [
+    {
+      "records": 100,
+      "canonical_register_bytes": 31338,
+      "bounded_projection_bytes": 5553,
+      "nodes_returned": 8,
+      "known_related_nodes_expected": 8,
+      "known_related_nodes_recovered": 8,
+      "unrelated_nodes_returned": 0,
+      "build_and_query_ms": 14.954,
+      "read_only_verified": true,
+      "changed_evidence_detected": true,
+      "semantic_support_verified": false
+    },
+    {
+      "records": 1000,
+      "canonical_register_bytes": 273438,
+      "bounded_projection_bytes": 5553,
+      "nodes_returned": 8,
+      "known_related_nodes_expected": 8,
+      "known_related_nodes_recovered": 8,
+      "unrelated_nodes_returned": 0,
+      "build_and_query_ms": 101.663,
+      "read_only_verified": true,
+      "changed_evidence_detected": true,
+      "semantic_support_verified": false
+    },
+    {
+      "records": 5000,
+      "canonical_register_bytes": 1349438,
+      "bounded_projection_bytes": 5553,
+      "nodes_returned": 8,
+      "known_related_nodes_expected": 8,
+      "known_related_nodes_recovered": 8,
+      "unrelated_nodes_returned": 0,
+      "build_and_query_ms": 440.592,
+      "read_only_verified": true,
+      "changed_evidence_detected": true,
+      "semantic_support_verified": false
+    }
+  ],
+  "token_savings_measured": false,
+  "independent_relevance_review": false
+}
