@@ -18,6 +18,8 @@ The standard-library helper at scripts/drive_delivery.py prepares and checks a m
 
 ## Prepare a plan
 
+For `XLSX_MASTER_V1` projects, verify the committed local workbook first. Never upload the private CSV operation stage. A delivery plan for an active dual-format workspace is blocked. Updating an existing remote workbook requires an atomic expected-revision check and independent readback; this helper does not provide that capability.
+
 Create or confirm the actual Drive project root through the connected tool. From local project staging run:
 
     python scripts/drive_delivery.py plan --project-root PROJECT_PATH --drive-root-id REAL_DRIVE_FOLDER_ID --output PRIVATE_AUDIT_PATH/delivery-plan.json

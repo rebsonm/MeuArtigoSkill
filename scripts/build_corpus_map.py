@@ -50,6 +50,7 @@ def next_trace_id(root:Path)->str:
     return f"TRACE-{n+1:04d}"
 
 def append_trace(root:Path, retained_ids:list[str], json_path:Path, md_path:Path, warnings:list[str])->str:
+    from matrix_workspace import persistent_ref
     path=root/TRACE_FILE
     path.parent.mkdir(parents=True,exist_ok=True)
     exists=path.exists() and path.stat().st_size>0
@@ -70,10 +71,10 @@ def append_trace(root:Path, retained_ids:list[str], json_path:Path, md_path:Path
             "Action_summary":"Generated exploratory Corpus Map from canonical retained metadata.",
             "Input_or_source":"Canonical retained corpus metadata",
             "Source_or_artifact_IDs":"; ".join(retained_ids),
-            "Decision_or_output":f"{json_path.as_posix()}; {md_path.as_posix()}",
+            "Decision_or_output":f"{persistent_ref(root,json_path)}; {persistent_ref(root,md_path)}",
             "Rationale":"Provide a data-driven structural view of the validated retained corpus without changing the methodological design.",
             "Artifact_before":"",
-            "Artifact_after":f"{json_path.as_posix()}; {md_path.as_posix()}",
+            "Artifact_after":f"{persistent_ref(root,json_path)}; {persistent_ref(root,md_path)}",
             "Verification_method":"Deterministic metadata aggregation; missing metadata reported as warnings.",
             "Human_validation":"PENDING",
             "Related_Search_IDs":"",
@@ -136,6 +137,8 @@ def main()->int:
     a=ap.parse_args()
 
     root=Path(a.project).resolve()
+    from transaction_coordinator import require_matrix_projection
+    require_matrix_projection(root)
     screen=read_csv(root/MGMT/"03_Screening.csv")
     fulltext=read_csv(root/MGMT/"04_FullText_Tracker.csv")
     evidence=read_csv(root/MGMT/"05_Evidence_Matrix.csv")

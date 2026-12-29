@@ -163,6 +163,9 @@ def next_eligible_task(tasks: list[dict], gate: dict | None) -> tuple[dict | Non
 
 def resolve(project: Path) -> dict:
     """Classify next permitted work without modifying canonical artifacts."""
+    from matrix_workspace import projection_required, readonly_projection
+    if projection_required(project):
+        with readonly_projection(project) as staged: return resolve(staged)
     root = Path(project).resolve()
     result = {
         "schema": "MEU_ARTIGO_NEXT_STEP_V1",

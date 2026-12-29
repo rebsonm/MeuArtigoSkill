@@ -185,7 +185,7 @@ Use `13_Traceability_Log` as the structured source and keep this Markdown file a
 
 ## Master tracking matrix
 
-Create one structured master matrix named `MATRIZ_MESTRA_<short-title>`. Prefer a native spreadsheet when the platform supports it. Use the following tabs. Keep tabs even if some remain unused; mark them `NOT APPLICABLE` rather than deleting them when doing so improves continuity.
+Create exactly one authoritative `MATRIZ_MESTRA_<short-title>.xlsx`. New projects have 21 tabs (20 exact operational register stems plus the derived corpus view), with full headers from `scripts/init_project.py TABLES`. The following schema overview is supplementary; [storage mapping](storage-mapping.md) governs canonical XLSX persistence. Keep unused tabs; never save active register CSV files alongside the workbook.
 
 ### `00_Projeto`
 

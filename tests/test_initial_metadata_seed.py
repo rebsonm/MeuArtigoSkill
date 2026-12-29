@@ -43,7 +43,7 @@ class InitialMetadataSeedTests(unittest.TestCase):
 
     def test_initializer_integration_creates_populated_csv_and_retains_on_repeat(self):
         with tempfile.TemporaryDirectory() as temp:
-            args = ["init_project.py", "--path", temp, "--name", "RC1 Test",
+            args = ["init_project.py", "--legacy-csv-staging", "--path", temp, "--name", "RC1 Test",
                     "--problem", "Research question exactly as given",
                     "--storage-mode", "WORK_FALLBACK",
                     "--fallback-authorized-by", "SYNTHETIC_TEST_OPERATOR"]

@@ -45,7 +45,7 @@ class RealInitializedContinuityTests(unittest.TestCase):
     def initialize(parent: Path, *, mode: str):
         parent.mkdir(exist_ok=True)
         command = [
-            sys.executable, str(ROOT / "scripts/init_project.py"),
+            sys.executable, str(ROOT / "scripts/init_project.py"), "--legacy-csv-staging",
             "--path", str(parent),
             "--name", "Synthetic Canonical Integration",
             "--problem", "Synthetic records for software regression only",

@@ -613,12 +613,13 @@ def build_ro_crate(root: Path, crate_dir: Path, project_name: str, prov_stats: d
     payload = crate_dir / "payload"
     payload.mkdir(parents=True, exist_ok=True)
     packaged: list[Path] = []
+    from matrix_workspace import copy_frozen_artifact
 
     for src in canonical_files(root, include_fulltext, audience=audience, approved_files=approved_files):
         rel = src.relative_to(root)
         dst = payload / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dst)
+        copy_frozen_artifact(root,src,dst)
         packaged.append(dst)
 
     prov_dir = crate_dir / "provenance"
@@ -739,6 +740,7 @@ def zip_dir(crate_dir: Path, zip_path: Path) -> None:
                 z.write(p, p.relative_to(crate_dir.parent))
 
 def append_traceability_export(root: Path, export_id: str, zip_path: Path, zip_hash: str, validation: str) -> None:
+    from matrix_workspace import persistent_ref
     rast = root / MGMT / "RASTREABILIDADE.md"
     if not rast.exists():
         return
@@ -749,7 +751,7 @@ def append_traceability_export(root: Path, export_id: str, zip_path: Path, zip_h
     text += (
         f"\n- {export_id} — {now_iso()} — W3C PROV + RO-Crate {RO_CRATE_VERSION}"
         f" — validation: {validation} — SHA-256: {zip_hash}"
-        f" — package: {zip_path.as_posix()}\n"
+        f" — package: {persistent_ref(root,zip_path)}\n"
     )
     rast.write_text(text, encoding="utf-8")
 
@@ -768,6 +770,9 @@ def main() -> int:
     args = ap.parse_args()
 
     root = Path(args.project_path).resolve()
+    from matrix_workspace import persistent_ref
+    from transaction_coordinator import require_matrix_projection
+    require_matrix_projection(root)
     cfg_path = root / MGMT / "PROJECT_CONFIG.json"
     cfg = {}
     if cfg_path.exists():
@@ -918,7 +923,7 @@ def main() -> int:
         "Export_ID": export_id,
         "Timestamp": now_iso(),
         "Standards": f"W3C PROV-O; RO-Crate {RO_CRATE_VERSION}; SHA-256",
-        "Package_path_or_URL": zip_path.as_posix(),
+        "Package_path_or_URL": persistent_ref(root,zip_path),
         "Package_SHA256": zip_hash,
         "Validation_status": validation,
         "Trace_events": prov_stats["trace_events"],
