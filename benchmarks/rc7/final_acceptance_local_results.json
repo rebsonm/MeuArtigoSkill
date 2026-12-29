@@ -1,0 +1,196 @@
+{
+  "scope": "LOCAL_FIXTURE_ACCEPTANCE_MAPPING_ONLY",
+  "scenarios": [
+    {
+      "case": "T01",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_01_workspace",
+        "test_phase6_real_initializer_continuity.RealInitializedContinuityTests.test_initializer_and_router_share_the_real_canonical_path",
+        "test_drive_hierarchy_policy.DriveHierarchyPolicyTests.test_missing_readback_is_blocked"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T02",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_02_no_auth",
+        "test_phase5_next_step_router.NextStepPhase5Tests.test_unauthorized_fallback_requires_storage_reconfirmation"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T03",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_03_cross_project",
+        "test_rc7_scientific_cache.Cache.test_expiry_protocol_and_project_isolation"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T04",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_04_continue",
+        "test_phase5_next_step_router.NextStepPhase5Tests.test_proximo_selects_authorized_technical_prep_without_approving_any_gate"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T05",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_05_pending_choice",
+        "test_phase5_next_step_router.NextStepPhase5Tests.test_after_task_is_done_router_stops_at_next_human_science_gate"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T06",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_06_nonblocking"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T07",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_07_blocking"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T08",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_08_partial_sync",
+        "test_rc6_candidate.Tests.test_21_decision_recovery",
+        "test_phase5_cada_continuity_transaction.Phase5RecordedCompletionTests.test_transaction_mid_commit_failure_restores_all_three_files",
+        "test_phase5_cada_continuity_transaction.Phase5RecordedCompletionTests.test_explicit_recovery_of_interrupted_prepared_journal"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T09",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_09_modes",
+        "test_phase6_real_initializer_continuity.RealInitializedContinuityTests.test_actual_dashboard_minimal_and_full_use_same_root_state"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T10",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_10_optional_tools",
+        "test_rc6_candidate.Tests.test_23_no_fake_tool",
+        "test_rc6_candidate.Tests.test_25_retrieval_failed",
+        "test_installed_methodology_retrieval.InstalledMethodologyBoundaryTests.test_moving_ref_bad_budget_and_unavailable_host"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T11",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_11_queue",
+        "test_rc6_candidate.Tests.test_27_no_invented_counts",
+        "test_phase5_next_step_router.NextStepPhase5Tests.test_gate_order_uses_ids_not_physical_csv_row_order"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T12",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_12_doi_not_read",
+        "test_rc6_candidate.Tests.test_22_semantic",
+        "test_rc7_methodological_quality.MethodQuality.test_exact_doi_links_not_evidence"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T13",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_13_rights",
+        "test_hybrid_public_retriever.HybridPublicRetrievalTests.test_unreviewed_rights_block_public_pdf_even_with_matching_card"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T14",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_14_quant_retrieval_synthetic",
+        "test_rc7_methodological_quality.MethodQuality.test_ten_real_gaps_and_negative_controls"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T15",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_15_legacy_schema",
+        "test_rc7_methodological_quality.Migration.test_csv_only_migration_full_roundtrip",
+        "test_rc7_methodological_quality.Migration.test_migration_rollback_and_remote_block"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T16",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_16_independence"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T17",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_17_zero_gain",
+        "test_rc7_phase1.Phase1.test_zero_work"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    },
+    {
+      "case": "T18",
+      "selectors": [
+        "test_rc6_candidate.Tests.test_18_compare",
+        "test_quality_benchmark.QualityBenchmarkTests.test_cross_version_comparison_does_not_invent_missing_scores"
+      ],
+      "local_status": "PASS",
+      "native_chatgpt_status": "NOT_RUN",
+      "native_gemini_status": "NOT_RUN"
+    }
+  ],
+  "local_passed": 18,
+  "scenario_count": 18,
+  "native_host_acceptance_verified": false,
+  "independent_scientific_review": false,
+  "researcher_experience_measured": false,
+  "production_release_authorized": false
+}
