@@ -225,3 +225,22 @@ jobs:
             dist/PLUGIN_BUILD_RECEIPT.json
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Build Gemini hybrid candidate and compare both profiles
+        if: steps.rc.outputs.plugin_only == 'true'
+        run: |
+          python scripts/build_methodology_lookup_index.py --check
+          python scripts/build_gemini_bundle.py --out "dist/MeuArtigoGemini-v$(cat VERSION).zip"
+          python scripts/build_gemini_bundle.py --verify "dist/MeuArtigoGemini-v$(cat VERSION).zip" --compare-plugin "dist/MeuArtigoPlugin-v$(cat VERSION).zip"
+          (cd dist && sha256sum -c GEMINI_SHA256SUMS.txt)
+
+      - name: Upload Gemini hybrid candidate only (not a release)
+        if: steps.rc.outputs.plugin_only == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: MeuArtigoGemini-hybrid-test-only-not-published
+          path: |
+            dist/MeuArtigoGemini-v*.zip
+            dist/GEMINI_SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30

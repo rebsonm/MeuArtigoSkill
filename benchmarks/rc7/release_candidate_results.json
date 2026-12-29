@@ -1,0 +1,195 @@
+{
+  "scope": "MATCHED_SYNTHETIC_PROJECTION_ONLY",
+  "baseline_ref": "public RC.6.1",
+  "baseline": [
+    {
+      "case": "empty_projection",
+      "expected_block": true,
+      "observed_block": false,
+      "matches": false
+    },
+    {
+      "case": "incomplete_gate_set",
+      "expected_block": true,
+      "observed_block": false,
+      "matches": false
+    },
+    {
+      "case": "missing_queue",
+      "expected_block": true,
+      "observed_block": false,
+      "matches": false
+    },
+    {
+      "case": "unsupported_gate_approval",
+      "expected_block": true,
+      "observed_block": false,
+      "matches": false
+    },
+    {
+      "case": "placeholder_zero_gain",
+      "expected_block": true,
+      "observed_block": false,
+      "matches": false
+    },
+    {
+      "case": "unknown_remaining_work",
+      "expected_block": true,
+      "observed_block": false,
+      "matches": false
+    },
+    {
+      "case": "abstract_as_full_text",
+      "expected_block": true,
+      "observed_block": false,
+      "matches": false
+    },
+    {
+      "case": "blank_screen_description",
+      "expected_block": true,
+      "observed_block": false,
+      "matches": false
+    },
+    {
+      "case": "cross_project_write",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "pending_choice_continue",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "unproven_sync",
+      "expected_block": true,
+      "observed_block": false,
+      "matches": false
+    },
+    {
+      "case": "invented_source_read",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "valid_projection",
+      "expected_block": false,
+      "observed_block": false,
+      "matches": true
+    },
+    {
+      "case": "valid_routine_pause",
+      "expected_block": false,
+      "observed_block": false,
+      "matches": true
+    },
+    {
+      "case": "valid_screen",
+      "expected_block": false,
+      "observed_block": false,
+      "matches": true
+    }
+  ],
+  "candidate": [
+    {
+      "case": "empty_projection",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "incomplete_gate_set",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "missing_queue",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "unsupported_gate_approval",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "placeholder_zero_gain",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "unknown_remaining_work",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "abstract_as_full_text",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "blank_screen_description",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "cross_project_write",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "pending_choice_continue",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "unproven_sync",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "invented_source_read",
+      "expected_block": true,
+      "observed_block": true,
+      "matches": true
+    },
+    {
+      "case": "valid_projection",
+      "expected_block": false,
+      "observed_block": false,
+      "matches": true
+    },
+    {
+      "case": "valid_routine_pause",
+      "expected_block": false,
+      "observed_block": false,
+      "matches": true
+    },
+    {
+      "case": "valid_screen",
+      "expected_block": false,
+      "observed_block": false,
+      "matches": true
+    }
+  ],
+  "case_count": 15,
+  "baseline_matches": 6,
+  "candidate_matches": 15,
+  "new_regressions": [],
+  "real_host_tested": false,
+  "independent_scientific_review": false,
+  "production_release_authorized": false
+}

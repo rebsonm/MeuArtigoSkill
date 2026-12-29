@@ -9,6 +9,8 @@ No network calls, secrets, human approval or scientific claims are created.
 """
 from __future__ import annotations
 
+from transaction_coordinator import serialized_project_write
+
 import csv
 import hashlib
 import json
@@ -75,6 +77,7 @@ def _restore_prepared(root: Path, journal: Path, manifest: dict) -> None:
         os.replace(temp, destination)
 
 
+@serialized_project_write
 def recover_pending_transaction(root: Path) -> dict:
     """Explicit recovery; never claim a partial transaction was committed."""
     root = Path(root).resolve()
@@ -109,6 +112,7 @@ def recover_pending_transaction(root: Path) -> dict:
     return {"status": "PREPARED_IMPORT_ROLLED_BACK"}
 
 
+@serialized_project_write
 def apply_register_transaction(root: Path, updates: dict, cell_filter) -> None:
     """All-or-rollback on ordinary exceptions; recoverable after process crash.
 

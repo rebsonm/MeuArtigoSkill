@@ -37,7 +37,8 @@ EXCLUDED_SCRIPT_NAMES = frozenset({
     "check_documentation_links.py", "check_install_package.py",
     "check_release_metadata.py", "release_audit.py",
     "smoke_test_provenance.py", "sync_version.py",
-    "build_skill_bundle.py", "build_plugin_bundle.py", "quality_benchmark.py",
+    "build_skill_bundle.py", "build_plugin_bundle.py", "build_gemini_bundle.py",
+    "build_methodology_lookup_index.py", "build_methodology_doi_links.py", "quality_benchmark.py",
     "bundle_dependency_audit.py",
     "homologate_integrated_skill.py",
 })
@@ -80,7 +81,7 @@ def list_sources(root: Path) -> list[Path]:
                     continue
                 if dirname=="assets" and path.suffix.lower()==".html" and path.name!="research_workspace.html":
                     raise ValueError(f"Only the exact reviewed UI template is permitted: {path}")
-                if path.suffix.lower() not in suffixes:
+                if path.suffix.lower() not in suffixes and path.relative_to(root).as_posix() not in {"references/methodology-source-pins.json", "references/methodology-lookup-index.json", "references/methodology-doi-links.json"}:
                     raise ValueError(f"Unrecognized file could expose private material: {path}")
                 found.append(path)
     return sorted(found, key=lambda p: p.relative_to(root).as_posix())

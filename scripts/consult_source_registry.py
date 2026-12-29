@@ -6,6 +6,7 @@ the original bibliographic catalogue, user-authored prospecting questions and
 source metadata are read. They never authorize a private-PDF download.
 """
 from __future__ import annotations
+from methodology_snapshot import PINNED_CORPUS
 
 import argparse
 import hashlib
@@ -17,7 +18,7 @@ import consult_github_methodology as gh
 
 INDEX = "knowledge/methodology/source_registry_catalog.json"
 SCHEMA = "MEU_ARTIGO_SOURCE_CARD_INDEX_V1"
-DEFAULT_REF = "e31258c58edf1e01798eff48987d56af8fc58c42"
+DEFAULT_REF = PINNED_CORPUS
 PATH = re.compile(r"knowledge/methodology/source_cards/src-[0-9]{4}\.md\Z")
 REF = re.compile(r"[0-9a-f]{40}\Z")
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
@@ -136,6 +137,7 @@ def query(question: str, *, ref: str, top: int = 3,
     matches = sorted(((_score(question, x), x) for x in docs),
                      key=lambda y: (-y[0], y[1]["path"]))
     candidates = [item for score, item in matches if score > 0][:top]
+    from methodology_quality import lead_limitation
     left = max_chars
     hits = []
     for item in candidates:
@@ -150,12 +152,16 @@ def query(question: str, *, ref: str, top: int = 3,
             card = raw.decode("utf-8")
         except UnicodeError as exc:
             raise ValueError("REGISTRY_CARD_UTF8_INVALID") from exc
-        excerpt = card[:left]
+        excerpt = card[:min(left,max_chars//max(1,len(candidates)))]
         hits.append({
             "source_id": item["source_id"],
+            "doi": (item.get("public_work_metadata_screen") or {}).get("doi"),
+            "mandatory_limitation": lead_limitation(item["source_id"]),
             "title": item["title"],
             "topic": item["topic"],
             "path": item["path"],
+            "sha256": item["sha256"],
+            "source_url": (item.get("public_work_metadata_screen") or {}).get("url"),
             "github_commit": ref,
             "excerpt": excerpt,
             "excerpt_truncated": len(excerpt) < len(card),

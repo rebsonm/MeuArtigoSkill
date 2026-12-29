@@ -10,6 +10,8 @@ this command and must be detected at gate validation.
 """
 from __future__ import annotations
 
+from transaction_coordinator import serialized_project_write
+
 import argparse
 import contextlib
 import csv
@@ -86,10 +88,12 @@ def _read_state(root: Path, field: str) -> tuple[dict, dict]:
         raise ValueError("Approved/closed scientific gate requires explicit reopening/revision before editing")
     return cfg,profile
 
+@serialized_project_write
 def commit(root: Path, *, field: str, proposed_text: str,
            decided_by: str, evidence: str, rationale: str,
            confirmed_by_researcher: bool,
-           option_id: str|None=None, acknowledge_warnings: bool=False) -> dict:
+           option_id: str|None=None, acknowledge_warnings: bool=False,
+           methodology_trace: str|None=None, methodology_fallback: str|None=None) -> dict:
     """One controlled write after a *declared* genuine human decision.
 
     This is never called on an AI-generated or fictional human attestation.
@@ -132,6 +136,16 @@ def commit(root: Path, *, field: str, proposed_text: str,
             raise ValueError("METHOD_PREFLIGHT_BLOCKED_IN_TRANSACTION")
         if check["warnings_count"] and not acknowledge_warnings:
             raise ValueError("METHOD_PREFLIGHT_WARNINGS_REQUIRE_EXPLICIT_HUMAN_ACKNOWLEDGMENT")
+        from scientific_context import verify_consultation
+        plan=check["methodology_context"]
+        consultation={"status":"NOT_REQUIRED"}
+        if plan["required"]:
+            if methodology_trace:
+                consultation=verify_consultation(root,plan,methodology_trace)
+            elif methodology_fallback and len(methodology_fallback.strip())>=20:
+                consultation={"status":"NOT_RUN","reason":methodology_fallback.strip(),"application_assessed":False}
+            else:
+                raise ValueError("METHODOLOGY_LOOKUP_TRACE_OR_EXPLICIT_FALLBACK_REQUIRED")
         decision_args=argparse.Namespace(
             project=str(root),type="METHOD",status="APPROVED",stage="02-03",
             question="Researcher methodological detail: "+field,
@@ -141,7 +155,7 @@ def commit(root: Path, *, field: str, proposed_text: str,
             evidence_ids="",record_ids="",cada_id="",gate_id="",
             impact="Method field updated locally; not a gate approval",
             artifacts=MGMT+"/METHOD_PROFILE.json",
-            resulting_version="",supersedes="",notes="Field entry recorded from declared researcher authorization; not independently authenticated.")
+            resulting_version="",supersedes="",notes="Field entry recorded from declared researcher authorization; not independently authenticated. Methodology consultation: "+json.dumps(consultation,sort_keys=True))
         # The governance writer appends the existing DEC/TRACE; the journal
         # rolls it back if the profile cannot be written afterwards.
         stream=io.StringIO()
@@ -160,6 +174,7 @@ def commit(root: Path, *, field: str, proposed_text: str,
         "decision_id":did,"route":cfg["method_route"],"field":field,
         "value_sha256":check["proposed_draft_sha256"],
         "preflight_status":check["status"],
+        "methodology_consultation":{k:v for k,v in consultation.items() if k!="reason"},
         "warning_count_acknowledged":check["warnings_count"],
         "field_value_echoed":False,"real_researcher_identity_independently_authenticated":False,
         "scientific_suitability_validated":False,
@@ -178,6 +193,8 @@ def main(argv=None) -> int:
     p.add_argument("--option-id")
     p.add_argument("--researcher-reviewed",action="store_true")
     p.add_argument("--acknowledge-warnings",action="store_true")
+    p.add_argument("--methodology-trace")
+    p.add_argument("--methodology-fallback")
     p.add_argument("--recover-pending",action="store_true")
     a=p.parse_args(argv)
     if a.recover_pending:
@@ -194,7 +211,8 @@ def main(argv=None) -> int:
         result=commit(a.project,field=a.field,proposed_text=_read_draft(a.draft_file),
                       decided_by=a.decided_by,evidence=a.evidence,
                       rationale=a.rationale,confirmed_by_researcher=a.researcher_reviewed,
-                      option_id=a.option_id,acknowledge_warnings=a.acknowledge_warnings)
+                      option_id=a.option_id,acknowledge_warnings=a.acknowledge_warnings,
+                      methodology_trace=a.methodology_trace,methodology_fallback=a.methodology_fallback)
         print(json.dumps(result,ensure_ascii=False,sort_keys=True,indent=2))
         return 0
     except (ValueError,OSError,TypeError,UnicodeError,json.JSONDecodeError,

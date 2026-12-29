@@ -71,6 +71,9 @@ def report_indicator(root: Path) -> str:
 
 
 def panel(root: Path, *, mode: str | None = None) -> dict:
+    from matrix_workspace import projection_required, readonly_projection
+    if projection_required(root):
+        with readonly_projection(root) as staged: return panel(staged,mode=mode)
     root = Path(root).resolve()
     # One read of canonical config: do not recompute a second, raw "next"
     # from the legacy presentation layer or read private next-action prose.

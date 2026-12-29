@@ -20,7 +20,7 @@ Confirmed local operations should be recorded with `scripts/trace_execution.py` 
 
 The canonical continuity artifact is **`00_Gestao_e_Continuidade/CONTINUIDADE.md`**, inside the project workspace (both when the authorized workspace is on Drive and when WORK_FALLBACK is expressly approved). A resumed agent must read that exact file before substantive action and verify that the recorded storage backend is still accessible. Do not mistake a root-level `CONTINUIDADE.md` for the canonical document or silently migrate/overwrite it; if such a copy exists, pause and reconcile the conflict with the researcher. A missing Drive connection is not permission to switch to Work/local storage.
 
-The canonical tracking artifact is the master matrix, preferably a native structured spreadsheet/table in the connected workspace, with tabs/sections for project metadata, protocol, search log, screening, full text, evidence, synthesis, claims, submission, C.A.D.A. control, optional project-manager synchronization, traceability, AI use, and the C.A.D.A. dashboard.
+The canonical tracking artifact is the master matrix, a single authoritative XLSX in the authorized connected workspace or explicit fallback, with tabs/sections for project metadata, protocol, search log, screening, full text, evidence, synthesis, claims, submission, C.A.D.A. control, optional project-manager synchronization, traceability, AI use, and the C.A.D.A. dashboard.
 
 The spreadsheet/matrix is a complete management interface in its own right. External work-management tools are optional.
 

@@ -215,6 +215,8 @@ def text(brief: dict) -> str:
         "Technical action performed: NO; scientific gate approved: NO",
         "Drive access/sync in this session: NOT VERIFIED",
     ]
+    if "scientific_memory" in brief:
+        rows.append("Scientific memory: "+brief["scientific_memory"]["status"]+"; consult original records.")
     return "\n".join(rows)
 
 
@@ -256,6 +258,7 @@ GUIDED_ACTIONS = {
         "Find actual output or an obstacle; missing tasks do not prove project completion."),
 }
 BLOCKER_DESCRIPTIONS = {
+    "SCIENTIFIC_MEMORY_RECONCILIATION_REQUIRED": "Resolve unavailable or conflicting memory records before reuse.",
     "CANONICAL_DRIVE_ACCESS_NOT_VERIFIED_BY_LOCAL_PANEL":
         "This local view does not confirm canonical Drive access.",
     "CANONICAL_STORAGE_NOT_VERIFIED":
@@ -537,6 +540,16 @@ def guided_text(view: dict) -> str:
     ]
     if view["cycle_signal"] and view["cycle_signal"]["human_diagnostic_advised"]:
         lines.append("Attention: two equivalent executions produced no verified new output.")
+    memory=view.get("scientific_memory") or {}
+    if memory: lines.append("Scientific memory: "+memory["status"]+"; consult original records.")
+    context=view.get("scientific_context") or {}
+    if context:
+        lines.append("Recorded context references: "+", ".join(n["id"] for n in context.get("nodes",[])[:12]))
+        if context.get("issues") or context.get("unresolved_references"):
+            lines.append("Review context gaps in guided JSON before relying on these links.")
+    plan=view.get("methodology_context")
+    if plan and plan.get("required"):
+        lines.append("Method lookup required: "+plan["generic_query"]+" ("+plan["trigger"]+")")
     lines.append("Technical details are available on demand. No gate was approved.")
     return "\n".join(lines)
 
@@ -547,14 +560,53 @@ def main(argv: list[str] | None=None) -> int:
     parser.add_argument("--mode",choices=["MINIMAL","FULL"])
     parser.add_argument("--format",choices=["json","text","guided","guided-json"],default="text")
     a=parser.parse_args(argv)
+    from matrix_workspace import projection_required, readonly_projection
+    if projection_required(a.project):
+        try:
+            with readonly_projection(a.project) as staged:
+                args=[str(staged),'--format',a.format]
+                if a.mode: args.extend(['--mode',a.mode])
+                return main(args)
+        except (ValueError,OSError,KeyError) as exc:
+            print('RESEARCH_RESUME_UNAVAILABLE: '+type(exc).__name__,file=sys.stderr); return 2
     try:
         snapshot = panel(a.project,mode=a.mode)
         result = from_panel(snapshot)
+        from scientific_context import graph, lookup_plan
+        field=result["recorded"].get("next_missing_method_field")
+        anchor="FIELD:"+field if field else result["recorded"].get("last_decision_id")
+        result["scientific_context"]=graph(a.project,anchor=anchor)
+        from scientific_memory import view as memory_view
+        try:
+            result["scientific_memory"]=memory_view(a.project,anchor=anchor,limit=8)
+        except (ValueError,OSError,TypeError,KeyError,csv.Error,UnicodeError):
+            result["scientific_memory"]={"status":"UNAVAILABLE_RECONCILE",
+                                         "original_records_required":True}
+        if result["scientific_memory"]["status"] != "INDEX_READY":
+            # Preserve the previous router's blockers and never turn the
+            # memory projection into scientific approval.
+            result["memory_review_required"]=True
+            result["blockers"].append("SCIENTIFIC_MEMORY_RECONCILIATION_REQUIRED")
+            if result["status"]!="RECONCILIATION_REQUIRED":
+                result["next_step"].update(code="RECONCILE_PROJECT_RECORDS",
+                                           responsible="HUMAN_OR_AUTHORIZED_OPERATOR")
+            result["status"]="RECONCILIATION_REQUIRED"
+            result["next_step"]["technical_preparation_candidate"]=False
+            result["available_followups"]=["REVIEW_BLOCKERS","SHOW_EXISTING_RECORD_IDENTIFIERS"]
+        route=result["recorded"].get("method_route")
+        if field and route in ROUTES:
+            try: result["methodology_context"]=lookup_plan(route,field)
+            except ValueError: pass
         guided = (guided_view(result,root=a.project,overview=snapshot.get("overview"))
                   if a.format in {"guided","guided-json"} else None)
     except (ValueError,OSError,TypeError,KeyError,csv.Error,json.JSONDecodeError,UnicodeError) as exc:
         print("RESEARCH_RESUME_UNAVAILABLE: "+type(exc).__name__,file=sys.stderr)
         return 2
+    if guided is not None:
+        guided["scientific_context"]=result["scientific_context"]
+        guided["methodology_context"]=result.get("methodology_context")
+        guided["scientific_memory"]=result["scientific_memory"]
+        guided["memory_review_required"]=result.get("memory_review_required",False)
     if a.format in {"json", "guided-json"}:
         print(json.dumps(result if a.format=="json" else guided,
                          sort_keys=True,ensure_ascii=False,indent=2))

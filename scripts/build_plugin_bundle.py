@@ -26,6 +26,7 @@ PLUGIN_VERSION = read_version(ROOT)
 LOGO_PATH = "assets/rc4-logo.png"
 FIXED_TIME = (2026, 10, 9, 0, 0, 0)
 INTEGRITY_PATH = "PLUGIN_BUNDLE_MANIFEST.json"
+NESTED_MANIFEST = "BUNDLE_MANIFEST.json"
 PACKAGE_PREFIX = PLUGIN_NAME + "/"
 
 
@@ -51,7 +52,7 @@ def source_payload(root: Path) -> dict[str, bytes]:
     files = list_sources(root)
     payload = {p.relative_to(root).as_posix(): p.read_bytes() for p in files}
     # Plugin-only exception: one reviewed metadata file, never the remote corpus.
-    if read_version(root).startswith("1.0.0-rc.6"):
+    if read_version(root).startswith(("1.0.0-rc.6", "1.0.0-rc.7")):
         rel = "knowledge/quantitative/sources.json"
         catalog = root / rel
         if not catalog.is_file() or catalog.is_symlink():
@@ -117,10 +118,23 @@ def package(root: Path, dest: Path) -> dict:
     source_files = [root / p for p in source]
     provenance = source_provenance(root, source_files)
     built = {f"skills/{PLUGIN_NAME}/{p}": data for p, data in source.items()}
+    # The host exposes the nested Skill directory, not the plugin root. Its
+    # independently pinned activation manifest must travel with that directory.
+    nested_integrity = {
+        "schema_version": 2, "version": read_version(root),
+        "entrypoint": "SKILL.md", "publication_verified": False,
+        "scientific_quality_validated": False, "installed_dependency_closure_checked": True,
+        "build_source_commit": provenance["build_source_commit"],
+        "source_verification": provenance["source_verification"],
+        "files": {path: digest(data) for path, data in sorted(source.items())},
+    }
+    nested_bytes = (json.dumps(nested_integrity, indent=2, sort_keys=True) + "\n").encode()
+    built[f"skills/{PLUGIN_NAME}/{NESTED_MANIFEST}"] = nested_bytes
     built["plugin.json"] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
     built[LOGO_PATH] = (root / LOGO_PATH).read_bytes()
     integrity = {
-        "schema_version": 1,
+        "schema_version": 2,
+        "nested_manifest_sha256": digest(nested_bytes),
         "version": read_version(root),
         "distribution_type": "CHATGPT_PLUGIN_ONLY",
         "publication_verified": False,
@@ -145,6 +159,7 @@ def package(root: Path, dest: Path) -> dict:
         json.dumps({
             "version": read_version(root), "distribution_type": "CHATGPT_PLUGIN_ONLY",
             "package": dest.name, "package_sha256": digest(dest.read_bytes()),
+            "nested_manifest_sha256": integrity["nested_manifest_sha256"],
             "source_entrypoint_sha256": integrity["source_entrypoint_sha256"],
             "source_verification": provenance["source_verification"],
             "build_source_commit": provenance["build_source_commit"],
@@ -187,6 +202,27 @@ def verify_package(path: Path) -> dict:
         skill = z.read(root + f"skills/{PLUGIN_NAME}/SKILL.md")
         if digest(skill) != integrity["source_entrypoint_sha256"]:
             raise ValueError("SOURCE_SKILL_CONTENT_CHANGED")
+        # Historical schema-1 archives remain verifiable as archives only.
+        # Schema 2 also binds the nested runtime manifest to every Skill byte.
+        nested_rel = f"skills/{PLUGIN_NAME}/{NESTED_MANIFEST}"
+        if integrity.get("schema_version") == 2:
+            raw = z.read(root + nested_rel)
+            nested = json.loads(raw)
+            prefix = f"skills/{PLUGIN_NAME}/"
+            expected = {rel.removeprefix(prefix): checksum
+                        for rel, checksum in integrity["files"].items()
+                        if rel.startswith(prefix) and rel != nested_rel}
+            if (digest(raw) != integrity.get("nested_manifest_sha256")
+                    or nested.get("files") != expected
+                    or nested.get("version") != integrity["version"]
+                    or nested.get("build_source_commit") != integrity["build_source_commit"]
+                    or nested.get("source_verification") != integrity["source_verification"]
+                    or nested.get("entrypoint") != "SKILL.md"
+                    or nested.get("publication_verified") is not False
+                    or nested.get("scientific_quality_validated") is not False):
+                raise ValueError("NESTED_RUNTIME_MANIFEST_MISMATCH")
+        elif integrity.get("schema_version") != 1 or nested_rel in files:
+            raise ValueError("UNSUPPORTED_PLUGIN_INTEGRITY_SCHEMA")
         if integrity["publication_verified"] or integrity["scientific_quality_validated"]:
             raise ValueError("UNSUPPORTED_PUBLICATION_OR_SCIENCE_CLAIM")
         return integrity

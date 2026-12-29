@@ -172,6 +172,8 @@ class RouteChangePreviewTests(unittest.TestCase):
                 result = for_existing_project(root, field=field, proposal=new)
                 impact = result["method_change_impact"]
                 self.assertTrue(impact["human_review_may_be_needed"])
+                self.assertEqual(result["recorded_impact_review"]["anchor"],"FIELD:"+field)
+                self.assertFalse(result["recorded_impact_review"]["semantic_impact_verified"])
                 self.assertGreater(result["blocking_finding_count"], 0)
                 self.assertFalse(result["scientific_gate_approved"])
                 self.assertNotIn("PRIVATE QUESTION 7753", json.dumps(result))

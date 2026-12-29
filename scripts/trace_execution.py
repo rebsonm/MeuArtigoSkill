@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from governance_events import TRACE_FILE, TRACE_HEADERS, append, next_trace
+from transaction_coordinator import project_binding, require_matrix_projection
 
 MGMT = "00_Gestao_e_Continuidade"
 RECEIPTS = f"{MGMT}/TRACE_RECEIPTS"
@@ -24,11 +25,13 @@ ALLOWED_SCRIPTS = {
     "verify_sources.py": True,
     "validate_project.py": True,
     "dedupe_records.py": False,
+    "consult_live_methodology.py": False,
 }
 CANONICAL_ACTIONS = {
     "verify_sources.py": "LOCAL_SOURCE_VERIFICATION",
     "validate_project.py": "LOCAL_PROJECT_VALIDATION",
     "dedupe_records.py": "LOCAL_DEDUPLICATION",
+    "consult_live_methodology.py": "METHODOLOGY_LOOKUP_ATTEMPT",
 }
 STATUSES = {"CONFIRMED", "UNVERIFIED", "PARTIAL", "FAILED"}
 MAX_FILE_SIZE = 100 * 1024 * 1024
@@ -130,6 +133,34 @@ def run_script(args):
         output_dir = (root / argv[argv.index("--out-dir") + 1]).resolve()
         if not output_dir.is_relative_to(root):
             raise ValueError("Deduplication output directory must remain inside the workspace")
+    if script == "consult_live_methodology.py":
+        from methodology_receipt import TRIGGERS, PINNED_CORPUS
+        cfg_path=root/MGMT/"PROJECT_CONFIG.json"
+        if cfg_path.is_symlink() or not cfg_path.is_file():
+            raise ValueError("CANONICAL_CONFIG_REQUIRED")
+        cfg=json.loads(cfg_path.read_text(encoding="utf-8"))
+        if cfg.get("storage_mode")!="WORK_FALLBACK" or cfg.get("fallback_authorized") is not True:
+            raise ValueError("AUTHORIZED_LOCAL_FALLBACK_REQUIRED")
+        # Exactly these flags, each once; output must be a new project-relative receipt.
+        flags={"--question","--trigger","--receipt-output"}
+        if len(argv) not in (6,8,10,12) or not flags.issubset(set(argv[::2])) or not set(argv[::2]).issubset(flags|{"--ref","--ranker","--cache-dir"}) or len(set(argv[::2]))!=len(argv[::2]):
+            raise ValueError("REQUIRE_GENERIC_QUERY_TRIGGER_AND_RECEIPT_OUTPUT")
+        options=dict(zip(argv[::2],argv[1::2]))
+        if "--cache-dir" in options:
+            from scientific_cache import private_dir
+            if options.get("--ref")!=PINNED_CORPUS or not Path(options["--cache-dir"]).is_absolute():
+                raise ValueError("CACHE_REQUIRES_EXPLICIT_CORPUS_PIN")
+            private_dir(options["--cache-dir"],root)
+        output=options["--receipt-output"]
+        if options.get("--ranker","quality_guarded") not in {"legacy","hybrid_experimental","progressive_experimental","quality_guarded"}:
+            raise ValueError("METHOD_LOOKUP_RANKER_INVALID")
+        if "--ref" in options and options["--ref"]!=PINNED_CORPUS:
+            raise ValueError("METHOD_LOOKUP_PIN_REQUIRED")
+        if options["--trigger"] not in TRIGGERS or args.outputs!=[output] or args.inputs:
+            raise ValueError("METHODOLOGY_TRACE_OUTPUT_CONFLICT")
+        dest=safe_file(root,output)
+        if Path(output).is_absolute() or any(part==".." for part in Path(output).parts) or dest.exists() or not dest.parent.is_dir() or not dest.is_relative_to(root/MGMT):
+            raise ValueError("NEW_LOCAL_MANAGEMENT_RECEIPT_REQUIRED")
     if not root.is_dir():
         raise ValueError("Project folder not found")
     for field in args.inputs + args.outputs:
@@ -156,12 +187,20 @@ def run_script(args):
     outputs_after = [file_state(root, field) for field in args.outputs]
     inputs_after = [file_state(root, field) for field in args.inputs]
 
+    methodology_output_valid = None
+    if script == "consult_live_methodology.py":
+        from methodology_receipt import validate
+        try:
+            recorded=json.loads(dest.read_text(encoding="utf-8"))
+            methodology_output_valid=validate(recorded) and recorded.get("trigger")==options["--trigger"] and recorded.get("query_sha256")==hashlib.sha256(options["--question"].encode()).hexdigest() and ("--ref" not in options or recorded.get("commit")==options["--ref"]) and recorded.get("ranker","legacy")==options.get("--ranker","quality_guarded")
+        except (OSError,ValueError,TypeError):
+            methodology_output_valid=False
     outputs_exist = all(entry["exists"] for entry in outputs_after)
     outputs_changed = any(a != b for a, b in zip(outputs_before, outputs_after))
     inputs_stable = before == inputs_after
     if returncode != 0:
         status = "FAILED"
-    elif not outputs_exist or (args.outputs and not outputs_changed) or not inputs_stable:
+    elif not outputs_exist or (args.outputs and not outputs_changed) or not inputs_stable or methodology_output_valid is False:
         status = "PARTIAL"
     else:
         status = "CONFIRMED"
@@ -182,6 +221,8 @@ def run_script(args):
         "inputs_before": before, "inputs_after": inputs_after,
         "outputs_before": outputs_before, "outputs_after": outputs_after,
         "limits": "Confirms a local script execution only, not an external service result or scientific conclusion.",
+        **({"methodology_output_valid":methodology_output_valid,
+            "local_project_binding":project_binding(root)} if script=="consult_live_methodology.py" else {}),
     }
     relative = f"{RECEIPTS}/{tid}.json"
     receipt_path = safe_file(root, relative)
@@ -295,6 +336,7 @@ def main(argv=None):
     audit.add_argument("--strict", action="store_true")
     args = parser.parse_args(argv)
     try:
+        if args.command in ("run", "declare"): require_matrix_projection(Path(args.project))
         if args.command == "run":
             return run_script(args)
         if args.command == "declare":

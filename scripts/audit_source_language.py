@@ -51,6 +51,7 @@ def scoped_files(root: Path) -> list[Path]:
         corpus_data = rel.as_posix() in {
             "knowledge/methodology/pdf_catalog.json",
             "knowledge/methodology/catalog.json",
+            "references/methodology-lookup-index.json",  # generated pinned original metadata
             "knowledge/methodology/source_registry_catalog.json",
             "knowledge/methodology/pdfs/README.md",
         } or any(rel.as_posix().startswith(prefix) for prefix in (
@@ -99,6 +100,15 @@ def audit(root: Path) -> dict:
         # Legacy Portuguese heading slugs are stable URL identifiers, not prose.
         if path.suffix.lower() == ".md":
             content = re.sub(r'(?m)^\s*<a\s+id="[^"]+"></a>\s*$', '', content)
+        # Remove only validated bibliographic metadata fields, retaining all operational prose.
+        rel=path.relative_to(root).as_posix()
+        if rel=="knowledge/methodology/retrieval_manifest.json":
+            data=json.loads(content)
+            index=data["columns"].index("title")
+            for row in data["records"]: row[index]=""
+            content=json.dumps(data,ensure_ascii=False)
+        elif rel=="references/rc7-methodology-native-index.md":
+            content=re.sub(r"(?m)^- `[a-z0-9-]+` — [^\n]+$", "", content)
         words = PORTUGUESE_WORDS.findall(content)
         # A few Portuguese source titles or user-language examples are fine.
         threshold=7 if path.suffix.lower()==".md" else 12

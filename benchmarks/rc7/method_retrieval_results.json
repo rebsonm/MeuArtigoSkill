@@ -1,0 +1,1972 @@
+{
+  "scope": "LOCAL_EDITORIAL_METADATA_DEVELOPER_ANNOTATED_NOT_INDEPENDENT_NOT_SCIENTIFIC_SUPPORT",
+  "catalog_sha256": "d7423e20ded9f6ac8de5799532b2a30f6fe8ac3baebfcc4e7ae73549c41ac4f0",
+  "queries_sha256": "723b05a97511e7b94523353a5b85a82005e159b4ce256323794746af39620809",
+  "query_count": 60,
+  "metrics": {
+    "baseline": {
+      "recall_at_5": 0.595679012345679,
+      "ndcg_at_5": 0.6725013664294656,
+      "precision_at_5": 0.6654320987654321,
+      "negative_false_matches": 0,
+      "negative_count": 6,
+      "median_ms": 8.340892999981975
+    },
+    "hybrid": {
+      "recall_at_5": 0.7808641975308642,
+      "ndcg_at_5": 0.8153231550938981,
+      "precision_at_5": 0.5518518518518518,
+      "negative_false_matches": 0,
+      "negative_count": 6,
+      "median_ms": 4.835898000010275
+    }
+  },
+  "by_family": {
+    "ai": {
+      "baseline": {
+        "recall_at_5": 0.3148148148148148,
+        "ndcg_at_5": 0.4672147481312317,
+        "precision_at_5": 0.5,
+        "negative_false_matches": 0,
+        "negative_count": 1,
+        "median_ms": 9.06699350001361
+      },
+      "hybrid": {
+        "recall_at_5": 0.537037037037037,
+        "ndcg_at_5": 0.5715826236707211,
+        "precision_at_5": 0.3888888888888889,
+        "negative_false_matches": 0,
+        "negative_count": 1,
+        "median_ms": 5.190716999990741
+      }
+    },
+    "design": {
+      "baseline": {
+        "recall_at_5": 0.8333333333333334,
+        "ndcg_at_5": 0.86958162856984,
+        "precision_at_5": 0.8333333333333334,
+        "negative_false_matches": 0,
+        "negative_count": 1,
+        "median_ms": 8.824031000003174
+      },
+      "hybrid": {
+        "recall_at_5": 0.8888888888888888,
+        "ndcg_at_5": 0.9613854793619022,
+        "precision_at_5": 0.7203703703703703,
+        "negative_false_matches": 0,
+        "negative_count": 1,
+        "median_ms": 5.08396450000248
+      }
+    },
+    "integrity": {
+      "baseline": {
+        "recall_at_5": 0.3333333333333333,
+        "ndcg_at_5": 0.3333333333333333,
+        "precision_at_5": 0.3333333333333333,
+        "negative_false_matches": 0,
+        "negative_count": 1,
+        "median_ms": 8.363641499997243
+      },
+      "hybrid": {
+        "recall_at_5": 0.5740740740740741,
+        "ndcg_at_5": 0.6339107255736288,
+        "precision_at_5": 0.5277777777777778,
+        "negative_false_matches": 0,
+        "negative_count": 1,
+        "median_ms": 4.371578499984707
+      }
+    },
+    "qualitative": {
+      "baseline": {
+        "recall_at_5": 0.5185185185185185,
+        "ndcg_at_5": 0.6783252042053257,
+        "precision_at_5": 0.6592592592592592,
+        "negative_false_matches": 0,
+        "negative_count": 1,
+        "median_ms": 7.78138299999398
+      },
+      "hybrid": {
+        "recall_at_5": 0.8148148148148148,
+        "ndcg_at_5": 0.8290074438890302,
+        "precision_at_5": 0.44814814814814813,
+        "negative_false_matches": 0,
+        "negative_count": 1,
+        "median_ms": 4.911519499998462
+      }
+    },
+    "quantitative": {
+      "baseline": {
+        "recall_at_5": 0.6666666666666666,
+        "ndcg_at_5": 0.73916325713968,
+        "precision_at_5": 0.7777777777777778,
+        "negative_false_matches": 0,
+        "negative_count": 1,
+        "median_ms": 8.042533499988735
+      },
+      "hybrid": {
+        "recall_at_5": 0.9074074074074074,
+        "ndcg_at_5": 0.9293553705516747,
+        "precision_at_5": 0.8,
+        "negative_false_matches": 0,
+        "negative_count": 1,
+        "median_ms": 4.739056000005348
+      }
+    },
+    "reviews": {
+      "baseline": {
+        "recall_at_5": 0.9074074074074074,
+        "ndcg_at_5": 0.9473900271973824,
+        "precision_at_5": 0.8888888888888888,
+        "negative_false_matches": 0,
+        "negative_count": 1,
+        "median_ms": 8.761798500003692
+      },
+      "hybrid": {
+        "recall_at_5": 0.9629629629629629,
+        "ndcg_at_5": 0.9666972875164314,
+        "precision_at_5": 0.42592592592592593,
+        "negative_false_matches": 0,
+        "negative_count": 1,
+        "median_ms": 5.265607000012551
+      }
+    }
+  },
+  "meets_proposed_gate": false,
+  "default_promotion": false,
+  "rows": [
+    {
+      "family": "reviews",
+      "language": "pt",
+      "query": "como justificar uma revisão integrativa",
+      "targets": [
+        "reviews",
+        "snyder-2019-literature-review-designs",
+        "elsbach-van-knippenberg-2020-integrative-reviews"
+      ],
+      "id": 1,
+      "baseline": {
+        "hits": [
+          "elsbach-van-knippenberg-2020-integrative-reviews",
+          "reviews",
+          "snyder-2019-literature-review-designs"
+        ],
+        "recall": 1.0,
+        "ndcg": 0.8213137146137828,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 7.619979999986981
+      },
+      "hybrid": {
+        "hits": [
+          "elsbach-van-knippenberg-2020-integrative-reviews",
+          "reviews",
+          "snyder-2019-literature-review-designs",
+          "grant-booth-2009-salsa-review-typology",
+          "literature-review-writing-practice"
+        ],
+        "recall": 1.0,
+        "ndcg": 0.8213137146137828,
+        "precision": 0.6,
+        "false_match": null,
+        "ms": 7.8645899999969515
+      }
+    },
+    {
+      "family": "reviews",
+      "language": "en",
+      "query": "systematic review reporting PRISMA 2020",
+      "targets": [
+        "prisma-2020-reporting",
+        "prisma-2020-operational-reporting"
+      ],
+      "id": 2,
+      "baseline": {
+        "hits": [
+          "prisma-2020-reporting",
+          "prisma-2020-operational-reporting",
+          "prisma-roses-selection"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.6666666666666666,
+        "false_match": null,
+        "ms": 7.663183000005347
+      },
+      "hybrid": {
+        "hits": [
+          "prisma-2020-reporting",
+          "prisma-2020-operational-reporting",
+          "prisma-roses-selection",
+          "prisma-s-2021-search-reporting",
+          "elsbach-van-knippenberg-2020-integrative-reviews"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.4,
+        "false_match": null,
+        "ms": 5.239568999996891
+      }
+    },
+    {
+      "family": "reviews",
+      "language": "pt",
+      "query": "protocolo prévio de revisão sistemática PRISMA-P",
+      "targets": [
+        "prisma-p-2015-protocol"
+      ],
+      "id": 3,
+      "baseline": {
+        "hits": [
+          "prisma-p-2015-protocol",
+          "prisma-2020-reporting",
+          "sampaio-mancini-2007-systematic-review"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.3333333333333333,
+        "false_match": null,
+        "ms": 9.264485000016975
+      },
+      "hybrid": {
+        "hits": [
+          "prisma-p-2015-protocol",
+          "prisma-2020-reporting",
+          "sampaio-mancini-2007-systematic-review",
+          "prisma-2020-operational-reporting",
+          "prisma-scr-2018-scoping"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.2,
+        "false_match": null,
+        "ms": 5.2792170000088845
+      }
+    },
+    {
+      "family": "reviews",
+      "language": "en",
+      "query": "search strategy reporting PRISMA-S",
+      "targets": [
+        "prisma-s-2021-search-reporting"
+      ],
+      "id": 4,
+      "baseline": {
+        "hits": [
+          "prisma-s-2021-search-reporting"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 10.502071000018987
+      },
+      "hybrid": {
+        "hits": [
+          "prisma-s-2021-search-reporting",
+          "prisma-2020-reporting",
+          "prisma-roses-selection"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.3333333333333333,
+        "false_match": null,
+        "ms": 5.416149000012638
+      }
+    },
+    {
+      "family": "reviews",
+      "language": "pt",
+      "query": "revisão de escopo PRISMA-ScR",
+      "targets": [
+        "prisma-scr-2018-scoping"
+      ],
+      "id": 5,
+      "baseline": {
+        "hits": [
+          "prisma-scr-2018-scoping"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 8.509271000008312
+      },
+      "hybrid": {
+        "hits": [
+          "prisma-scr-2018-scoping",
+          "reviews",
+          "grant-booth-2009-salsa-review-typology",
+          "prisma-2020-operational-reporting",
+          "prisma-p-2015-protocol"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.2,
+        "false_match": null,
+        "ms": 7.071870999993735
+      }
+    },
+    {
+      "family": "reviews",
+      "language": "en",
+      "query": "evidence maps and ROSES reporting",
+      "targets": [
+        "roses-systematic-maps",
+        "prisma-roses-selection"
+      ],
+      "id": 6,
+      "baseline": {
+        "hits": [
+          "roses-systematic-maps"
+        ],
+        "recall": 0.5,
+        "ndcg": 0.8262346571285599,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 7.288762000001725
+      },
+      "hybrid": {
+        "hits": [
+          "roses-systematic-maps",
+          "prisma-roses-selection"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 5.103598999994574
+      }
+    },
+    {
+      "family": "reviews",
+      "language": "pt",
+      "query": "tipologia SALSA de Grant e Booth",
+      "targets": [
+        "grant-booth-2009-salsa-review-typology"
+      ],
+      "id": 7,
+      "baseline": {
+        "hits": [
+          "grant-booth-2009-salsa-review-typology"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 9.014325999999073
+      },
+      "hybrid": {
+        "hits": [
+          "grant-booth-2009-salsa-review-typology",
+          "jaakkola-2020-four-conceptual-approaches"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.5,
+        "false_match": null,
+        "ms": 4.3360259999758455
+      }
+    },
+    {
+      "family": "reviews",
+      "language": "en",
+      "query": "how to distinguish narrative and systematic literature reviews",
+      "targets": [
+        "literature-review-writing-practice",
+        "snyder-2019-literature-review-designs",
+        "reviews"
+      ],
+      "id": 8,
+      "baseline": {
+        "hits": [
+          "literature-review-writing-practice",
+          "reviews"
+        ],
+        "recall": 0.6666666666666666,
+        "ndcg": 0.878961873034099,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 10.471195999997462
+      },
+      "hybrid": {
+        "hits": [
+          "literature-review-writing-practice",
+          "reviews",
+          "sampaio-mancini-2007-systematic-review",
+          "roses-systematic-maps",
+          "content-analysis-reliability"
+        ],
+        "recall": 0.6666666666666666,
+        "ndcg": 0.878961873034099,
+        "precision": 0.4,
+        "false_match": null,
+        "ms": 5.322240999987571
+      }
+    },
+    {
+      "family": "reviews",
+      "language": "pt",
+      "query": "bibliometria integrada à revisão sistemática B-SLR Marzi",
+      "targets": [
+        "marzi-et-al-2025-bslr-ten-steps"
+      ],
+      "id": 9,
+      "baseline": {
+        "hits": [
+          "marzi-et-al-2025-bslr-ten-steps"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 12.223771000009265
+      },
+      "hybrid": {
+        "hits": [
+          "marzi-et-al-2025-bslr-ten-steps",
+          "snyder-2019-literature-review-designs",
+          "prisma-2020-reporting",
+          "reviews",
+          "literature-review-writing-practice"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.2,
+        "false_match": null,
+        "ms": 5.2519970000162175
+      }
+    },
+    {
+      "family": "reviews",
+      "language": "en",
+      "query": "repair a leaking kitchen faucet",
+      "targets": [],
+      "id": 10,
+      "baseline": {
+        "hits": [],
+        "recall": null,
+        "ndcg": null,
+        "precision": null,
+        "false_match": false,
+        "ms": 7.70438399999307
+      },
+      "hybrid": {
+        "hits": [],
+        "recall": null,
+        "ndcg": null,
+        "precision": null,
+        "false_match": false,
+        "ms": 5.212959999994382
+      }
+    },
+    {
+      "family": "qualitative",
+      "language": "pt",
+      "query": "análise temática reflexiva Braun Clarke",
+      "targets": [
+        "braun-clarke-2022-reflexive-thematic-guide",
+        "reflexive-thematic-analysis",
+        "byrne-2022-reflexive-thematic-worked-example"
+      ],
+      "id": 11,
+      "baseline": {
+        "hits": [
+          "braun-clarke-2022-reflexive-thematic-guide",
+          "byrne-2022-reflexive-thematic-worked-example",
+          "reflexive-thematic-analysis",
+          "vikan-et-al-2025-rta-offline-llm-limitations",
+          "jowsey-2025-reject-genai-reflexive-qualitative"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.6,
+        "false_match": null,
+        "ms": 7.88922799998204
+      },
+      "hybrid": {
+        "hits": [
+          "byrne-2022-reflexive-thematic-worked-example",
+          "braun-clarke-2022-reflexive-thematic-guide",
+          "reflexive-thematic-analysis",
+          "jowsey-2025-reject-genai-reflexive-qualitative",
+          "qualitative"
+        ],
+        "recall": 1.0,
+        "ndcg": 0.8213137146137828,
+        "precision": 0.6,
+        "false_match": null,
+        "ms": 6.633475000000999
+      }
+    },
+    {
+      "family": "qualitative",
+      "language": "en",
+      "query": "qualitative sample size before saturation",
+      "targets": [
+        "sim-etal-2018-qualitative-sample-size",
+        "thematic-saturation",
+        "sampling-saturation-compatibility"
+      ],
+      "id": 12,
+      "baseline": {
+        "hits": [
+          "sim-etal-2018-qualitative-sample-size",
+          "rijnsoever-2017-saturation-simulation",
+          "hennink-kaiser-2022-saturation-review"
+        ],
+        "recall": 0.3333333333333333,
+        "ndcg": 0.7262287617954056,
+        "precision": 0.3333333333333333,
+        "false_match": null,
+        "ms": 7.84043499999143
+      },
+      "hybrid": {
+        "hits": [
+          "sim-etal-2018-qualitative-sample-size",
+          "rijnsoever-2017-saturation-simulation",
+          "hennink-kaiser-2022-saturation-review",
+          "reflexive-thematic-analysis",
+          "sampling-saturation-compatibility"
+        ],
+        "recall": 0.6666666666666666,
+        "ndcg": 0.819876640193745,
+        "precision": 0.4,
+        "false_match": null,
+        "ms": 4.565094000014369
+      }
+    },
+    {
+      "family": "qualitative",
+      "language": "pt",
+      "query": "saturação de códigos versus significados",
+      "targets": [
+        "hennink-kaiser-2022-saturation-review"
+      ],
+      "id": 13,
+      "baseline": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 7.300199000013663
+      },
+      "hybrid": {
+        "hits": [
+          "thematic-saturation",
+          "rijnsoever-2017-saturation-simulation",
+          "sampling-saturation-compatibility"
+        ],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "false_match": null,
+        "ms": 4.771228000009842
+      }
+    },
+    {
+      "family": "qualitative",
+      "language": "en",
+      "query": "focus group interaction versus interviews",
+      "targets": [
+        "focus-group-design"
+      ],
+      "id": 14,
+      "baseline": {
+        "hits": [
+          "focus-group-design"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 45.71697500000482
+      },
+      "hybrid": {
+        "hits": [
+          "focus-group-design",
+          "qualitative-design-quality",
+          "thematic-saturation"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.3333333333333333,
+        "false_match": null,
+        "ms": 5.051810999987083
+      }
+    },
+    {
+      "family": "qualitative",
+      "language": "pt",
+      "query": "teoria fundamentada construção iterativa de categorias",
+      "targets": [
+        "grounded-theory-analytic-logic",
+        "suddaby-2006-grounded-theory-not"
+      ],
+      "id": 15,
+      "baseline": {
+        "hits": [
+          "grounded-theory-analytic-logic"
+        ],
+        "recall": 0.5,
+        "ndcg": 0.8262346571285599,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 10.136812000013151
+      },
+      "hybrid": {
+        "hits": [
+          "grounded-theory-analytic-logic",
+          "suddaby-2006-grounded-theory-not",
+          "eisenhardt-1989-building-theory-cases",
+          "sampling-saturation-compatibility"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.5,
+        "false_match": null,
+        "ms": 6.96328200001517
+      }
+    },
+    {
+      "family": "qualitative",
+      "language": "en",
+      "query": "case study bounded case and unit of analysis",
+      "targets": [
+        "case-study-bounded-design",
+        "yin-2018-case-study-design"
+      ],
+      "id": 16,
+      "baseline": {
+        "hits": [
+          "case-study-bounded-design"
+        ],
+        "recall": 0.5,
+        "ndcg": 0.8262346571285599,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 9.24274399997671
+      },
+      "hybrid": {
+        "hits": [
+          "case-study-bounded-design",
+          "yin-2018-case-study-design"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 4.239262999988114
+      }
+    },
+    {
+      "family": "qualitative",
+      "language": "pt",
+      "query": "análise documental de políticas públicas",
+      "targets": [
+        "cardno-2018-policy-document-analysis",
+        "source-review-0011",
+        "morgan-2022-qualitative-document-analysis"
+      ],
+      "id": 17,
+      "baseline": {
+        "hits": [
+          "cardno-2018-policy-document-analysis"
+        ],
+        "recall": 0.3333333333333333,
+        "ndcg": 0.7262287617954056,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 7.640070000007881
+      },
+      "hybrid": {
+        "hits": [
+          "cardno-2018-policy-document-analysis",
+          "source-review-0268",
+          "source-review-0267",
+          "source-checked-0009",
+          "morgan-2022-qualitative-document-analysis"
+        ],
+        "recall": 0.6666666666666666,
+        "ndcg": 0.819876640193745,
+        "precision": 0.4,
+        "false_match": null,
+        "ms": 6.911735999977964
+      }
+    },
+    {
+      "family": "qualitative",
+      "language": "en",
+      "query": "audit reliability in qualitative coding",
+      "targets": [
+        "source-checked-0146",
+        "content-analysis-reliability"
+      ],
+      "id": 18,
+      "baseline": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 7.7223309999965295
+      },
+      "hybrid": {
+        "hits": [
+          "source-checked-0146",
+          "content-analysis-reliability",
+          "ibrahim-voyer-2025-llm-reflexivity",
+          "nowell-2017-trustworthy-analysis",
+          "qualitative"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.4,
+        "false_match": null,
+        "ms": 5.939550999983112
+      }
+    },
+    {
+      "family": "qualitative",
+      "language": "pt",
+      "query": "pesquisa ação participação e ciclos de melhoria",
+      "targets": [
+        "tripp-2005-action-research-iterative-evidence",
+        "koerich-et-al-2009-action-research"
+      ],
+      "id": 19,
+      "baseline": {
+        "hits": [
+          "tripp-2005-action-research-iterative-evidence",
+          "koerich-et-al-2009-action-research"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 7.711165000017672
+      },
+      "hybrid": {
+        "hits": [
+          "tripp-2005-action-research-iterative-evidence",
+          "koerich-et-al-2009-action-research",
+          "sa-silva-2009-documentary-research",
+          "research-practice-protocol",
+          "source-checked-0149"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.4,
+        "false_match": null,
+        "ms": 4.721565000011196
+      }
+    },
+    {
+      "family": "qualitative",
+      "language": "pt",
+      "query": "receita de bolo de cenoura",
+      "targets": [],
+      "id": 20,
+      "baseline": {
+        "hits": [],
+        "recall": null,
+        "ndcg": null,
+        "precision": null,
+        "false_match": false,
+        "ms": 7.131017999995493
+      },
+      "hybrid": {
+        "hits": [],
+        "recall": null,
+        "ndcg": null,
+        "precision": null,
+        "false_match": false,
+        "ms": 3.937798000009707
+      }
+    },
+    {
+      "family": "quantitative",
+      "language": "pt",
+      "query": "diferenças em diferenças tendências paralelas",
+      "targets": [
+        "roth-etal-2023-did-identification",
+        "santanna-2025-classical-2x2-did",
+        "source-review-0259"
+      ],
+      "id": 21,
+      "baseline": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 7.856398000001263
+      },
+      "hybrid": {
+        "hits": [
+          "roth-etal-2023-did-identification",
+          "source-review-0259"
+        ],
+        "recall": 0.6666666666666666,
+        "ndcg": 0.878961873034099,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 4.187106000017593
+      }
+    },
+    {
+      "family": "quantitative",
+      "language": "en",
+      "query": "regression discontinuity identification assumptions",
+      "targets": [
+        "cattaneo-titiunik-2022-rdd",
+        "imbens-lemieux-2007-rdd-practice"
+      ],
+      "id": 22,
+      "baseline": {
+        "hits": [
+          "cattaneo-titiunik-2022-rdd",
+          "imbens-lemieux-2007-rdd-practice"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 7.777363000002424
+      },
+      "hybrid": {
+        "hits": [
+          "cattaneo-titiunik-2022-rdd",
+          "imbens-lemieux-2007-rdd-practice",
+          "interrupted-time-series-inference"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.6666666666666666,
+        "false_match": null,
+        "ms": 4.782524999995985
+      }
+    },
+    {
+      "family": "quantitative",
+      "language": "pt",
+      "query": "série temporal interrompida efeito causal",
+      "targets": [
+        "interrupted-time-series-inference"
+      ],
+      "id": 23,
+      "baseline": {
+        "hits": [
+          "interrupted-time-series-inference"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 8.353200999977162
+      },
+      "hybrid": {
+        "hits": [
+          "interrupted-time-series-inference"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 4.321514999986675
+      }
+    },
+    {
+      "family": "quantitative",
+      "language": "en",
+      "query": "meta analysis effect sizes and dependent estimates",
+      "targets": [
+        "harrer-etal-2022-meta-analysis-r",
+        "meta-analysis-design-and-reporting"
+      ],
+      "id": 24,
+      "baseline": {
+        "hits": [
+          "harrer-etal-2022-meta-analysis-r"
+        ],
+        "recall": 0.5,
+        "ndcg": 0.8262346571285599,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 8.225713999991058
+      },
+      "hybrid": {
+        "hits": [
+          "harrer-etal-2022-meta-analysis-r",
+          "meta-analysis-design-and-reporting",
+          "qualitative-metaanalysis"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.6666666666666666,
+        "false_match": null,
+        "ms": 4.932465999985425
+      }
+    },
+    {
+      "family": "quantitative",
+      "language": "pt",
+      "query": "amostragem aleatória simples com R",
+      "targets": [
+        "source-review-0158"
+      ],
+      "id": 25,
+      "baseline": {
+        "hits": [
+          "source-review-0158"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 7.859352999986413
+      },
+      "hybrid": {
+        "hits": [
+          "source-review-0158",
+          "sampling-saturation-compatibility",
+          "field-based-interview-sampling",
+          "smartphone-respondent-driven-sampling",
+          "campos-saidel-2022-qualitative-sampling-decisions"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.2,
+        "false_match": null,
+        "ms": 4.6955870000147115
+      }
+    },
+    {
+      "family": "quantitative",
+      "language": "en",
+      "query": "questionnaire wording measurement quality",
+      "targets": [
+        "lietz-2009-survey-questionnaire"
+      ],
+      "id": 26,
+      "baseline": {
+        "hits": [
+          "lietz-2009-survey-questionnaire"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 7.685656999996127
+      },
+      "hybrid": {
+        "hits": [
+          "lietz-2009-survey-questionnaire"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 5.199849999996786
+      }
+    },
+    {
+      "family": "quantitative",
+      "language": "pt",
+      "query": "viés de não resposta em survey",
+      "targets": [
+        "survey-mode-nonresponse-bias",
+        "survey-invitation-participation"
+      ],
+      "id": 27,
+      "baseline": {
+        "hits": [
+          "lietz-2009-survey-questionnaire"
+        ],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "false_match": null,
+        "ms": 9.147974000001113
+      },
+      "hybrid": {
+        "hits": [
+          "lietz-2009-survey-questionnaire",
+          "survey-mode-nonresponse-bias",
+          "survey-invitation-participation"
+        ],
+        "recall": 1.0,
+        "ndcg": 0.6590018048024133,
+        "precision": 0.6666666666666666,
+        "false_match": null,
+        "ms": 4.855532000021867
+      }
+    },
+    {
+      "family": "quantitative",
+      "language": "en",
+      "query": "Monte Carlo simulation introduction",
+      "targets": [
+        "source-review-0298"
+      ],
+      "id": 28,
+      "baseline": {
+        "hits": [
+          "source-review-0298"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 7.247400000011339
+      },
+      "hybrid": {
+        "hits": [
+          "source-review-0298"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 5.32835899997508
+      }
+    },
+    {
+      "family": "quantitative",
+      "language": "pt",
+      "query": "regressão ecológica espacial dependência geográfica",
+      "targets": [
+        "conceicao-et-al-2026-spatial-ecological-regression",
+        "source-review-0270"
+      ],
+      "id": 29,
+      "baseline": {
+        "hits": [
+          "conceicao-et-al-2026-spatial-ecological-regression"
+        ],
+        "recall": 0.5,
+        "ndcg": 0.8262346571285599,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 8.469763999983115
+      },
+      "hybrid": {
+        "hits": [
+          "conceicao-et-al-2026-spatial-ecological-regression"
+        ],
+        "recall": 0.5,
+        "ndcg": 0.8262346571285599,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 4.4059079999954065
+      }
+    },
+    {
+      "family": "quantitative",
+      "language": "en",
+      "query": "how to tune a guitar string",
+      "targets": [],
+      "id": 30,
+      "baseline": {
+        "hits": [],
+        "recall": null,
+        "ndcg": null,
+        "precision": null,
+        "false_match": false,
+        "ms": 8.452668000018093
+      },
+      "hybrid": {
+        "hits": [],
+        "recall": null,
+        "ndcg": null,
+        "precision": null,
+        "false_match": false,
+        "ms": 4.217010000019172
+      }
+    },
+    {
+      "family": "design",
+      "language": "pt",
+      "query": "cebola de pesquisa Saunders coerência do desenho",
+      "targets": [
+        "saunders-lewis-thornhill-2023-onion"
+      ],
+      "id": 31,
+      "baseline": {
+        "hits": [
+          "saunders-lewis-thornhill-2023-onion",
+          "design"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.5,
+        "false_match": null,
+        "ms": 8.568779000000859
+      },
+      "hybrid": {
+        "hits": [
+          "saunders-lewis-thornhill-2023-onion",
+          "design",
+          "sa-silva-2009-documentary-research",
+          "research-practice-protocol",
+          "koerich-et-al-2009-action-research"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.2,
+        "false_match": null,
+        "ms": 5.536957999993319
+      }
+    },
+    {
+      "family": "design",
+      "language": "en",
+      "query": "mixed methods integration beyond two datasets",
+      "targets": [
+        "mixed-methods-integration",
+        "creswell-creswell-2021-mixed-research-design"
+      ],
+      "id": 32,
+      "baseline": {
+        "hits": [
+          "mixed-methods-integration"
+        ],
+        "recall": 0.5,
+        "ndcg": 0.8262346571285599,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 8.239873999997371
+      },
+      "hybrid": {
+        "hits": [
+          "mixed-methods-integration"
+        ],
+        "recall": 0.5,
+        "ndcg": 0.8262346571285599,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 5.134023000010757
+      }
+    },
+    {
+      "family": "design",
+      "language": "pt",
+      "query": "design science avaliação de artefatos",
+      "targets": [
+        "design-science",
+        "hevner-2004-design-science",
+        "peffers-2008-dsrm-process"
+      ],
+      "id": 33,
+      "baseline": {
+        "hits": [
+          "design-science",
+          "hevner-2004-design-science",
+          "peffers-2008-dsrm-process"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 7.358575000012024
+      },
+      "hybrid": {
+        "hits": [
+          "design-science",
+          "hevner-2004-design-science",
+          "peffers-2008-dsrm-process",
+          "source-review-0154"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.75,
+        "false_match": null,
+        "ms": 5.057469999997011
+      }
+    },
+    {
+      "family": "design",
+      "language": "en",
+      "query": "theory building from multiple case studies",
+      "targets": [
+        "eisenhardt-1989-building-theory-cases"
+      ],
+      "id": 34,
+      "baseline": {
+        "hits": [
+          "eisenhardt-1989-building-theory-cases"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 9.07928300000549
+      },
+      "hybrid": {
+        "hits": [
+          "eisenhardt-1989-building-theory-cases",
+          "case-study-bounded-design",
+          "yin-2018-case-study-design"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.3333333333333333,
+        "false_match": null,
+        "ms": 4.661184999974921
+      }
+    },
+    {
+      "family": "design",
+      "language": "pt",
+      "query": "problematização de pressupostos Alvesson Sandberg",
+      "targets": [
+        "alvesson-sandberg-2011-problematization"
+      ],
+      "id": 35,
+      "baseline": {
+        "hits": [
+          "alvesson-sandberg-2011-problematization"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 8.328584999986788
+      },
+      "hybrid": {
+        "hits": [
+          "alvesson-sandberg-2011-problematization"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 5.11045900000795
+      }
+    },
+    {
+      "family": "design",
+      "language": "en",
+      "query": "conceptual article typology adaptation synthesis Jaakkola",
+      "targets": [
+        "jaakkola-2020-four-conceptual-approaches"
+      ],
+      "id": 36,
+      "baseline": {
+        "hits": [
+          "jaakkola-2020-four-conceptual-approaches"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 7.838662000011709
+      },
+      "hybrid": {
+        "hits": [
+          "jaakkola-2020-four-conceptual-approaches"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 4.807341000002907
+      }
+    },
+    {
+      "family": "design",
+      "language": "pt",
+      "query": "análise comparativa qualitativa calibração necessidade suficiência",
+      "targets": [
+        "thiem-2017-qca",
+        "couto-albala-2022-public-policy-qca"
+      ],
+      "id": 37,
+      "baseline": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 30.775395000006256
+      },
+      "hybrid": {
+        "hits": [
+          "thiem-2017-qca",
+          "morgan-2022-qualitative-document-analysis",
+          "qualitative-metaanalysis",
+          "qualitative",
+          "reflexive-thematic-analysis"
+        ],
+        "recall": 0.5,
+        "ndcg": 0.8262346571285599,
+        "precision": 0.2,
+        "false_match": null,
+        "ms": 4.7978880000130175
+      }
+    },
+    {
+      "family": "design",
+      "language": "en",
+      "query": "process tracing evidentiary tests",
+      "targets": [
+        "bennett-fairfield-soifer-2019-process-tracing"
+      ],
+      "id": 38,
+      "baseline": {
+        "hits": [
+          "bennett-fairfield-soifer-2019-process-tracing"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 10.000972000000274
+      },
+      "hybrid": {
+        "hits": [
+          "bennett-fairfield-soifer-2019-process-tracing"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 11.427556000001005
+      }
+    },
+    {
+      "family": "design",
+      "language": "pt",
+      "query": "gramática institucional codificação de regras",
+      "targets": [
+        "institutional-grammar-2-2021-encoding-design",
+        "siddiki-basurto-weible-2012-institutional-grammar-compliance"
+      ],
+      "id": 39,
+      "baseline": {
+        "hits": [
+          "institutional-grammar-2-2021-encoding-design",
+          "siddiki-basurto-weible-2012-institutional-grammar-compliance"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 9.911651000010124
+      },
+      "hybrid": {
+        "hits": [
+          "institutional-grammar-2-2021-encoding-design",
+          "siddiki-basurto-weible-2012-institutional-grammar-compliance"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 5.874304999991864
+      }
+    },
+    {
+      "family": "design",
+      "language": "pt",
+      "query": "horário de voo para Marte",
+      "targets": [],
+      "id": 40,
+      "baseline": {
+        "hits": [],
+        "recall": null,
+        "ndcg": null,
+        "precision": null,
+        "false_match": false,
+        "ms": 11.385885000009921
+      },
+      "hybrid": {
+        "hits": [],
+        "recall": null,
+        "ndcg": null,
+        "precision": null,
+        "false_match": false,
+        "ms": 4.68749399999524
+      }
+    },
+    {
+      "family": "integrity",
+      "language": "pt",
+      "query": "reprodutibilidade computacional cadeia de insumos e resultados",
+      "targets": [
+        "reproducible-computational-workflow",
+        "computational-research-notebook"
+      ],
+      "id": 41,
+      "baseline": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 8.713934000013523
+      },
+      "hybrid": {
+        "hits": [
+          "reproducible-computational-workflow"
+        ],
+        "recall": 0.5,
+        "ndcg": 0.8262346571285599,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 4.511955999987549
+      }
+    },
+    {
+      "family": "integrity",
+      "language": "en",
+      "query": "how to use public datasets with appropriate research fit",
+      "targets": [
+        "reusing-public-datasets"
+      ],
+      "id": 42,
+      "baseline": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 7.60217399999874
+      },
+      "hybrid": {
+        "hits": [
+          "reusing-public-datasets"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 4.196049999990237
+      }
+    },
+    {
+      "family": "integrity",
+      "language": "pt",
+      "query": "privacidade ao compartilhar dados de pesquisa humana",
+      "targets": [
+        "open-human-research-privacy",
+        "davison-et-al-2024-ethics-sharing-qualitative-data"
+      ],
+      "id": 43,
+      "baseline": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 8.811257000019168
+      },
+      "hybrid": {
+        "hits": [
+          "nguyen-welch-2025-epistemic-risks-qualitative-ai",
+          "costa-et-al-2025-abductivai-collaboration",
+          "vikan-et-al-2025-rta-offline-llm-limitations"
+        ],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "false_match": null,
+        "ms": 4.231200999981866
+      }
+    },
+    {
+      "family": "integrity",
+      "language": "en",
+      "query": "transparent collaborative manuscript author accountability",
+      "targets": [
+        "multi-author-manuscript-governance"
+      ],
+      "id": 44,
+      "baseline": {
+        "hits": [
+          "multi-author-manuscript-governance"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 9.558679000008397
+      },
+      "hybrid": {
+        "hits": [
+          "multi-author-manuscript-governance"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 4.816263999998682
+      }
+    },
+    {
+      "family": "integrity",
+      "language": "pt",
+      "query": "bibliometria não demonstra qualidade do conhecimento",
+      "targets": [
+        "bibliometrics-claim-boundary",
+        "zupic-cater-2015-bibliometric-methods",
+        "source-review-0353"
+      ],
+      "id": 45,
+      "baseline": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 8.0525390000048
+      },
+      "hybrid": {
+        "hits": [
+          "bibliometrics-claim-boundary",
+          "zupic-cater-2015-bibliometric-methods",
+          "marzi-et-al-2025-bslr-ten-steps",
+          "donthu-2021-bibliometric-how-to"
+        ],
+        "recall": 0.6666666666666666,
+        "ndcg": 0.878961873034099,
+        "precision": 0.5,
+        "false_match": null,
+        "ms": 4.666603000003988
+      }
+    },
+    {
+      "family": "integrity",
+      "language": "en",
+      "query": "reproducible bibliometric analysis Donthu",
+      "targets": [
+        "donthu-2021-bibliometric-how-to"
+      ],
+      "id": 46,
+      "baseline": {
+        "hits": [
+          "donthu-2021-bibliometric-how-to"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 9.705757000006088
+      },
+      "hybrid": {
+        "hits": [
+          "donthu-2021-bibliometric-how-to",
+          "bibliometrics-claim-boundary",
+          "reproducible-computational-workflow",
+          "marzi-et-al-2025-bslr-ten-steps"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.25,
+        "false_match": null,
+        "ms": 5.007536000022128
+      }
+    },
+    {
+      "family": "integrity",
+      "language": "pt",
+      "query": "referências responsáveis evidência em vez de prestígio",
+      "targets": [
+        "responsible-referencing-practice"
+      ],
+      "id": 47,
+      "baseline": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 8.500037999993992
+      },
+      "hybrid": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 3.6468990000173562
+      }
+    },
+    {
+      "family": "integrity",
+      "language": "en",
+      "query": "scientific supplements complete audit trail",
+      "targets": [
+        "scientific-supplement-evidence"
+      ],
+      "id": 48,
+      "baseline": {
+        "hits": [
+          "scientific-supplement-evidence"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 8.118195000008654
+      },
+      "hybrid": {
+        "hits": [
+          "scientific-supplement-evidence"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 4.738669999994727
+      }
+    },
+    {
+      "family": "integrity",
+      "language": "pt",
+      "query": "testes de software não são validação científica",
+      "targets": [
+        "research-software-robustness"
+      ],
+      "id": 49,
+      "baseline": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 7.571568999992451
+      },
+      "hybrid": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 3.913191999998844
+      }
+    },
+    {
+      "family": "integrity",
+      "language": "en",
+      "query": "best ice cream flavors",
+      "targets": [],
+      "id": 50,
+      "baseline": {
+        "hits": [],
+        "recall": null,
+        "ndcg": null,
+        "precision": null,
+        "false_match": false,
+        "ms": 8.227245000000494
+      },
+      "hybrid": {
+        "hits": [],
+        "recall": null,
+        "ndcg": null,
+        "precision": null,
+        "false_match": false,
+        "ms": 3.887825000020939
+      }
+    },
+    {
+      "family": "ai",
+      "language": "pt",
+      "query": "reflexividade tecnológica no uso de LLM",
+      "targets": [
+        "ibrahim-voyer-2025-technological-reflexivity",
+        "ibrahim-voyer-2025-llm-reflexivity"
+      ],
+      "id": 51,
+      "baseline": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 7.904769000020906
+      },
+      "hybrid": {
+        "hits": [
+          "sampaio-sabbatini-limongi-2024-research-ai",
+          "ibrahim-voyer-2025-technological-reflexivity",
+          "ibrahim-voyer-2025-llm-reflexivity",
+          "jowsey-2025-reject-genai-reflexive-qualitative",
+          "reflexive-thematic-analysis"
+        ],
+        "recall": 1.0,
+        "ndcg": 0.6590018048024133,
+        "precision": 0.4,
+        "false_match": null,
+        "ms": 6.3967149999939465
+      }
+    },
+    {
+      "family": "ai",
+      "language": "en",
+      "query": "AI thematic interpretation and human ownership",
+      "targets": [
+        "vikan-2025-rta-llm-support",
+        "vikan-et-al-2025-rta-offline-llm-limitations",
+        "wise-gresalfi-spencer-smith-2026-ai-in-the-loop"
+      ],
+      "id": 52,
+      "baseline": {
+        "hits": [
+          "vikan-2025-rta-llm-support"
+        ],
+        "recall": 0.3333333333333333,
+        "ndcg": 0.7262287617954056,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 8.208187999997563
+      },
+      "hybrid": {
+        "hits": [
+          "vikan-2025-rta-llm-support"
+        ],
+        "recall": 0.3333333333333333,
+        "ndcg": 0.7262287617954056,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 4.051345999982914
+      }
+    },
+    {
+      "family": "ai",
+      "language": "pt",
+      "query": "declarar uso de GenAI heurística rastreabilidade",
+      "targets": [
+        "jones-2025-genai-disclosure-heuristic",
+        "sampaio-sabbatini-limongi-2024-research-ai"
+      ],
+      "id": 53,
+      "baseline": {
+        "hits": [
+          "jones-2025-genai-disclosure-heuristic"
+        ],
+        "recall": 0.5,
+        "ndcg": 0.8262346571285599,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 9.57759700000338
+      },
+      "hybrid": {
+        "hits": [
+          "jones-2025-genai-disclosure-heuristic",
+          "sampaio-sabbatini-limongi-2024-research-ai",
+          "jowsey-2025-reject-genai-reflexive-qualitative",
+          "nguyen-welch-2025-engaged-scholarship-anti-genai"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.5,
+        "false_match": null,
+        "ms": 4.670879999991939
+      }
+    },
+    {
+      "family": "ai",
+      "language": "en",
+      "query": "AbductivAI qualitative collaboration",
+      "targets": [
+        "costa-et-al-2025-abductivai-collaboration"
+      ],
+      "id": 54,
+      "baseline": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 7.571909000006372
+      },
+      "hybrid": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 3.9639969999996083
+      }
+    },
+    {
+      "family": "ai",
+      "language": "pt",
+      "query": "GAITA ACTOR análise temática assistida",
+      "targets": [
+        "nguyen-trung-2025-gaita-actor-thematic"
+      ],
+      "id": 55,
+      "baseline": {
+        "hits": [
+          "nguyen-trung-2025-gaita-actor-thematic"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 7.461645999995881
+      },
+      "hybrid": {
+        "hits": [
+          "nguyen-trung-2025-gaita-actor-thematic",
+          "byrne-2022-reflexive-thematic-worked-example",
+          "vikan-2025-rta-llm-support",
+          "nowell-2017-trustworthy-analysis",
+          "kiger-varpio-2020-thematic-analysis"
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.2,
+        "false_match": null,
+        "ms": 6.589961000003086
+      }
+    },
+    {
+      "family": "ai",
+      "language": "en",
+      "query": "AI hallucinated quotations thematic analysis",
+      "targets": [
+        "jowsey-et-al-2025-frankenstein-copilot-validity"
+      ],
+      "id": 56,
+      "baseline": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 9.728740999975116
+      },
+      "hybrid": {
+        "hits": [
+          "byrne-2022-reflexive-thematic-worked-example",
+          "vikan-2025-rta-llm-support",
+          "nowell-2017-trustworthy-analysis",
+          "kiger-varpio-2020-thematic-analysis",
+          "qualitative"
+        ],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "false_match": null,
+        "ms": 6.055602999992971
+      }
+    },
+    {
+      "family": "ai",
+      "language": "pt",
+      "query": "contestação ao uso de GenAI pesquisa qualitativa reflexiva",
+      "targets": [
+        "jowsey-2025-reject-genai-reflexive-qualitative",
+        "nguyen-welch-2025-engaged-scholarship-anti-genai"
+      ],
+      "id": 57,
+      "baseline": {
+        "hits": [
+          "jowsey-2025-reject-genai-reflexive-qualitative",
+          "jones-2025-genai-disclosure-heuristic"
+        ],
+        "recall": 0.5,
+        "ndcg": 0.8262346571285599,
+        "precision": 0.5,
+        "false_match": null,
+        "ms": 10.94970200000489
+      },
+      "hybrid": {
+        "hits": [
+          "jowsey-2025-reject-genai-reflexive-qualitative",
+          "jones-2025-genai-disclosure-heuristic",
+          "sampaio-sabbatini-limongi-2024-research-ai",
+          "source-review-0040",
+          "nguyen-welch-2025-engaged-scholarship-anti-genai"
+        ],
+        "recall": 1.0,
+        "ndcg": 0.9327783893101107,
+        "precision": 0.4,
+        "false_match": null,
+        "ms": 5.710553999989543
+      }
+    },
+    {
+      "family": "ai",
+      "language": "en",
+      "query": "commercial AI analysis claims do not establish scientific validity",
+      "targets": [
+        "paulus-marone-2024-commercial-claims",
+        "responsible-ai-research-assistance"
+      ],
+      "id": 58,
+      "baseline": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 9.264665000017658
+      },
+      "hybrid": {
+        "hits": [],
+        "recall": 0.0,
+        "ndcg": 0.0,
+        "precision": 0,
+        "false_match": null,
+        "ms": 4.524333999995633
+      }
+    },
+    {
+      "family": "ai",
+      "language": "pt",
+      "query": "comparar códigos de LLM e humanos sem confundir validade",
+      "targets": [
+        "misra-et-al-2026-inductive-deductive-code-comparison",
+        "castellanos-et-al-2025-llm-human-theme-agreement"
+      ],
+      "id": 59,
+      "baseline": {
+        "hits": [
+          "misra-et-al-2026-inductive-deductive-code-comparison"
+        ],
+        "recall": 0.5,
+        "ndcg": 0.8262346571285599,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 8.86932200000956
+      },
+      "hybrid": {
+        "hits": [
+          "misra-et-al-2026-inductive-deductive-code-comparison"
+        ],
+        "recall": 0.5,
+        "ndcg": 0.8262346571285599,
+        "precision": 1.0,
+        "false_match": null,
+        "ms": 6.615137000011373
+      }
+    },
+    {
+      "family": "ai",
+      "language": "en",
+      "query": "change a bicycle tire",
+      "targets": [],
+      "id": 60,
+      "baseline": {
+        "hits": [],
+        "recall": null,
+        "ndcg": null,
+        "precision": null,
+        "false_match": false,
+        "ms": 10.89027399999054
+      },
+      "hybrid": {
+        "hits": [],
+        "recall": null,
+        "ndcg": null,
+        "precision": null,
+        "false_match": false,
+        "ms": 3.6301050000133728
+      }
+    }
+  ]
+}

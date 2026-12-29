@@ -1,0 +1,23 @@
+name: RC7 native plugin regressions
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/drive_hierarchy_policy.py'
+      - 'tests/test_drive_hierarchy_policy.py'
+      - '.github/workflows/rc7-native-regressions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drive-hierarchy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Hierarchy policy unit tests
+        run: python -m unittest discover -s tests -p 'test_drive_hierarchy_policy.py' -v

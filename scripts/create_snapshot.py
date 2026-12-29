@@ -111,6 +111,8 @@ def main()->int:
     a=ap.parse_args()
 
     root=Path(a.project).resolve()
+    from transaction_coordinator import require_matrix_projection
+    require_matrix_projection(root)
     # A gate may create its own snapshot while its journal is prepared;
     # all other snapshot attempts must stop on pending research operations.
     allowed=("gate_snapshot",) if a.trigger=="HUMAN_GATE" and a.gate_id else ()
@@ -139,12 +141,13 @@ def main()->int:
     payload = snap_dir / "payload"
     payload.mkdir()
 
+    from matrix_workspace import copy_frozen_artifact, persistent_ref
     artifacts=[]
     for src in canonical_files(root):
         rel=src.relative_to(root)
         dst=payload/rel
         dst.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copy2(src,dst)
+        copy_frozen_artifact(root,src,dst)
         artifacts.append(rel.as_posix())
 
     manifest=snap_dir/"manifest-sha256.txt"
@@ -182,8 +185,8 @@ def main()->int:
             "DEC_IDs":a.dec_ids,
             "CADA_IDs":a.cada_ids,
             "Previous_SNAP_ID":previous,
-            "Snapshot_path_or_URL":snap_dir.as_posix(),
-            "Manifest_path":manifest.as_posix(),
+            "Snapshot_path_or_URL":persistent_ref(root,snap_dir),
+            "Manifest_path":persistent_ref(root,manifest),
             "Manifest_SHA256":metadata["manifest_sha256"],
             "Canonical_artifacts":"; ".join(artifacts),
             "Change_summary":a.change_summary,

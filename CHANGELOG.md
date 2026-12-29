@@ -1,6 +1,17 @@
 <a id="changelog"></a>
 # Changelog
 
+## 1.0.0-rc.7.1 — UNRELEASED
+
+- Preserve legacy search identifiers and pipe-separated references; explain decision provenance and supersession blockers without changing scientific approval.
+- Add provider-neutral historical search preflight and reproducible bounded-context benchmark, keeping historical candidates distinct from verified cache hits.
+- Correct activation version guidance and preserve compact entrypoint.
+
+## 1.0.0-rc.7 — UNRELEASED
+
+- Single canonical XLSX, scientific memory and graph, provenance-scoped cache, improved methodological retrieval and recovery guards.
+- Private ChatGPT candidate; actual host activation and scientific review remain pending. No public release or Zenodo deposit.
+
 ## 1.0.0-rc.6.1 — 2026-12-11
 
 - Integrates RC.6 operational improvements and the RC.6.1 contextual screening hotfix.

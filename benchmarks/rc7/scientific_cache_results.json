@@ -1,0 +1,20 @@
+{
+  "scope": "PURPOSIVE_REPEATED_LOCAL_FIXTURE_WORKLOAD_NOT_PRODUCTION_TELEMETRY",
+  "methodology_requests": {
+    "baseline": 200,
+    "candidate": 14
+  },
+  "methodology_queries": 30,
+  "identical_methodology_results": 30,
+  "bibliographic_provider_fixture_calls": {
+    "baseline": 11,
+    "candidate": 2
+  },
+  "bibliographic_requests": 11,
+  "bibliographic_reused_exports": 9,
+  "full_json_bytes": 246034,
+  "compact_metadata_json_bytes": 98900,
+  "network_requests_measured": false,
+  "model_tokens_measured": false,
+  "scientific_quality_validated": false
+}

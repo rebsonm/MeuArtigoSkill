@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "meu-artigo",
-  "version": "1.0.0-rc.6.1",
+  "version": "1.0.0-rc.7.1",
   "description": "Experimental research workflow plugin with low-friction interaction, human scientific governance and quantitative original-source retrieval.",
   "author": {
     "name": "Rebson de Morais Mendes"
@@ -19,7 +19,7 @@
         "capabilities": [
           "Interactive"
         ],
-        "defaultPrompt": "Ative Meu Artigo. Verifique o workspace canônico, execute o maior bloco autorizado viável, preserve os sete gates científicos sob decisão humana e apresente decisões de triagem com contexto e justificativa por registro.",
+        "defaultPrompt": "Ative Meu Artigo. Confira versão, manifesto e commit ativos; resolva o workspace canônico e mostre seu link. Retome da matriz e CONTINUIDADE, consulte cards metodológicos pertinentes, execute o maior bloco autorizado e preserve os sete gates sob decisão humana. Triagem com contexto e justificativa por registro.",
         "logo": "./assets/rc4-logo.png",
         "composerIcon": "./assets/rc4-logo.png"
       }

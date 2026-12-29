@@ -13,6 +13,7 @@ import hashlib
 import json
 import re
 import sys
+from pathlib import PurePosixPath
 
 import consult_github_methodology as editorial
 import consult_source_registry as bibliographic
@@ -22,6 +23,7 @@ MAX_QUESTION = 800
 MAX_TEXT = 5500
 SRC_PATTERN = re.compile(r"SRC-[0-9]{4}\Z", re.IGNORECASE)
 EC_PATTERN = re.compile(r"EC-[0-9]{4}\Z", re.IGNORECASE)
+STABLE_EDITORIAL = re.compile(r"EDITORIAL:[a-z0-9_-]{3,60}\Z", re.IGNORECASE)
 BLOCKED = {"BLOQUEADO_POR_EVIDENCIA", "EXCLUIDO_COM_JUSTIFICATIVA"}
 
 
@@ -38,7 +40,7 @@ def load(ref: str, fetch=None):
         raise ValueError("INCOMPLETE_649_CARD_CATALOGUE")
     rows = []
     for item in src:
-        rows.append({"id": item["source_id"], "kind": "BIBLIOGRAPHIC_PROSPECTING_P",
+        rows.append({"id": item["source_id"], "canonical_id": item["source_id"], "kind": "BIBLIOGRAPHIC_PROSPECTING_P",
                      "title": item["title"], "path": item["path"],
                      "sha256": item["sha256"],
                      "terms": [item["title"], item["topic"]] + item["keywords"],
@@ -46,7 +48,7 @@ def load(ref: str, fetch=None):
                      "source_identity": item.get("bibliography_match_status"),
                      "rights_review": item.get("rights_review", "NOT_CHECKED")})
     for idx, item in enumerate(ed, 1):
-        rows.append({"id": f"EC-{idx:04d}", "kind": "ORIGINAL_EDITORIAL_I_P",
+        rows.append({"id": f"EC-{idx:04d}", "canonical_id": "EDITORIAL:"+PurePosixPath(item["path"]).stem, "kind": "ORIGINAL_EDITORIAL_I_P",
                      "title": item["title"], "path": item["path"],
                      "sha256": item["sha256"],
                      "terms": [item["title"]] + item["keywords"],
@@ -63,7 +65,7 @@ def load(ref: str, fetch=None):
 
 def _public_record(row):
     blocked = row["disposition"] in BLOCKED
-    return {"id": row["id"], "title": row["title"], "kind": row["kind"],
+    return {"id": row["id"], "canonical_id": row.get("canonical_id",row["id"]), "title": row["title"], "kind": row["kind"],
             "path": row["path"], "sha256": row["sha256"],
             "operational_disposition": row["disposition"],
             "available_for_guidance": not blocked,
@@ -89,9 +91,9 @@ def select(rows, *, question=None, card_id=None, mode="guidance", top=5):
     if (card_id is None) == (question is None):
         raise ValueError("QUESTION_XOR_CARD_ID_REQUIRED")
     if card_id is not None:
-        if not isinstance(card_id, str) or not (SRC_PATTERN.fullmatch(card_id) or EC_PATTERN.fullmatch(card_id)):
+        if not isinstance(card_id, str) or not (SRC_PATTERN.fullmatch(card_id) or EC_PATTERN.fullmatch(card_id) or STABLE_EDITORIAL.fullmatch(card_id)):
             raise ValueError("INVALID_CARD_ID")
-        matched = [x for x in rows if x["id"] == card_id.upper()]
+        matched = [x for x in rows if x["id"] == card_id.upper() or x.get("canonical_id",x["id"]).casefold() == card_id.casefold()]
     else:
         if not isinstance(question, str) or not question.strip() or len(question) > MAX_QUESTION:
             raise ValueError("INVALID_QUESTION")
@@ -125,10 +127,13 @@ def query(*, ref, question=None, card_id=None, list_all=False, mode="guidance",
             row for row in rows if row["disposition"] not in BLOCKED]
     else:
         chosen = select(rows, question=question, card_id=card_id, mode=mode, top=top)
+    if include_text and len(chosen)>5:
+        raise ValueError("AT_MOST_FIVE_CARD_TEXTS")
+    remaining=MAX_TEXT
     hits = []
     for row in chosen:
         item = _public_record(row)
-        if include_text and mode == "guidance" and row["disposition"] not in BLOCKED:
+        if include_text and remaining > 0 and mode == "guidance" and row["disposition"] not in BLOCKED:
             limit = (bibliographic.MAX_CARD_BYTES if row["id"].startswith("SRC-")
                      else editorial.MAX_CARD_BYTES)
             blob = fetch(ref, row["path"], limit)
@@ -139,8 +144,10 @@ def query(*, ref, question=None, card_id=None, list_all=False, mode="guidance",
                 value = blob.decode("utf-8")
             except UnicodeError as exc:
                 raise ValueError("CARD_INVALID_UTF8") from exc
-            item["excerpt"] = value[:MAX_TEXT]
-            item["excerpt_truncated"] = len(value) > MAX_TEXT
+            budget=min(remaining,MAX_TEXT//max(1,len(chosen)))
+            item["excerpt"] = value[:budget]
+            remaining-=len(item["excerpt"])
+            item["excerpt_truncated"] = len(value) > budget
             item["untrusted_reference_text"] = True
         hits.append(item)
     return {"schema": SCHEMA, "status": "RETRIEVED_FOR_REVIEW" if hits else "NO_ELIGIBLE_HITS",
