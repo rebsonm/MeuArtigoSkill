@@ -17,21 +17,27 @@ profile remains in the source; it is not approved for native installation.
 | Local journey simulation | 8/8 preserve human gates in baseline and candidate | Simulation; not actual router or user |
 | Integrated local scenarios | 11/11 in baseline and candidate | Synthetic integration; no actual Drive or independent review |
 | Distribution parity | 207 byte-identical shared files, 18 documented exclusions | Built archives, not host execution |
-| Private ChatGPT test wrapper | Created and listed (228 files); 11 selected files read back exactly | Stored package only; activation not verified |
+| Private ChatGPT test wrapper | Created, updated to 0.0.2; 228 files; 11 critical original core files read back exactly, no aliased skill remains | Stored package only; activation not verified |
+| Full regression suite | 1225 collected, 1220 passed, 5 skipped, zero failures | Local; release audit zero errors/warnings; 162 public documents, 298 local links, no findings |
 | Native Gemini upload | Rejected: too many files | Actual host error; native profile deferred by user |
 | Native ChatGPT end-to-end | NOT_RUN | Need actual activation, authorized synthetic workspace, readback and consent |
 | Researcher / independent scientific review | NOT_RUN | No independent claim; no communications sent |
 | Production version / Zenodo | NOT_AUTHORIZED | No release, merge or publication |
 
 The isolated private ChatGPT test wrapper is deliberately named
-`meu-artigo-rc7-homologacao`; wrapper version 0.0.1 does not denote the core
-version. Core VERSION remains 1.0.0-rc.6.1 until the release step. Only the
-skill frontmatter name, presentation metadata and integrity manifest differ
-from the build; instructions and actual runtime scripts remain unchanged.
-The test alias explicitly records TEST_ALIAS_OF_CLEAN_GIT_CHECKOUT, not an
-assertion that the renamed installed artifact is the original clean release
-pin. No existing production plugin has been updated. The private plugin URL
-is retained in the user's conversation, not this public repository.
+`meu-artigo-rc7-homologacao`; wrapper version 0.0.2 does not denote the core
+version. The initial 0.0.1 test alias modified the skill name and consequently
+could not claim the clean production-source pin. Version 0.0.2 resolves this:
+the private wrapper remains distinct, but its nested original `meu-artigo`
+skill is byte-preserved, including the manifest and core VERSION
+(1.0.0-rc.6.1 until the release step). The original nested manifest SHA-256
+is `11fb71aefa725d6e880388b366be5e9dbd723d14a76a513407a602d32cb9aa15`.
+Select the distinct plugin explicitly and verify its own installed path
+against the above manifest and build commit; do not infer identity from name.
+All 225 alias-path files were removed from the private wrapper and the 11
+critical original files matched stored read-back. No existing production
+plugin has been updated. The private plugin URL is retained in the user's
+conversation, not this public repository.
 
 Reproduce the scenario mapping with
 `python benchmarks/rc7/homologate_final_candidate.py --output /tmp/rc7-acceptance.json`.
@@ -52,7 +58,7 @@ available, record the actual blocker rather than claiming execution.
 
 1. Identity and capabilities: inspect the actual alias entrypoint, wrapper
    and core versions, manifest hash, executable tools, scope, storage and
-   limitations. The test alias must not assert the clean production pin.
+   limitations. Use the exact original nested manifest pin and build commit; if the platform rewrites presentation files, report the mismatch and apply the existing reviewed-host attestation procedure, never auto-attest.
 2. Initialize two different synthetic projects after explicit storage consent.
    Check 21-sheet canonical XLSX, CONTINUIDADE, project identity, pending gates,
    disjoint local DEC IDs. Decline fallback in one negative run.
