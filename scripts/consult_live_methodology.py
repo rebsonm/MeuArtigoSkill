@@ -83,7 +83,7 @@ class RetrievalBudget:
         return bounded
 
 def query(question: str, *, ref: str | None = None, head_resolver=None,
-          card_fetch=None, pdf_fetch=None, registry_fetch=None, ranker="legacy") -> dict:
+          card_fetch=None, pdf_fetch=None, registry_fetch=None, ranker="legacy", cache_dir=None, compact=False) -> dict:
     if not isinstance(question, str) or not question.strip() or len(question) > 800:
         raise ValueError("QUESTION_INVALID")
     source_status = "EXPLICIT_IMMUTABLE_COMMIT"
@@ -98,9 +98,12 @@ def query(question: str, *, ref: str | None = None, head_resolver=None,
         raise ValueError("IMMUTABLE_GITHUB_COMMIT_REQUIRED")
 
     budget=RetrievalBudget(ref)
-    card_fetch=budget.wrap(card_fetch or methodology.card_reader._fetch)
-    pdf_fetch=budget.wrap(pdf_fetch or methodology.pdf_reader.fetch_github)
-    registry_fetch=budget.wrap(registry_fetch or methodology.card_reader._fetch)
+    from scientific_cache import PinnedBytes
+    cache = PinnedBytes(cache_dir) if cache_dir is not None else None
+    wrap = cache.wrap if cache else (lambda f:f)
+    card_fetch=budget.wrap(wrap(card_fetch or methodology.card_reader._fetch))
+    pdf_fetch=budget.wrap(wrap(pdf_fetch or methodology.pdf_reader.fetch_github))
+    registry_fetch=budget.wrap(wrap(registry_fetch or methodology.card_reader._fetch))
     method_result = methodology.query(
         question, ref=ref, max_chars=3300, max_cards=3,
         card_fetch=card_fetch, pdf_fetch=pdf_fetch, ranker=ranker,
@@ -121,7 +124,7 @@ def query(question: str, *, ref: str | None = None, head_resolver=None,
         status = "PARTIAL_OR_UNAVAILABLE"
     else:
         status = "NO_MATCH"
-    return {
+    result = {
         "status": status,
         "repository": "rebsonm/MeuArtigoSkill",
         "commit": ref,
@@ -142,6 +145,25 @@ def query(question: str, *, ref: str | None = None, head_resolver=None,
         "private_sources_accessed": False,
         "scientific_quality_validated": False,
     }
+    if cache:
+        result["transport_cache"] = cache.stats()
+    if compact:
+        # Explicit metadata view only; no source passage or analysis retained.
+        # The caller must open original material for new scientific judgments.
+        for _, hits in (("cards",method_result["card_hits"]),("pdf",method_result["pdf_hits"]),("leads",lead_result.get("hits",[]))):
+            for hit in hits:
+                for k in list(hit):
+                    if k not in {"path","sha256","origin_sha256","github_commit","pdf_page","citation_grade","canonical_id","source_id","title","license","doi","mandatory_limitation","operational_disposition","page_label_verified","must_verify_printed_page_and_source","must_not_claim_primary_source_read","primary_source_directly_verified","rights_review"}:
+                        del hit[k]
+        method_result["retrieved_context_chars"]=method_result.get("returned_context_chars")
+        method_result["returned_context_chars"]=0
+        result["context_view"]="METADATA_ONLY_REVIEW_ORIGINAL_REQUIRED"
+        # Preserve just the provenance/status fields used by the receipt.
+        result["methodology"]={k:method_result[k] for k in
+          ("card_status","pdf_status","card_hits","pdf_hits","returned_context_chars","retrieved_context_chars")}
+        result["bibliographic_leads"]={k:lead_result[k] for k in ("status","hits")}
+        result["warnings"]=["Metadata only; original source review required. No scientific approval or full-text reading is asserted."]
+    return result
 
 
 def main(argv=None) -> int:
@@ -149,6 +171,8 @@ def main(argv=None) -> int:
     parser.add_argument("--question", required=True)
     parser.add_argument("--ref", help="Optional immutable 40-hex commit for reproducibility")
     parser.add_argument("--ranker",choices=["legacy","hybrid_experimental","progressive_experimental"],default="legacy")
+    parser.add_argument("--cache-dir",type=Path,help="Existing private authorized cache directory")
+    parser.add_argument("--compact",action="store_true",help="Metadata only; not a source text or appraisal")
     parser.add_argument("--trigger",choices=sorted(methodology_receipt.TRIGGERS))
     parser.add_argument("--receipt-output",type=Path,help="Exclusive NEW local metadata receipt, never a source transcript")
     args = parser.parse_args(argv)
@@ -156,7 +180,7 @@ def main(argv=None) -> int:
         parser.error("--receipt-output requires --trigger")
 
     try:
-        result = query(args.question, ref=args.ref,ranker=args.ranker)
+        result = query(args.question, ref=args.ref,ranker=args.ranker,cache_dir=args.cache_dir,compact=args.compact)
     except (OSError, ValueError, urllib.error.URLError, TimeoutError) as exc:
         result = {"status": "UNAVAILABLE_OR_BLOCKED", "reason": str(exc),
                   "scientific_gate_approved": False}

@@ -49,3 +49,8 @@ Both profiles use the same [scientific memory index](scientific-memory.md).
 Re-open the same authorized canonical project on handoff; if local binding
 differs, regenerate from original records rather than reusing another
 local checkpoint. No project data goes into either distributed ZIP.
+
+Before repeating discovery, apply the shared [scientific cache
+contract](scientific-cache.md). Gemini Web may inspect retained local
+proof if Python is available, but cannot execute the excluded network
+connectors. A changed or inaccessible local project binding is a miss.

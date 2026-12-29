@@ -46,9 +46,13 @@ supersession and follow recorded IDs. Do not claim the Python index or
 checkpoint ran. Missing, conflicting, duplicate, stale or unverified
 canonical state blocks reuse and requires reconciliation. Preserve all
 seven human gates and explicit researcher decisions. Do not suppress a
-required new or updated search based on an approximate match. Cache validity
-and duplicate-search controls are a later implementation item, not
-guaranteed by this index.
+required new or updated search based on an approximate match. Cache validity and duplicate-search controls are separate from this index;
+see the scientific reuse contract below.
 
 No network, persistent scientific writes, remote synchronization, source
 reading, token savings or live host acceptance is asserted by this helper.
+
+Use [scientific reuse controls](scientific-cache.md) before a new external
+discovery. A topic match is not a cache hit. Exact scope, freshness and
+original local proof are required; current counterevidence and updated
+scientific questions must not be suppressed.

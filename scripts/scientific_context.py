@@ -13,8 +13,8 @@ from transaction_coordinator import project_binding
 from method_change_impact import ROUTE_REVIEW_HINTS
 from methodology_receipt import validate, PINNED_CORPUS
 
-ID = re.compile(r"(?:DEC|TRACE|CADA|GATE|EVD|EVID|EV|REC|SNAP|CLAIM|SYN|SEARCH|BUSCA|CLM)-[0-9]{4,8}\Z")
-REF = re.compile(r"\b(?:DEC|TRACE|CADA|GATE|EVD|EVID|EV|REC|SNAP|CLAIM|SYN|SEARCH|BUSCA|CLM)-[0-9]{4,8}\b")
+ID = re.compile(r"(?:(?:TRACE|REC|SEARCH)-API-[0-9]{6,8}|(?:DEC|TRACE|CADA|GATE|EVD|EVID|EV|REC|SNAP|CLAIM|SYN|SEARCH|BUSCA|CLM)-[0-9]{4,8})\Z")
+REF = re.compile(r"\b(?:(?:TRACE|REC|SEARCH)-API-[0-9]{6,8}|(?:DEC|TRACE|CADA|GATE|EVD|EVID|EV|REC|SNAP|CLAIM|SYN|SEARCH|BUSCA|CLM)-[0-9]{4,8})\b")
 REGISTERS = {
     "17_Decision_Log.csv": ("DEC_ID", ("Trace_ID","CADA_ID","Gate_ID","Evidence_IDs","Record_IDs","Supersedes_DEC_ID")),
     "13_Traceability_Log.csv": ("Trace_ID", ("CADA_ID","Related_Search_IDs","Related_Record_IDs","Related_Evidence_IDs","Related_Claim_IDs")),

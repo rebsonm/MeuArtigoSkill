@@ -143,9 +143,14 @@ def run_script(args):
             raise ValueError("AUTHORIZED_LOCAL_FALLBACK_REQUIRED")
         # Exactly these flags, each once; output must be a new project-relative receipt.
         flags={"--question","--trigger","--receipt-output"}
-        if len(argv) not in (6,8,10) or not flags.issubset(set(argv[::2])) or not set(argv[::2]).issubset(flags|{"--ref","--ranker"}) or len(set(argv[::2]))!=len(argv[::2]):
+        if len(argv) not in (6,8,10,12) or not flags.issubset(set(argv[::2])) or not set(argv[::2]).issubset(flags|{"--ref","--ranker","--cache-dir"}) or len(set(argv[::2]))!=len(argv[::2]):
             raise ValueError("REQUIRE_GENERIC_QUERY_TRIGGER_AND_RECEIPT_OUTPUT")
         options=dict(zip(argv[::2],argv[1::2]))
+        if "--cache-dir" in options:
+            from scientific_cache import private_dir
+            if options.get("--ref")!=PINNED_CORPUS or not Path(options["--cache-dir"]).is_absolute():
+                raise ValueError("CACHE_REQUIRES_EXPLICIT_CORPUS_PIN")
+            private_dir(options["--cache-dir"],root)
         output=options["--receipt-output"]
         if options.get("--ranker","legacy") not in {"legacy","hybrid_experimental","progressive_experimental"}:
             raise ValueError("METHOD_LOOKUP_RANKER_INVALID")

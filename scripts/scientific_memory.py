@@ -314,7 +314,7 @@ def delta(previous, current, limit):
     old, new = previous.get("nodes"), current["nodes"]
     d = previous.get("documents")
     if (not isinstance(old, dict) or len(old) > MAX_ROWS or not isinstance(d, dict) or set(d) != set(DOCS) or
-        any(not isinstance(k, str) or (k not in DOCS and not re.fullmatch(r"(?:[A-Z]+-[0-9]{4,8}|FULLTEXT:REC-[0-9]{4,8}|(?:NORM|JOURNAL):[a-f0-9]{64}|FIELD:[a-z_]+)",k)) or not isinstance(v, str) or not SHA.fullmatch(v) for k, v in [*old.items(), *d.items()])):
+        any(not isinstance(k, str) or (k not in DOCS and not re.fullmatch(r"(?:(?:SEARCH|TRACE|REC)-API-[0-9]{6,8}|[A-Z]+-[0-9]{4,8}|FULLTEXT:REC-(?:API-)?[0-9]{4,8}|(?:NORM|JOURNAL):[a-f0-9]{64}|FIELD:[a-z_]+)",k)) or not isinstance(v, str) or not SHA.fullmatch(v) for k, v in [*old.items(), *d.items()])):
         raise ValueError("MEMORY_CHECKPOINT_INVALID")
     changed = sorted(k for k in old.keys() & new.keys() if old[k] != new[k])
     added = sorted(new.keys() - old.keys())

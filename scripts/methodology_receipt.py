@@ -20,7 +20,9 @@ def build(question,trigger,result):
     for kind,records in (("EDITORIAL",method.get("card_hits",[])),("PDF",method.get("pdf_hits",[])),("LEAD",result.get("bibliographic_leads",{}).get("hits",[]))):
         for hit in records:
             hits.append(dict(kind=kind,path=hit.get("path"),sha256=hit.get("sha256") or hit.get("origin_sha256"),pdf_page=hit.get("pdf_page"),evidence_grade=hit.get("citation_grade"),source_id=hit.get("canonical_id") or hit.get("source_id"),commit=hit.get("github_commit")))
-    return dict(schema="MEU_ARTIGO_METHOD_LOOKUP_V1",trigger=trigger,attempted=True,recorded_at=datetime.now(timezone.utc).isoformat(),query_sha256=hashlib.sha256(question.encode()).hexdigest(),ranker=result.get("ranker","legacy"),commit=result.get("commit"),commit_resolution=result.get("commit_resolution"),status=result.get("status"),channels=channels,hits=hits,application_status="NOT_ASSESSED",scientific_gate_approved=False,claims_full_text_read=False)
+    receipt=dict(schema="MEU_ARTIGO_METHOD_LOOKUP_V1",trigger=trigger,attempted=True,recorded_at=datetime.now(timezone.utc).isoformat(),query_sha256=hashlib.sha256(question.encode()).hexdigest(),ranker=result.get("ranker","legacy"),commit=result.get("commit"),commit_resolution=result.get("commit_resolution"),status=result.get("status"),channels=channels,hits=hits,application_status="NOT_ASSESSED",scientific_gate_approved=False,claims_full_text_read=False)
+    if "transport_cache" in result: receipt["transport_cache"]=result["transport_cache"]
+    return receipt
 
 GRADES = {"EDITORIAL":"I_EDITORIAL_SYNTHESIS_ONLY",
           "PDF":"PDF_TEXT_EXTRACTED_REVIEW_PENDING",
@@ -58,6 +60,10 @@ def validate(receipt):
         stamp=datetime.fromisoformat(receipt["recorded_at"])
         if stamp.utcoffset() is None: return False
     except (KeyError,ValueError,TypeError): return False
+    if "transport_cache" in receipt:
+        c=receipt["transport_cache"]
+        fields={"cache_hits","upstream_fetch_calls","cache_bytes","upstream_bytes","not_stored_capacity"}
+        if not isinstance(c,dict) or set(c)!=fields|{"pinned_corpus"} or c["pinned_corpus"]!=PINNED_CORPUS or any(type(c[k]) is not int or c[k]<0 for k in fields) or c["cache_hits"]+c["upstream_fetch_calls"]>10 or c["cache_bytes"]+c["upstream_bytes"]>24_000_000: return False
     if receipt.get("ranker","legacy") not in ("legacy","hybrid_experimental","progressive_experimental"): return False
     if not isinstance(receipt.get("hits"),list): return False
     commit=receipt.get("commit")
