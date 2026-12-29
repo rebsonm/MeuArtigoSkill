@@ -26,3 +26,5 @@ Reproduce:
 - `python -m unittest discover -s tests -q`
 
 Raw synthetic and public-code results are in the corresponding `*_results.json` files. No private research project was accessed. The local Python implementation is the recommended current approach because it reuses canonical registers, has no service dependency, and is demonstrably bounded on these fixtures. Reconsider managed graph infrastructure only if real installed-host measurements establish a requirement. Independent scientific review, actual ChatGPT/native Drive journeys, real corpus provenance and semantic impact, and the actual SpannerCG runtime comparison remain open. The researcher has not approved phase 3 or a production release.
+
+Subsequent checkpoint: on 2026-12-29 the researcher approved phase 3 and requested the final phase. Approval covers this development checkpoint, not production publication. See `RC7-PHASE4-EXECUTION.md` for the integrated acceptance status.
