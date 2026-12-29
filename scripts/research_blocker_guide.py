@@ -34,6 +34,11 @@ RECORDS={
 # (priority, heading, explanation, owner, check, next read-only step).
 # Advice does not certify that the named record is itself corrupt.
 CATALOG={
+    "SCIENTIFIC_MEMORY_RECONCILIATION_REQUIRED":(3,
+        "Scientific memory needs reconciliation",
+        "An original record is unavailable or conflicts with a recorded decision or revision.",
+        "HUMAN_RESEARCHER",("DEC","TRACE","METHOD","CONTINUITY"),
+        "Inspect the exact canonical workbook tabs and original linked records; do not infer approval or repeat research before reconciliation."),
     "CANONICAL_DRIVE_ACCESS_NOT_VERIFIED_BY_LOCAL_PANEL":(-1,
         "Canonical Drive access not verified",
         "This local view cannot show that the actual authorized Drive records were read or synchronized.",

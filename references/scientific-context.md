@@ -22,3 +22,8 @@ Impact follows recorded reverse dependencies to identify review candidates. Cura
 For a comparison in the same local project, capture an earlier bounded JSON result through an authorized workflow and call the identical query with `--compare-before PROJECT_RELATIVE_JSON`. Changed row hashes indicate changed bytes, not semantic significance. A missing result node is not proof of deletion. The local binding prevents comparison across different roots; a moved project requires fresh reconciliation.
 
 The graph exposes only evidence-locator, limitation and appraisal-field presence, not the underlying text or a verified citation. Use the existing source verification and claim integrity routines and actual source reading for literal locator checks, semantic evaluation and gate criteria. Contradictions and absence of recorded counter-evidence are review signals, not automatic conclusions. No credentials, graph server, canonical write, or external transmission is needed.
+
+Before substantive work or new method research, use the [persistent memory
+index](scientific-memory.md) to locate previously treated topics and
+decision revisions. Retrieve originals and use this graph for related
+evidence and impact; a lexical match is not semantic equivalence.

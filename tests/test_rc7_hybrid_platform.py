@@ -45,7 +45,7 @@ class Hybrid(unittest.TestCase):
         self.assertGreater(r["identical_shared_files"], 180)
         self.assertIn("scripts/consult_live_methodology.py", r["excluded_files"])
         for p in ("SKILL.md", "scripts/matrix_workspace.py", "scripts/next_step_router.py",
-                  "scripts/scientific_context.py", "scripts/methodology_receipt.py",
+                  "scripts/scientific_context.py", "scripts/scientific_memory.py", "scripts/methodology_receipt.py",
                   "references/methodology-lookup-index.json"):
             self.assertEqual((self.c/p).read_bytes(), (self.g/p).read_bytes())
         self.assertEqual(verify(self.g, expected_version=read_version(ROOT))["status"], "PASS")
@@ -82,6 +82,14 @@ class Hybrid(unittest.TestCase):
         data = mx.read_workbook(mx.workbook_path(project))
         self.assertEqual(data[mx.MGMT+"/17_Decision_Log.csv"][0][13], "PROPOSED")
         self.assertTrue(all(r[10]=="PENDING" for r in data[mx.MGMT+"/18_Human_Validation_Gates.csv"]))
+        first = json.loads(self.run_script(self.c, "scientific_memory.py", project, "--query", "Synthetic question"))
+        second = json.loads(self.run_script(self.g, "scientific_memory.py", project, "--query", "Synthetic question"))
+        self.assertEqual(first, second)
+        self.assertTrue(any(r["id"]=="DEC-0001" and r["disposition"]=="PROPOSED_NOT_APPROVED" for r in second["matches"]))
+        checkpoint = self.base / "hybrid-memory-checkpoint.json"
+        self.run_script(self.c, "scientific_memory.py", project, "--checkpoint-out", checkpoint)
+        delta = json.loads(self.run_script(self.g, "scientific_memory.py", project, "--since", checkpoint))
+        self.assertEqual(delta["delta"]["counts"], {"added":0,"changed":0,"absent":0})
         self.assertEqual(mx.verify(project)["sheets"], 21)
         self.assertFalse(list((project / mx.MGMT).glob("*.csv")))
         self.assertEqual(json.loads(self.run_script(self.c, "next_step_router.py", project)),
