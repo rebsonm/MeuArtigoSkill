@@ -5,6 +5,7 @@ import argparse, json, math
 from pathlib import Path
 from drive_hierarchy_policy import validate as validate_drive
 import re
+from methodology_receipt import validate as validate_method_receipt
 
 ROUTINE_STOPS={'host_limit','cost_boundary','permission_boundary','material_conflict','scientific_choice','gate_review','completed','blocked'}
 EVIDENCE_STAGES=('search_attempts','sources_identified','abstracts_read','texts_read','claims_supported','independent_reviews')
@@ -93,6 +94,16 @@ def check(state):
                 and re.fullmatch(r'[0-9a-f]{40}',identity['expected_commit']) is not None
                 and identity.get('expected_commit')==identity.get('observed_commit')
                 and nonblank(identity.get('verification_receipt')), 'INSTALLATION_IDENTITY_NOT_VERIFIED')
+    if state.get('methodology_trigger'):
+        receipt=state.get('methodology_receipt')
+        fallback=state.get('methodology_fallback')
+        explicit_not_run=(isinstance(fallback,dict) and fallback.get('status')=='NOT_RUN'
+                          and nonblank(fallback.get('capability_blocker')) and nonblank(fallback.get('foundation_reference'))
+                          and fallback.get('trigger')==state.get('methodology_trigger') and not state.get('methodology_applied'))
+        require((validate_method_receipt(receipt) and receipt.get('trigger')==state.get('methodology_trigger')) or explicit_not_run, 'METHODOLOGY_LOOKUP_RECEIPT_REQUIRED')
+        if explicit_not_run: warnings.append('METHODOLOGY_LOOKUP_NOT_RUN')
+        if state.get('methodology_applied'):
+            require(nonblank(state.get('methodology_application_trace')) and nonblank(state.get('methodology_application_artifact')),'METHODOLOGY_APPLICATION_NOT_TRACED')
     if state.get('substantive_work') or state.get('write_requested'):
         require(allowed and initialized,'STORAGE_NOT_VERIFIED')
         require(state.get('storage_provider') in ('DRIVE','WORK_FALLBACK'),'STORAGE_PROVIDER_UNKNOWN')

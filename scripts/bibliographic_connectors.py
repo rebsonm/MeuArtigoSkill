@@ -50,6 +50,7 @@ class SearchOutcome:
     executed_at: str | None = None
     error_code: str | None = None
     export_sha256: str | None = None
+    search_intent: str = "DISCOVERY"
     # No raw HTTP headers, tokens, URLs with credentials or abstracts.
 
 

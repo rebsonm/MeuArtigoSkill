@@ -1,0 +1,648 @@
+{
+  "scope": "LOCAL_METADATA_DIGEST_AND_STRUCTURAL_AUDIT_NOT_INDEPENDENT_SCIENCE_OR_LEGAL_REVIEW",
+  "total": 700,
+  "catalogs": {
+    "knowledge/methodology/catalog.json": "d7423e20ded9f6ac8de5799532b2a30f6fe8ac3baebfcc4e7ae73549c41ac4f0",
+    "knowledge/methodology/source_registry_catalog.json": "c0551000ebc41c4b7060c64ccb46281fd002ad42ef6f04a55d0b7418bdc0f605",
+    "knowledge/methodology/pdf_catalog.json": "ba0e3363bf71686013b6532e136589054042789cd9820f8b5535a68f452decff"
+  },
+  "counts": {
+    "EDITORIAL": 174,
+    "LEAD": 475,
+    "PDF": 51
+  },
+  "dispositions": {
+    "VALIDADO_COM_RESTRICOES": 635,
+    "CORRIGIDO_E_REVALIDADO": 13,
+    "EXCLUIDO_COM_JUSTIFICATIVA": 1,
+    "LICENSE_CATALOG_ONLY": 51
+  },
+  "hash_matches": 700,
+  "all_pdfs": [
+    {
+      "id": "PDF:lycariao-roque-costa-2023",
+      "pages": 11,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "37c3906ba2ac39827ae1ae3c2066dd225c941f4d451cde65e6a09be2646651d6",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:paranhos-et-al-2016",
+      "pages": 28,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "36cfd9c1ce8313c7fe753abcaf74cb1bb007cbe19b9a1cca1b4a397f68c3c7c4",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:maia-bezerra-2020",
+      "pages": 28,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "b9160abe4e69654761076dc02a2edd6cfc114511d169c10b2c7d0194593edc84",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:bicudo-2014",
+      "pages": 14,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "0a1bc9ab6316d1d1f5644fe2f28e71ec8af0a5163b1a80ea9ace04931efce04d",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:prigol-behrens-2019",
+      "pages": 20,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "01bce687bc27e3d3c7014a1927fe906082ba50069c19b8744bab4ce2773fddce",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:lopez-bernal-cummins-gasparrini-2017",
+      "pages": 8,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "9232ae91f9cdb1de826e3f14d78bd9c82acf96a7b7e7524c52cebf658352e5ff",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:harrison-birks-franklin-mills-2017",
+      "pages": 17,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "3918abd6dc74255c4bf68075f1edc00528a46507fb0c97223e6ab4d3aee2ef5d",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:guest-namey-chen-2020-saturation",
+      "pages": 17,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "becf8d627dba454ee2780040adf83d0338ab3d8faffc628da3d9d2db9a606d04",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:pautasso-2013-literature-review",
+      "pages": 4,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "c8b15037bfc77e25368ee210837f321eceb4869f12c1774ed139215167746b59",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:mensh-kording-2017-paper-structure",
+      "pages": 9,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "f02a2c14c630369f2058403a448f94e7aaeafb3c1cc681c9d6862812590b7b6c",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:sandve-et-al-2013-reproducible-research",
+      "pages": 4,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "35648a3880bdd8bf30e8212a3847b7bd35f504ee5ccbd1ad3856d206acd181db",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:forero-et-al-2019-meta-analysis",
+      "pages": 7,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "412601e19c72d26945cf32237197c9f5aa480a944a319c076474bc01061528c1",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:byrne-2022-reflexive-thematic-analysis",
+      "pages": 22,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "fbe98aa82d7caea73f1bad2785eabe70c88c58a6f4b4037d8cb1d331f3abab3c",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:vikan-et-al-2025-llm-rta",
+      "pages": 15,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "8432987a7e7a95ad035bd55ab0d46e6c8f7eb311f9ed624b11bd195b96f5cfa7",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pone-0181689",
+      "pages": 17,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "cfcab6a0959325bcda344db383354c22664309782497d28348179a9dd3230701",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pone-0210776",
+      "pages": 18,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "6a9bea29d0eca26abd59808e8c76da9d86371f3140ecf299e540618211520e35",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pone-0270673",
+      "pages": 14,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "c1f0a77321a270f40ae96d32ec32b3c496b42e2fc19b3dc356fb8d477aa234c6",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pone-0331666",
+      "pages": 15,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "90fb1b49689dc792ae5353da9fef856aa219c842ad1c99a8970e3f31776f5251",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pone-0289695",
+      "pages": 20,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "bd11421a17ceacc244d4d0ffc2a67de9f799f3c9d5bcf231a4d5063f513f9729",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pone-0283092",
+      "pages": 21,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "92847729cc91ccf70f976d70761ee65efc8a73feba8d88a950d4e689057ec7e0",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pcbi-1004961",
+      "pages": 8,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "527fc8f7054f80b2a2fd277afb9a1ea7ada2f96659140764729adf12a78d00ad",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pcbi-1012179",
+      "pages": 9,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "e887af39e1982b7e164100bf591409340fdbed78153fc11f8a04696518123122",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pcbi-1014882",
+      "pages": 7,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "6992aafd1be44a31c70d1dc080691d75eb9cfe50470ad686b65df6143f6b6871",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pcbi-1008938",
+      "pages": 5,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "05ae04660633fe3aea02eacd599b239b0a167e3e15a3e6d13f8ca8b7dd9390cf",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pcbi-1006508",
+      "pages": 8,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "ae64e526caa2ad528ba03e16efc14f0cabddcd5c53e53d51d2986980881bf6f1",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pcbi-1004385",
+      "pages": 5,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "24ebd796f1315d61a0a1c9291041ef3e3e1b27ef81daf1a4022801967ebc56c7",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pcbi-1006379",
+      "pages": 6,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "3bfbea8bee896869025322175aa352c5707b6d9f1ea8aa45d3303dc5c5d8828b",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pcbi-1010139",
+      "pages": 14,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "4588713574299621ba7aa41d457c20e0d8008f4792b97a5a629baf65edc20e6f",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pcbi-1005412",
+      "pages": 10,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "002081be65fbd42c0356d3e49ac7f49fa6202f566f50341481ead22d3cce78b2",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pcbi-1007846",
+      "pages": 18,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "67cdeb70bbb0697da49ef359b2cce9ac2edd78e5e7b3d294d563e552df61631e",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pcbi-1006036",
+      "pages": 6,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "093a8ad0fd8501b87981bbc99219411418e04f07d17e7ae33bb9edbe577881c3",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pcbi-1010749",
+      "pages": 14,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "91f24205d15596227407fc5ade92c71d37c86dd1fc589b8dc1d64d7c7dd38ed0",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pcbi-1014419",
+      "pages": 8,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "ad679a03d64fbbede69aebb6cc2b418d218672ff44223b9ff0d41f473114f9f3",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:dias-mishima-2023-thematic-analysis",
+      "pages": 10,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "9d623d1f2e22d8d93b571ded0eb9f34e5b6062669ee32f47f12fca67aad97d7a",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:campos-saidel-2022-qualitative-sampling",
+      "pages": 21,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "b3e78db1e163a787ec0ac08c44fca1cbb2c664f53564581128779c65a8ddd1a8",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:koerich-et-al-2009-action-research",
+      "pages": 8,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "178ca5ae19c4e3fb2afee735b6a1e5c74ad804a2640c8be092e6df7bd28797d6",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:marzi-balzano-caputo-pellegrini-2025-bslr",
+      "pages": 23,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "0a40cb1cdf36acff0446d6d4ce80597ea64afbb4ffaf20b2df386c8f66ccf117",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:jaakkola-2020-designing-conceptual-articles",
+      "pages": 9,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "3ec15c06890a713057418e1a687a277ba86efe73f960cff558d84dc153260a66",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:schroeder-lequere-randazzo-mimno-schoenebeck-2025-llm-qualitative",
+      "pages": 17,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "1e0580e558bd2a12cc2de48c70f187ac7c178d7a6585e4a2e58ec5460ecfb62b",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:mayring-2025-chatgpt-content-analysis",
+      "pages": 13,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "224084ab56a7c51cc9200887186bab484fafeae9d5ec073c1a65258140caa180",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:costa-bryda-christou-kasperiuniene-2025-ai-coresearcher",
+      "pages": 12,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "46cc9ba2e44ea25cf888ff9f250a0431ab180474e611ba92464b3002f511240c",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:nguyen-trung-2025-guided-ai-thematic-analysis",
+      "pages": 34,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "cc1a9a2eeae764d1253248704558739acba9831c8c5818be8e7c9212b9f1236c",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:dahal-et-al-2025-metacrisis-generativity",
+      "pages": 7,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "4dbdd0b4a8928a75d61ad31ff9e687800f4c1aa10487ba96e8a804129beae697",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:jowsey-et-al-2025-frankenstein-thematic-appraisal",
+      "pages": 13,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "c9534d54e5d16ae5ebe82304e33e7cee405e64d30d687344b2de12ee79885944",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:castellanos-et-al-2025-llm-thematic-summarization",
+      "pages": 10,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "afe781822e0637a1f1059ae2a8b538d2516ade299e0ee67c31ebeadd746562d0",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:messner-smith-richards-2025-epistemological-incongruences",
+      "pages": 13,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "af28adfce56d6ce33763a2538f5fd6e1e1d32fe4d39c10b8fe9d875fafdc20be",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:eschrich-sterman-2024-llm-qualitative-framework-arxiv-v1",
+      "pages": 4,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "2c4e1e1e012a5fda2b8f153aff0f74b073b2c5e844483be9e74d20413d7b8850",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:silva-barbosa-lima-2020-analise-tematica-administracao",
+      "pages": 13,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "ba56e9b7fff572af066706ddbe0d886f36eff0ecf8916227c1ff0ec7798a5870",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:figueiredo-filho-et-al-2019-seven-reasons-transparency",
+      "pages": 37,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "c2dc25fc39a0782be735e723e5613eacf90562aadb4cfe00e51442cce056a7e8",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:atkinson-2023-mca-versus-catpca",
+      "pages": 20,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "a31b1304cf1fa0e00182628553c415a169e2f48e16ee2df2edb86f7c519af101",
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:guedes-neto-2026-experimentos-survey-administracao",
+      "pages": 27,
+      "encrypted": 0,
+      "first_page_text_available": true,
+      "sha256": "e0a3ae577c946ad4382f9e6cae1db24c2cf8bd5e8c402700e99dec1beb4535b8",
+      "full_text_read": false
+    }
+  ],
+  "sampling_seed": 20261228,
+  "sample": [
+    {
+      "id": "EDITORIAL:lazar-2007-feminist-critical-discourse",
+      "kind": "EDITORIAL",
+      "disposition": "CORRIGIDO_E_REVALIDADO",
+      "sha256": "ac7c847b133477434ff06adfa1303c0ea819aaf26c51b353a0d6821f63d434b8",
+      "rights_metadata": "PUBLIC_REDISTRIBUTION_REVIEWED",
+      "independent_review": "NOT_RUN",
+      "nonblank": true,
+      "contains_limit_marker": true,
+      "contains_provenance_marker": true,
+      "contains_evidence_boundary": true,
+      "scientific_review": "STRUCTURAL_ONLY"
+    },
+    {
+      "id": "EDITORIAL:wachinger-2024-prompts-pearls-imperfections",
+      "kind": "EDITORIAL",
+      "disposition": "CORRIGIDO_E_REVALIDADO",
+      "sha256": "dae755414f42eadaba3c5644cb039941aac0ddb6ac6c830862b1406c37fdb57e",
+      "rights_metadata": "PUBLIC_REDISTRIBUTION_REVIEWED",
+      "independent_review": "NOT_RUN",
+      "nonblank": true,
+      "contains_limit_marker": true,
+      "contains_provenance_marker": true,
+      "contains_evidence_boundary": true,
+      "scientific_review": "STRUCTURAL_ONLY"
+    },
+    {
+      "id": "EDITORIAL:mayring-2025-chatgpt-content-analysis-pitfalls",
+      "kind": "EDITORIAL",
+      "disposition": "CORRIGIDO_E_REVALIDADO",
+      "sha256": "a88484c623ff27000bc6f3fc420e86d70aa8d3fb9b6a1b3887950240137e7f1f",
+      "rights_metadata": "PUBLIC_REDISTRIBUTION_REVIEWED",
+      "independent_review": "NOT_RUN",
+      "nonblank": true,
+      "contains_limit_marker": true,
+      "contains_provenance_marker": true,
+      "contains_evidence_boundary": true,
+      "scientific_review": "STRUCTURAL_ONLY"
+    },
+    {
+      "id": "EDITORIAL:prahl-2025-ai-reflexivity-checklist",
+      "kind": "EDITORIAL",
+      "disposition": "CORRIGIDO_E_REVALIDADO",
+      "sha256": "7ed1ab3489d83d16f76f102d4529073cdf74a54f074965214e63645765402742",
+      "rights_metadata": "PUBLIC_REDISTRIBUTION_REVIEWED",
+      "independent_review": "NOT_RUN",
+      "nonblank": true,
+      "contains_limit_marker": true,
+      "contains_provenance_marker": true,
+      "contains_evidence_boundary": true,
+      "scientific_review": "STRUCTURAL_ONLY"
+    },
+    {
+      "id": "EDITORIAL:dellafiore-et-al-2025-expert-qualitative-tensions",
+      "kind": "EDITORIAL",
+      "disposition": "VALIDADO_COM_RESTRICOES",
+      "sha256": "f851e23b2e278defb6f0ccc213f97d36078f1c9d626925b3d6eab1dad8955bf7",
+      "rights_metadata": "PUBLIC_REDISTRIBUTION_REVIEWED",
+      "independent_review": "NOT_RUN",
+      "nonblank": true,
+      "contains_limit_marker": true,
+      "contains_provenance_marker": true,
+      "contains_evidence_boundary": true,
+      "scientific_review": "STRUCTURAL_ONLY"
+    },
+    {
+      "id": "EDITORIAL:source-review-0158",
+      "kind": "EDITORIAL",
+      "disposition": "VALIDADO_COM_RESTRICOES",
+      "sha256": "0dc196f18b1e8ab971c016715f51c56ed5a5983a01fa6c91aab08aea9425a614",
+      "rights_metadata": "PUBLIC_REDISTRIBUTION_REVIEWED",
+      "independent_review": "NOT_RUN",
+      "nonblank": true,
+      "contains_limit_marker": true,
+      "contains_provenance_marker": true,
+      "contains_evidence_boundary": true,
+      "scientific_review": "STRUCTURAL_ONLY"
+    },
+    {
+      "id": "EDITORIAL:source-review-0184",
+      "kind": "EDITORIAL",
+      "disposition": "VALIDADO_COM_RESTRICOES",
+      "sha256": "30e8099ce8e162171dc749c5fb0697eac969d19ec600b46a6651e42bf3a66f13",
+      "rights_metadata": "PUBLIC_REDISTRIBUTION_REVIEWED",
+      "independent_review": "NOT_RUN",
+      "nonblank": true,
+      "contains_limit_marker": true,
+      "contains_provenance_marker": true,
+      "contains_evidence_boundary": true,
+      "scientific_review": "STRUCTURAL_ONLY"
+    },
+    {
+      "id": "EDITORIAL:source-review-0132",
+      "kind": "EDITORIAL",
+      "disposition": "VALIDADO_COM_RESTRICOES",
+      "sha256": "7bfb27d88aa669f6f59096acf498776325292943b20c10ea364c943c99ce9933",
+      "rights_metadata": "PUBLIC_REDISTRIBUTION_REVIEWED",
+      "independent_review": "NOT_RUN",
+      "nonblank": true,
+      "contains_limit_marker": true,
+      "contains_provenance_marker": true,
+      "contains_evidence_boundary": true,
+      "scientific_review": "STRUCTURAL_ONLY"
+    },
+    {
+      "id": "SRC-0385",
+      "kind": "LEAD",
+      "disposition": "EXCLUIDO_COM_JUSTIFICATIVA",
+      "sha256": "b0ae4a0613550e767a92a47189319d645edae1d8a42ba00641900d6a8da1a7cc",
+      "rights_metadata": "NOT_CHECKED",
+      "independent_review": "NOT_RUN",
+      "nonblank": true,
+      "contains_limit_marker": true,
+      "contains_provenance_marker": true,
+      "contains_evidence_boundary": true,
+      "scientific_review": "STRUCTURAL_ONLY"
+    },
+    {
+      "id": "SRC-0466",
+      "kind": "LEAD",
+      "disposition": "VALIDADO_COM_RESTRICOES",
+      "sha256": "1289131516988ccb272e5110d1613963383eaa02b2aa2d9252a2afd505518ebb",
+      "rights_metadata": "NOT_CHECKED",
+      "independent_review": "NOT_RUN",
+      "nonblank": true,
+      "contains_limit_marker": false,
+      "contains_provenance_marker": true,
+      "contains_evidence_boundary": true,
+      "scientific_review": "STRUCTURAL_ONLY"
+    },
+    {
+      "id": "SRC-0072",
+      "kind": "LEAD",
+      "disposition": "VALIDADO_COM_RESTRICOES",
+      "sha256": "a1465b7df3d9a937bf43a6727796eada9d29c36b4580e8bc1fd5b1fd8b3264fd",
+      "rights_metadata": "NOT_CHECKED",
+      "independent_review": "NOT_RUN",
+      "nonblank": true,
+      "contains_limit_marker": true,
+      "contains_provenance_marker": true,
+      "contains_evidence_boundary": true,
+      "scientific_review": "STRUCTURAL_ONLY"
+    },
+    {
+      "id": "SRC-0075",
+      "kind": "LEAD",
+      "disposition": "VALIDADO_COM_RESTRICOES",
+      "sha256": "b83e12c16b16766e48f5500dc944dfcf0fa08308dcc078a0e62d8cf1f5cffa57",
+      "rights_metadata": "NOT_CHECKED",
+      "independent_review": "NOT_RUN",
+      "nonblank": true,
+      "contains_limit_marker": false,
+      "contains_provenance_marker": true,
+      "contains_evidence_boundary": true,
+      "scientific_review": "STRUCTURAL_ONLY"
+    },
+    {
+      "id": "SRC-0128",
+      "kind": "LEAD",
+      "disposition": "VALIDADO_COM_RESTRICOES",
+      "sha256": "dfba6bfb598fe62acdae2ee5f416571fdfb294af9ff0f9a3af3166c16e007721",
+      "rights_metadata": "NOT_CHECKED",
+      "independent_review": "NOT_RUN",
+      "nonblank": true,
+      "contains_limit_marker": false,
+      "contains_provenance_marker": true,
+      "contains_evidence_boundary": true,
+      "scientific_review": "STRUCTURAL_ONLY"
+    },
+    {
+      "id": "PDF:prigol-behrens-2019",
+      "kind": "PDF",
+      "disposition": "LICENSE_CATALOG_ONLY",
+      "sha256": "01bce687bc27e3d3c7014a1927fe906082ba50069c19b8744bab4ce2773fddce",
+      "rights_metadata": "CC BY 4.0",
+      "independent_review": "NOT_RUN",
+      "page_count": 20,
+      "first_page_text_available": true,
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:plos-pone-0283092",
+      "kind": "PDF",
+      "disposition": "LICENSE_CATALOG_ONLY",
+      "sha256": "92847729cc91ccf70f976d70761ee65efc8a73feba8d88a950d4e689057ec7e0",
+      "rights_metadata": "CC BY 4.0",
+      "independent_review": "NOT_RUN",
+      "page_count": 21,
+      "first_page_text_available": true,
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:jaakkola-2020-designing-conceptual-articles",
+      "kind": "PDF",
+      "disposition": "LICENSE_CATALOG_ONLY",
+      "sha256": "3ec15c06890a713057418e1a687a277ba86efe73f960cff558d84dc153260a66",
+      "rights_metadata": "CC BY 4.0",
+      "independent_review": "NOT_RUN",
+      "page_count": 9,
+      "first_page_text_available": true,
+      "full_text_read": false
+    },
+    {
+      "id": "PDF:schroeder-lequere-randazzo-mimno-schoenebeck-2025-llm-qualitative",
+      "kind": "PDF",
+      "disposition": "LICENSE_CATALOG_ONLY",
+      "sha256": "1e0580e558bd2a12cc2de48c70f187ac7c178d7a6585e4a2e58ec5460ecfb62b",
+      "rights_metadata": "CC BY 4.0",
+      "independent_review": "NOT_RUN",
+      "page_count": 17,
+      "first_page_text_available": true,
+      "full_text_read": false
+    }
+  ],
+  "independent_reviews": 0
+}
