@@ -160,7 +160,7 @@ def _csv_safe(v: str) -> str:
     return value
 
 
-def export_staging(root: Path | None, out_dir: Path, outcome) -> dict:
+def export_staging(root: Path | None, out_dir: Path, outcome, *, reuse_scope=None) -> dict:
     """Export only metadata, never tokens or licensed fulltext."""
     if outcome.search_intent not in ("DISCOVERY","COUNTER_EVIDENCE","REPLICATION","UPDATE"):
         raise ValueError("INVALID_SEARCH_INTENT")
@@ -192,6 +192,7 @@ def export_staging(root: Path | None, out_dir: Path, outcome) -> dict:
         "scientific_validation": False,
         "note": "Metadata only; abstracts and full texts were not read or validated.",
     }
+    if reuse_scope is not None: receipt["reuse_scope"]=reuse_scope
     # A partial export without a receipt remains visibly incomplete; never
     # overwrite its CSV when the caller retries in the same directory.
     tmp = receipt_path.with_name("." + receipt_path.name + "." + uuid4().hex + ".tmp")
@@ -380,6 +381,8 @@ def run(argv: list[str] | None = None) -> int:
     retrieve.add_argument("--intent",choices=["DISCOVERY","COUNTER_EVIDENCE","REPLICATION","UPDATE"],default="DISCOVERY")
     retrieve.add_argument("--project", help="Existing authorized project, optional for export")
     retrieve.add_argument("--out-dir", required=True, help="Private staging directory")
+    retrieve.add_argument("--cache-dir",help="Authorized existing private reuse directory outside project")
+    retrieve.add_argument("--force-refresh",action="store_true",help="Do not reuse a prior discovery export")
     retrieve.add_argument("--allow-network", action="store_true", help="Explicitly opt in to provider HTTP")
     retrieve.add_argument("--commit-local", action="store_true",
                           help="Append to registers only in explicitly authorized WORK_FALLBACK")
@@ -424,6 +427,20 @@ def run(argv: list[str] | None = None) -> int:
                 raise ValueError("Use staging for Google Drive projects; no automatic sync")
         else:
             config = {}
+        # Reuse exact, current local proof before any provider call.
+        cache_scope = None
+        cache_status = None
+        if args.cache_dir:
+            from scientific_cache import private_dir,scope,lookup
+            if root is None: raise ValueError("CACHE_REQUIRES_AUTHORIZED_PROJECT")
+            private_dir(args.cache_dir,root)
+            if not Path(args.out_dir).resolve().is_relative_to(root):
+                raise ValueError("CACHE_REQUIRES_RETAINED_EXPORT_INSIDE_AUTHORIZED_PROJECT")
+            cache_scope=scope(root,args.provider,args.query,args.limit,args.intent,commit_local=args.commit_local)
+            if not args.force_refresh:
+                cache_status=lookup(args.cache_dir,root,cache_scope,args.query)
+                if cache_status["status"]=="REUSED_LOCAL_EXPORT":
+                    print(json.dumps(cache_status,ensure_ascii=False)); return 0
         # A CLI search is an explicit opt-in, never a setup prerequisite.
         key = (os.environ.get("OPENALEX_API_KEY", "") if args.provider == "openalex"
                else os.environ.get("SEMANTIC_SCHOLAR_API_KEY", "")
@@ -444,7 +461,7 @@ def run(argv: list[str] | None = None) -> int:
                               "manual_mode_available": True}))
             return 2
         output = Path(args.out_dir).resolve() / (result.provider + "-" + uuid4().hex[:10])
-        receipt = export_staging(root, output, result)
+        receipt = export_staging(root, output, result, reuse_scope=cache_scope)
         payload = {"status": result.status, "provider": result.provider,
                    "error_code": result.error_code,
                    "records_received": len(result.rows),
@@ -455,6 +472,11 @@ def run(argv: list[str] | None = None) -> int:
             payload.update(commit_to_authorized_local_project(
                 root, result, output / f"{result.provider}_metadata.csv"))
             payload["project_registry_updated"] = True
+        if cache_scope is not None:
+            from scientific_cache import register
+            payload["cache_preflight"]=cache_status or {"status":"FORCED_REFRESH"}
+            payload["cache_recorded"]=register(args.cache_dir,root,cache_scope,args.query,
+                    output/"retrieval_receipt.json",registered={k:payload[k] for k in ("Search_ID","Trace_ID")} if args.commit_local else None)
         print(json.dumps(payload, ensure_ascii=False))
         return 0 if result.status == "COMPLETE" else 3
     except (OSError, ValueError, PendingTransaction, json.JSONDecodeError, csv.Error):

@@ -45,7 +45,7 @@ class Hybrid(unittest.TestCase):
         self.assertGreater(r["identical_shared_files"], 180)
         self.assertIn("scripts/consult_live_methodology.py", r["excluded_files"])
         for p in ("SKILL.md", "scripts/matrix_workspace.py", "scripts/next_step_router.py",
-                  "scripts/scientific_context.py", "scripts/scientific_memory.py", "scripts/methodology_receipt.py",
+                  "scripts/scientific_cache.py", "scripts/scientific_context.py", "scripts/scientific_memory.py", "scripts/methodology_receipt.py",
                   "references/methodology-lookup-index.json"):
             self.assertEqual((self.c/p).read_bytes(), (self.g/p).read_bytes())
         self.assertEqual(verify(self.g, expected_version=read_version(ROOT))["status"], "PASS")
@@ -94,6 +94,30 @@ class Hybrid(unittest.TestCase):
         self.assertFalse(list((project / mx.MGMT).glob("*.csv")))
         self.assertEqual(json.loads(self.run_script(self.c, "next_step_router.py", project)),
                          json.loads(self.run_script(self.g, "next_step_router.py", project)))
+
+    def test_cross_host_cache_lookup(self):
+        import scientific_cache as sc
+        import bibliographic_connectors as bc
+        import bibliographic_workflow as bw
+        cache=self.base/"private-cache";cache.mkdir(mode=0o700)
+        base=self.base/"cache-projects";base.mkdir()
+        self.run_script(self.c,"init_project.py","--path",base,"--name","CacheFixture",
+                        "--problem","Synthetic question","--storage-mode","WORK_FALLBACK",
+                        "--fallback-authorized-by","Fixture researcher")
+        project=next(base.glob("ARTIGO_*"))
+        q="Synthetic governance"
+        scope=sc.scope(project,"openalex",q,5,"DISCOVERY")
+        outcome=bc.search("openalex",q,limit=5,execute=True,
+                          fetcher=lambda *a:{"results":[],"meta":{"count":0}})
+        export=project/"fixture-export"
+        bw.export_staging(project,export,outcome,reuse_scope=scope)
+        self.assertTrue(sc.register(cache,project,scope,q,export/"retrieval_receipt.json"))
+        results=[json.loads(self.run_script(h,"scientific_cache.py","lookup",project,
+                  "--cache-dir",cache,"--provider","openalex","--query",q,"--limit",5))
+                 for h in (self.c,self.g)]
+        self.assertEqual(results[0],results[1])
+        self.assertEqual(results[0]["status"],"REUSED_LOCAL_EXPORT")
+        self.assertFalse(results[0]["network_called"])
 
     def test_tampered_gemini_rejected(self):
         bad = self.base / "tampered.zip"
