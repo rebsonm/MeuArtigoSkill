@@ -42,7 +42,7 @@ class InitializerResilienceTests(unittest.TestCase):
 
     def run_initializer(self, on_generate):
         args = [
-            "init_project.py", "--path", str(self.base),
+            "init_project.py", "--legacy-csv-staging", "--path", str(self.base),
             "--name", "Resilience Test",
             "--problem", "Synthetic question for offline software regression",
             "--storage-mode", "WORK_FALLBACK",

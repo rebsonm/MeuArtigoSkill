@@ -61,11 +61,14 @@ def split_reference_ids(value: str) -> list[str]:
     return [ref for ref in re.split(r"[;,\s]+", str(value or "").strip()) if ref]
 
 
-def main():
+def main(argv=None):
     ap=argparse.ArgumentParser()
     ap.add_argument("project_path")
-    a=ap.parse_args()
+    a=ap.parse_args(argv)
     root=Path(a.project_path).resolve()
+    from matrix_workspace import projection_required, readonly_projection
+    if projection_required(root):
+        with readonly_projection(root) as staged: return main([str(staged)])
     errors=[];warnings=[]
     # Never validate a workspace while a three-register API import is
     # interrupted. Recovery is explicit and restricted to authorized local

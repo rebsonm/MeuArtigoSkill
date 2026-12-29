@@ -1,6 +1,8 @@
 <a id="canonical-spreadsheet-template-meu-artigo"></a>
 # Canonical spreadsheet template — My Article
 
+RC.7 candidate: the authoritative new-project format is the single 21-tab XLSX defined in [storage mapping](storage-mapping.md), using the exact full machine headers. The visual layout below documents the historical template and design guidance; do not generate a second workbook or CSV authority from it.
+
 <a id="role"></a>
 ##Roll
 

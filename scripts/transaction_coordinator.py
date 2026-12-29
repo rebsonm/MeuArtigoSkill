@@ -15,6 +15,7 @@ JOURNALS = {
     "method_route": ".pending_method_route_change",
     "gate_snapshot": ".pending_gate_snapshot",
     "cada_continuity": ".pending_cada_continuity",
+    "matrix_commit": ".pending_matrix_commit",
 }
 
 
@@ -45,13 +46,43 @@ import threading
 import hashlib
 import tempfile
 import stat
+import json
 
 _local = threading.local()
 
 
+def matrix_stage_state(root: Path):
+    root=Path(root).resolve()
+    marker=root.parent/'WORKBOOK_STAGE_BASELINE.json'
+    if root.name!='project' or not marker.is_file() or marker.is_symlink(): return None
+    try:
+        data=json.loads(marker.read_text(encoding='utf-8'))
+        source=Path(data['root']).resolve()
+        if source==root or source in root.parents or root in source.parents: return None
+        if not isinstance(data.get('baseline'),dict) or not isinstance(data.get('matrix'),str): return None
+        return data
+    except (ValueError,OSError,KeyError,TypeError): return None
+
+
+def require_matrix_projection(root: Path):
+    path=Path(root)/MGMT/'PROJECT_CONFIG.json'
+    if path.is_file():
+        try: cfg=json.loads(path.read_text(encoding='utf-8'))
+        except (ValueError,OSError): return  # existing validators handle invalid legacy config
+        if cfg.get('matrix_storage')=='XLSX_MASTER_V1' and matrix_stage_state(root) is None:
+            raise ConflictingResearchTransaction('XLSX_MASTER_REQUIRES_PRIVATE_MATRIX_PROJECTION')
+
+
+def project_binding(root: Path):
+    state=matrix_stage_state(root)
+    source=Path(state['root']).resolve() if state else Path(root).resolve()
+    return hashlib.sha256(str(source).encode()).hexdigest()
+
+
 @contextmanager
-def project_write_lock(root: Path):
+def project_write_lock(root: Path, *, allow_matrix=False):
     root = Path(root).resolve()
+    if not allow_matrix: require_matrix_projection(root)
     mgmt = root / MGMT
     if not mgmt.is_dir() or mgmt.is_symlink():
         raise ConflictingResearchTransaction("CANONICAL_MANAGEMENT_DIRECTORY_MISSING_OR_UNSAFE")

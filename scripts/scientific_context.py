@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 from method_routes import MGMT, REQUIRED_DESIGN
+from transaction_coordinator import project_binding
 from method_change_impact import ROUTE_REVIEW_HINTS
 from methodology_receipt import validate, PINNED_CORPUS
 
@@ -247,6 +248,9 @@ def build_index(root):
     return nodes,edges,issues,sources,route,lookup_rows
 
 def graph(root, *, anchor=None, depth=3, limit=40, direction="context"):
+    from matrix_workspace import projection_required, readonly_projection
+    if projection_required(root):
+        with readonly_projection(root) as staged: return graph(staged,anchor=anchor,depth=depth,limit=limit,direction=direction)
     if not 0<=depth<=(8 if direction=="impact" else 3) or not 1<=limit<=100 or direction not in ("context","impact"):
         raise ValueError("CONTEXT_BOUNDS_INVALID")
     nodes,edges,issues,sources,route,lookup_rows=build_index(root)
@@ -301,7 +305,7 @@ def graph(root, *, anchor=None, depth=3, limit=40, direction="context"):
     displayed_issues=local_issues[:limit]
     return {"schema":"MEU_ARTIGO_SCIENTIFIC_CONTEXT_V1","route":route,
         "direction":direction,"anchor":anchor if anchor in nodes else None,"depth_limit":depth,"node_limit":limit,
-        "local_project_binding":hashlib.sha256(str(Path(root).resolve()).encode()).hexdigest(),
+        "local_project_binding":project_binding(root),
         "nodes":[dict(id=k,**nodes[k]) for k in sorted(selected)],
         "edges":[list(e) for e in selected_edges],
         "edge_provenance":[edges[e] for e in selected_edges],
@@ -337,7 +341,7 @@ def read_trace_lookup(root, trace_id, *, rows=None):
     rows=[r for r in (trace_rows(Path(root)) if rows is None else rows) if r.get("Trace_ID")==trace_id]
     if (len(rows)!=1 or rows[0].get("Status")!="CONFIRMED" or rows[0].get("Reproducibility_information")!=proof
         or trace.get("trace_id")!=trace_id or trace.get("status")!="CONFIRMED"
-        or trace.get("local_project_binding")!=hashlib.sha256(str(Path(root).resolve()).encode()).hexdigest()
+        or trace.get("local_project_binding")!=project_binding(root)
         or trace.get("exit_code")!=0 or trace.get("timed_out") is not False
         or trace.get("script")!="consult_live_methodology.py" or trace.get("methodology_output_valid") is not True):
         raise ValueError("METHOD_LOOKUP_TRACE_UNVERIFIED")

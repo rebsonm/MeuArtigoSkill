@@ -8,38 +8,31 @@ Resolve Google Drive first. The normal canonical backend is the Drive project wo
 
 If Drive is not connected, request the connection and re-check it. If it is still unavailable, filesystem/Work may become canonical only after the user explicitly confirms that they want to continue without Drive. Record the authorization in PROJECT_CONFIG.json and CONTINUIDADE.md. Silence is not authorization.
 
-Within the resolved storage backend, choose and record the canonical table representation: native spreadsheet or filesystem CSV tables. Never maintain two independent authorities.
+## Single XLSX authority (RC.7 candidate)
 
-When Drive is canonical, local CSV/JSON files are staging/processing copies unless explicitly synchronized back. A full-tree delivery uses the [Drive delivery protocol](drive-delivery.md) to verify hierarchy and contents; an uploaded ZIP alone is not a navigable canonical project. A material change that exists only in Work/local output is not yet canonical. In an explicitly authorized `WORK_FALLBACK`, the local CSV/JSON files may be authoritative until migration. In native spreadsheet mode the mapped sheets hold canonical table data; export them to the exact CSV headers in scripts/init_project.py before running local scripts. Import script results back only after reconciling the export baseline.
+New projects use `matrix_storage=XLSX_MASTER_V1` in PROJECT_CONFIG.json. The sole active table authority is `MATRIZ_MESTRA_<project>.xlsx` under `00_Gestao_e_Continuidade`. It has 21 tabs: the 20 exact operational register stems from `scripts/init_project.py TABLES`, plus `20_MAPA_CORPUS` as a non-authoritative derived view. The dashboard is `15_CADA_Dashboard` and all headers match the full machine schema (including journal dialogue and normative corpus). Data is text-preserved, including identifiers, leading zeros, long passages within Excel's supported limit and literal strings beginning with `=`. Formula/error or unreviewed non-text values in register tabs block projection rather than silently losing information. External datasets, bibliographic exports, historical snapshots and research-specific auxiliary documents remain separate legitimate artifacts; only the 20 active register CSVs are prohibited in the canonical management folder.
 
-The workbook generator creates a template; it does not implement bidirectional synchronization. The agent or an explicit adapter must map fields by name, preserve stable IDs and retain fields that have no visible counterpart. Never map columns by position.
+Default `scripts/init_project.py` prepares a disposable seed in a private temporary directory, validates workbook round-trip and publishes only the XLSX plus the normal non-tabular project artifacts. If the XLSX dependency (`openpyxl`) is unavailable, report a blocker and do not publish a CSV substitute. `--legacy-csv-staging` is reserved for compatibility fixtures and private processing, never a new canonical project.
 
-| File in 00_Gestao_e_Continuidade | Workbook view | Key / main field correspondence |
-|---|---|---|
-| 00_Projeto.csv | 03_PROJECT | Field→Field; Value→Value; Updated→Last updated |
-| 01_Protocol.csv | 05_PROTOCOL | Item; Decision→Decision; Rationale→Justification; Version→Version |
-| 02_Search_Log.csv | 06_SEARCH | Search_ID; Literal_query→String literal; Records_found→Found; Records_exported→Exported |
-| 03_Screening.csv | 07_SCREENING | Record_ID; Pass1_decision→Pass1; Pass2_decision→Pass2; Canonical_record_id→Canonical_ID |
-| 04_FullText_Tracker.csv | 08_FULL_TEXT | Record_ID; Full_text_status→Status full text; Evidence_matrix_id→Evidence_ID; Access_basis→Access base; Rights_basis→Rights base; License_URI→license URI; Rights_evidence→Evidence of rights; Source_sha256→SHA-256 source; Rights_reviewed_by→Rights Reviewer |
-| 05_Evidence_Matrix.csv | 09_MATRIZ_EVID | Evidence_ID; Citation→Quote; Supporting_locator→Locator; Epistemic_label→Epistemic label |
-| 06_Journal_Dialogue.csv | No dedicated sheet | Preserve the auxiliary tables; do not discard during export |
-| 07_Normative_Corpus.csv | No dedicated sheet | Preserve the auxiliary table when applicable |
-| 08_Synthesis_Log.csv | 10_SYNTHESIS | Synthesis_ID; Category_or_theme→Theme / Category; Evidence_IDs |
-| 09_Claims_Ledger.csv | 11_CLAIMS | claim_ID; claim_text→Claim / assertion; Robustness_status→Robustness; Human_validation→Human validation |
-| 10_Submission_Checklist.csv | 13_SUBMISSION | Item; Requirement→Requirement; Evidence_or_file→Evidence/file |
-| 11_CADA_Control.csv | 01_EACH | EACH_ID; Title→Task; Assigned_to→Responsible; Next_action→Next action; Deadline→Deadline; Status |
-| 12_PM_Sync.csv | 14_PM_SYNC | EACH_ID + Provider; External_item_ID→External item ID |
-| 13_Traceability_Log.csv | 02_TIME_LINE | Trace_ID; Action_summary→Action summary; Actor→Actor |
-| 14_AI_Use_Log.csv | 12_USO_IA | AI_Use_ID; Human_review_method→Human review method; Human_decision→Human decision |
-| 15_CADA_Dashboard.csv | 00_PAINEL | Metric/Value→derived dashboard indicators |
-| 16_Interoperability.csv | 16_INTEROPERABILITY | Export_ID; Package_SHA256→SHA-256 from package |
-| 17_Decision_Log.csv | 17_DECISIONS | DEC_ID; Decision→Decision; Decided_by→Decided by |
-| 18_Human_Validation_Gates.csv | 18_VALIDATIONS | GATE_ID; Validation_evidence→Validation evidence |
-| 19_Snapshots.csv | 19_SNAPSHOTS | SNAP_ID; Manifest_SHA256→SHA-256 from manifest |
+## Existing operational scripts without duplicate authority
 
-04_EVIDENCIAS summarizes 09_MATRIZ_EVID and claims; do not edit it as an independent evidence source. 15_CONFIG contains controlled vocabularies. 20_MAPA_CORPUS is derived from validated corpus data, not an independent source of inclusion decisions.
+For the same authorized, fully retrieved local project, run:
 
-Use scripts/init_project.py TABLES for complete machine headers and references/spreadsheet-template.md for complete visible labels. Additional scientific fields remain in the canonical backend and must survive a round trip even if the default workbook has no corresponding column. Ambiguous mappings require an explicit adapter decision, never silent field loss.
+```text
+python scripts/matrix_workspace.py verify PROJECT
+python scripts/matrix_workspace.py prepare PROJECT PRIVATE_STAGE
+python scripts/next_step_router.py PRIVATE_STAGE/project
+# Run the relevant existing helpers on PRIVATE_STAGE/project, with real authorization and review.
+python scripts/matrix_workspace.py commit PROJECT PRIVATE_STAGE --apply
+```
+
+`PRIVATE_STAGE` must be a new directory outside the canonical workspace. It is a disposable local working copy; NEVER upload it or expose it as the canonical root. The original workbook and complete project file hashes are recorded in a private baseline. Reuse one stage for an authorized block, not one per tool call. Do not commit a read-only block; discard the temporary stage after validation. Read-only navigation, dashboard, graph and validation entrypoints can also materialize a disposable projection automatically. Commit checks exact baseline and unchanged identity, reconstructs the 20 register tabs from exact headers, verifies the round-trip, and applies changed local workbook and related artifact files with a recoverable journal. A stale baseline, duplicate active files, interrupted journal, malformed tab, pending script transaction or out-of-scope deletion blocks commit. If interrupted, use `matrix_workspace.py recover PROJECT --apply` only after reviewing the recorded journal; an inconsistent/missing journal requires manual reconciliation. Do not upload before verified local commit. The helper is not a distributed lock, cloud write API, scientific validator or approval mechanism. Filesystem writes outside cooperating scripts are not protected by the local lock.
+
+When Drive is canonical, the local project is a working copy, not proof of persistence. Before updating an existing remote XLSX, obtain fresh exact file ID, parent, bytes/hash and revision; use an atomic conditional update on that exact revision, and independently fetch and compare the result. **If the connector cannot conditionally replace the XLSX, stop the remote write and report the limitation; never create another master workbook or upload CSVs to work around it.** Existing Markdown, JSON and distinct research artifacts retain their canonical roles. No change to science/gates is inferred from file synchronization.
+
+## Legacy projects and migration
+
+Older projects may contain an XLSX with translated/display headers and up to 20 separate CSV registers; the old template has 21 visual tabs, with missing direct journal/normative tabs and several derived views. Do not assume row position, matching names, equal row counts or latest timestamps establish authority. Compare stable IDs, exact field values, additional columns, formulas and unmapped cells; preserve both originals and hash baselines. Obtain explicit human reconciliation for conflicting or unmapped data and a specific migration approval before replacing existing files. No automatic legacy migration or deletion is implemented by this adapter. Produce a single reviewed XLSX with full schema, independently verify the exact remote revision and readback, then archive legacy CSVs only after explicit authorization. Historical snapshots remain intact. This is a one-time reconciliation, not a recurring dual-write workflow.
 
 JOURNAL_PROFILE.json lives under 06_Submissao/Regras_da_Revista. ANONYMIZATION_PROFILE.json remains confidential in management storage. Project configuration is not inferred from decorative spreadsheet labels.
 

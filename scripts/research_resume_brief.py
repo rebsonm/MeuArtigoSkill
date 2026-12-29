@@ -555,6 +555,15 @@ def main(argv: list[str] | None=None) -> int:
     parser.add_argument("--mode",choices=["MINIMAL","FULL"])
     parser.add_argument("--format",choices=["json","text","guided","guided-json"],default="text")
     a=parser.parse_args(argv)
+    from matrix_workspace import projection_required, readonly_projection
+    if projection_required(a.project):
+        try:
+            with readonly_projection(a.project) as staged:
+                args=[str(staged),'--format',a.format]
+                if a.mode: args.extend(['--mode',a.mode])
+                return main(args)
+        except (ValueError,OSError,KeyError) as exc:
+            print('RESEARCH_RESUME_UNAVAILABLE: '+type(exc).__name__,file=sys.stderr); return 2
     try:
         snapshot = panel(a.project,mode=a.mode)
         result = from_panel(snapshot)

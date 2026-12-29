@@ -28,7 +28,7 @@ class CompactCADAUXTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.folder = Path(temp.name)
         run = subprocess.run([
-            sys.executable, str(ROOT / "scripts/init_project.py"),
+            sys.executable, str(ROOT / "scripts/init_project.py"), "--legacy-csv-staging",
             "--path", str(self.folder), "--name", "Synthetic UX Audit",
             "--problem", "Testing conservation of original source rules",
             "--article-type", "undecided", "--storage-mode", "WORK_FALLBACK",

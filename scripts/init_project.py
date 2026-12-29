@@ -335,7 +335,7 @@ def seed_gates(path:Path, route:str="UNDECIDED"):
         w.writerow(TABLES["00_Gestao_e_Continuidade/18_Human_Validation_Gates.csv"])
         w.writerows(gate_rows(route, rows))
 
-def main()->int:
+def main(argv=None)->int:
     ap=argparse.ArgumentParser()
     ap.add_argument("--path",default=".")
     ap.add_argument("--name",required=True)
@@ -354,7 +354,9 @@ def main()->int:
     ap.add_argument("--drive-workspace-url",default="",help="Verified canonical Google Drive project root when already created")
     ap.add_argument("--fallback-authorized-by",default="",help="Required for WORK_FALLBACK; exact actor/user who explicitly authorized continuing without Drive")
     ap.add_argument("--fallback-authorized-at",default="",help="ISO date/time of explicit fallback authorization")
-    a=ap.parse_args()
+    ap.add_argument("--legacy-csv-staging",action="store_true",help="Compatibility only: private temporary CSV staging; never publish as canonical matrix")
+    ap.add_argument("--skip-visual",action="store_true",help=argparse.SUPPRESS)
+    a=ap.parse_args(argv)
     method_route=a.method_route or infer_route(a.article_type)
     locale_settings=project_language_settings(a.interaction_language,a.manuscript_language,
         explicitly_selected=a.interaction_language_confirmed)
@@ -366,6 +368,34 @@ def main()->int:
     fallback_at=(a.fallback_authorized_at or "").strip()
     if storage_mode=="WORK_FALLBACK" and not fallback_by:
         ap.error("--storage-mode WORK_FALLBACK requires --fallback-authorized-by after explicit user confirmation")
+    if not a.legacy_csv_staging:
+        from matrix_workspace import finalize_seed, verify, engine
+        parent=Path(a.path).resolve()
+        parent.mkdir(parents=True,exist_ok=True)
+        target=parent/f"ARTIGO_{slug(a.name)}_{date.today().year}"
+        try:
+            if target.exists() or target.is_symlink():
+                result=verify(target)
+            else:
+                engine()  # Absent XLSX engine is a blocker, not a CSV fallback.
+                import contextlib, io
+                with tempfile.TemporaryDirectory(prefix=".matrix-init-",dir=parent) as t:
+                    args=list(sys.argv[1:] if argv is None else argv)
+                    args += ["--path",t,"--legacy-csv-staging","--skip-visual"]
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        rc=main(args)
+                    if rc: return rc
+                    staged=Path(t)/target.name
+                    result=finalize_seed(staged,a.name)
+                    if target.exists() or target.is_symlink(): raise ValueError("PROJECT_ALREADY_EXISTS")
+                    os.rename(staged,target)
+                    result=verify(target)
+            print(target)
+            print("matrix_status=CREATED_VERIFIED")
+            print("init_result_json="+json.dumps({**result,"project_root":str(target),"local_core_status":"VERIFIED","visual_matrix_status":"CREATED_VERIFIED","human_scientific_gates_approved_by_initializer":False},sort_keys=True))
+            return 0
+        except (ValueError,OSError,KeyError,zipfile.BadZipFile) as exc:
+            print("MASTER_MATRIX_BLOCKED: "+str(exc),file=sys.stderr); return 2
     storage_state=("DRIVE_WORKSPACE_READY" if (storage_mode=="GOOGLE_DRIVE_STAGING" and drive_workspace_url)
                    else "DRIVE_STAGING_PENDING_UPLOAD" if storage_mode=="GOOGLE_DRIVE_STAGING"
                    else "WORK_FALLBACK_AUTHORIZED")
@@ -909,7 +939,7 @@ Updated: {date.today().isoformat()}
     atomic_write_text(cfg, json.dumps(cfg_data,ensure_ascii=False,indent=2)+"\n")
 
     try:
-        matrix_status=build_optional_visual_matrix(
+        matrix_status="SKIPPED_PRIVATE_STAGING" if a.skip_visual else build_optional_visual_matrix(
             root,a,target_journal=target_journal,journal_mode=journal_mode,
             journal_profile_status=journal_profile_status,pm=pm)
     except OSError:

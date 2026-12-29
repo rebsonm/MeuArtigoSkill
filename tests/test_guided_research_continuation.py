@@ -29,7 +29,7 @@ class GuidedResearchContinuationTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.work = Path(temp.name)
         cmd = [
-            sys.executable, str(ROOT / "scripts/init_project.py"),
+            sys.executable, str(ROOT / "scripts/init_project.py"), "--legacy-csv-staging",
             "--path", str(self.work), "--name", "Synthetic Guided Case",
             "--problem", "Test traceable continuation without spurious approval",
             "--article-type", "undecided", "--storage-mode", "WORK_FALLBACK",

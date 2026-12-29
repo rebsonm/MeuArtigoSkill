@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from governance_events import TRACE_FILE, TRACE_HEADERS, append, next_trace
+from transaction_coordinator import project_binding, require_matrix_projection
 
 MGMT = "00_Gestao_e_Continuidade"
 RECEIPTS = f"{MGMT}/TRACE_RECEIPTS"
@@ -216,7 +217,7 @@ def run_script(args):
         "outputs_before": outputs_before, "outputs_after": outputs_after,
         "limits": "Confirms a local script execution only, not an external service result or scientific conclusion.",
         **({"methodology_output_valid":methodology_output_valid,
-            "local_project_binding":hashlib.sha256(str(root.resolve()).encode()).hexdigest()} if script=="consult_live_methodology.py" else {}),
+            "local_project_binding":project_binding(root)} if script=="consult_live_methodology.py" else {}),
     }
     relative = f"{RECEIPTS}/{tid}.json"
     receipt_path = safe_file(root, relative)
@@ -330,6 +331,7 @@ def main(argv=None):
     audit.add_argument("--strict", action="store_true")
     args = parser.parse_args(argv)
     try:
+        if args.command in ("run", "declare"): require_matrix_projection(Path(args.project))
         if args.command == "run":
             return run_script(args)
         if args.command == "declare":

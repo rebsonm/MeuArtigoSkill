@@ -76,6 +76,9 @@ def build_plan(root: Path, drive_root_id: str, *, allow_restricted: bool = False
         raise ValueError("INVALID_OR_LINKED_PROJECT_ROOT")
     drive_root_id = require_drive_id(drive_root_id)
     cfg = project_config(root)
+    if cfg.get("matrix_storage") == "XLSX_MASTER_V1":
+        from matrix_workspace import verify
+        verify(root)  # Reject active CSV projections, ambiguous or missing workbook.
     url = cfg.get("drive_workspace_url") or ""
     if url:
         match = re.search(r"/folders/([A-Za-z0-9_-]+)", url)
