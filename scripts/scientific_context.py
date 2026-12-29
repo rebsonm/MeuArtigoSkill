@@ -13,8 +13,8 @@ from transaction_coordinator import project_binding
 from method_change_impact import ROUTE_REVIEW_HINTS
 from methodology_receipt import validate, PINNED_CORPUS
 
-ID = re.compile(r"(?:(?:TRACE|REC|SEARCH)-API-[0-9]{6,8}|(?:DEC|TRACE|CADA|GATE|EVD|EVID|EV|REC|SNAP|CLAIM|SYN|SEARCH|BUSCA|CLM)-[0-9]{4,8})\Z")
-REF = re.compile(r"\b(?:(?:TRACE|REC|SEARCH)-API-[0-9]{6,8}|(?:DEC|TRACE|CADA|GATE|EVD|EVID|EV|REC|SNAP|CLAIM|SYN|SEARCH|BUSCA|CLM)-[0-9]{4,8})\b")
+ID = re.compile(r"(?:(?:TRACE|REC|SEARCH)-API-[0-9]{6,8}|(?:DEC|TRACE|CADA|GATE|EVD|EVID|EV|REC|SNAP|CLAIM|SYN|SEARCH|BUSCA|CLM|S)-[0-9]{4,8})\Z")
+REF = re.compile(r"\b(?:(?:TRACE|REC|SEARCH)-API-[0-9]{6,8}|(?:DEC|TRACE|CADA|GATE|EVD|EVID|EV|REC|SNAP|CLAIM|SYN|SEARCH|BUSCA|CLM|S)-[0-9]{4,8})\b")
 REGISTERS = {
     "17_Decision_Log.csv": ("DEC_ID", ("Trace_ID","CADA_ID","Gate_ID","Evidence_IDs","Record_IDs","Supersedes_DEC_ID")),
     "13_Traceability_Log.csv": ("Trace_ID", ("CADA_ID","Related_Search_IDs","Related_Record_IDs","Related_Evidence_IDs","Related_Claim_IDs")),
@@ -83,7 +83,7 @@ def lookup_plan(route, field, previous="", proposed=None):
 PREFIXES = {
     "DEC_ID": {"DEC"}, "Trace_ID": {"TRACE"}, "GATE_ID": {"GATE"},
     "CADA_ID": {"CADA"}, "Evidence_ID": {"EVID","EVD","EV"},
-    "Record_ID": {"REC"}, "Search_ID": {"SEARCH","BUSCA"},
+    "Record_ID": {"REC"}, "Search_ID": {"SEARCH","BUSCA","S"},
     "Claim_ID": {"CLAIM","CLM"}, "SNAP_ID": {"SNAP"}, "Synthesis_ID": {"SYN"},
 }
 REFERENCE_TYPES = {
@@ -105,7 +105,7 @@ def row_digest(row):
     return hashlib.sha256(json.dumps(row,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
 
 def _references(value,key=None):
-    tokens=[x for x in re.split(r"[,;\s]+",str(value or "").strip()) if x]
+    tokens=[x for x in re.split(r"[,;|\s]+",str(value or "").strip()) if x]
     return [x for x in tokens if valid_id(x,key)], any(not valid_id(x,key) for x in tokens)
 
 def _declared_metadata(row,key):

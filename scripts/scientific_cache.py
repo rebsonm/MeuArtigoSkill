@@ -319,6 +319,69 @@ def similar(directory,root,s,query):
     from scientific_memory import view
     return view(root,query=query,limit=5)
 
+def history(root, query, *, provider=None, filters=None, intent="DISCOVERY", limit=5):
+    """Bounded provider-neutral ledger lookup; never a verified cache hit.
+
+    Historical native web searches lack a connector export receipt. Even an
+    exact recorded query/source/filter match is only an original-record
+    review candidate; do not replay or authenticate it here.
+    """
+    from scientific_memory import load, terms, row_digest
+    from scientific_context import valid_id, _references
+    import matrix_workspace as mx
+    root=Path(root).resolve()
+    if not isinstance(query,str) or not query.strip() or len(query)>800 or type(limit) is not int or not 1<=limit<=20:
+        raise ValueError("HISTORY_QUERY_INVALID")
+    if any(v is not None and (not isinstance(v,str) or len(v)>800) for v in (provider,filters)):
+        raise ValueError("HISTORY_SCOPE_INVALID")
+    if intent not in {"DISCOVERY","UPDATE","REPLICATION","COUNTER_EVIDENCE"}:
+        raise ValueError("HISTORY_INTENT_INVALID")
+    data,_,_,matrix,_=load(root)
+    rel=f"{MGMT}/02_Search_Log.csv"
+    trace_rel=f"{MGMT}/13_Traceability_Log.csv"
+    qterms=terms(query)
+    candidates=[]; seen=set(); trace_links={}
+    for values in data[trace_rel]:
+        if not any(values): continue
+        row=dict(zip(mx.schema()[trace_rel],values))
+        tid=row["Trace_ID"]
+        if not valid_id(tid,"Trace_ID"): continue
+        ids,bad=_references(row.get("Related_Search_IDs"),"Search_ID")
+        if bad: continue
+        for sid in ids: trace_links.setdefault(sid,set()).add(tid)
+    for i,values in enumerate(data[rel],2):
+        if not any(values): continue
+        row=dict(zip(mx.schema()[rel],values)); sid=row["Search_ID"]
+        if not valid_id(sid,"Search_ID") or sid in seen:
+            raise ValueError("HISTORY_SEARCH_ID_INVALID_OR_DUPLICATE")
+        seen.add(sid)
+        exact=row["Literal_query"]==query
+        overlap=qterms & terms(row["Literal_query"])
+        if not exact and (not qterms or len(overlap)/len(qterms)<0.5): continue
+        source_equal=provider is not None and row["Database_or_source"]==provider
+        filters_equal=filters is not None and row["Filters"]==filters
+        rank=0 if exact and source_equal and filters_equal else 1 if exact and source_equal else 2 if exact else 3 if source_equal else 4
+        loc=f"{MGMT}/{matrix}#02_Search_Log" if matrix else rel
+        original_status=row["Status"]
+        safe_status=original_status if re.fullmatch(r"[A-Z][A-Z0-9_ -]{0,79}",original_status) else None
+        ids=sorted(trace_links.get(sid,set()))
+        result={"search_id":sid,"locator":loc,"row_at_read":i,"row_sha256":row_digest(row),
+                "match":"EXACT_LITERAL" if exact else "LEXICAL_ONLY",
+                "provider_match":source_equal if provider is not None else None,
+                "filters_match":filters_equal if filters is not None else None,
+                "recorded_status":safe_status,"trace_ids":ids[:10],"trace_count":len(ids),
+                "original_records_required":True,"reuse_verified":False}
+        candidates.append(((rank,-len(overlap),sid),result))
+    matches=[v for _,v in sorted(candidates)]
+    return {"schema":"RC7_PROVIDER_NEUTRAL_HISTORY_V1","status":"HISTORICAL_CANDIDATES_REVIEW_ORIGINAL" if matches else "NO_MATCH_NOT_PROOF_OF_ABSENCE",
+            "intent":intent,"fresh_search_required":intent!="DISCOVERY",
+            "query_sha256":digest(query.encode()),"matches":matches[:limit],
+            "historical_search_count":len(seen),"matching_count":len(matches),"truncated":len(matches)>limit,
+            "network_called":False,"new_search_event":False,"cache_hit":False,
+            "automatic_search_suppression":False,"scientific_validation":False,
+            "original_records_required":True,"canonical_state_modified":False}
+
+
 def trace_reuse(root, trace_id, arguments_sha256):
     """Conservative prior local artifact reuse; no automatic scientific analysis.
 
@@ -389,6 +452,13 @@ def main(argv=None):
     q.add_argument("--intent",choices=["DISCOVERY","COUNTER_EVIDENCE","REPLICATION","UPDATE"],default="DISCOVERY")
     q.add_argument("--registered",action="store_true")
     q.add_argument("--similar",action="store_true",help="Show lexical canonical candidates only on miss")
+    h=sub.add_parser("history",help="Provider-neutral canonical search candidates, never a cache hit")
+    h.add_argument("project",type=Path)
+    h.add_argument("--query",required=True)
+    h.add_argument("--provider",help="Exact original Database_or_source label, optional")
+    h.add_argument("--filters",help="Exact original Filters value, optional")
+    h.add_argument("--intent",choices=["DISCOVERY","COUNTER_EVIDENCE","REPLICATION","UPDATE"],default="DISCOVERY")
+    h.add_argument("--limit",type=int,default=5)
     a=sub.add_parser("artifact",help="Verify retained local original bytes against prior required digest")
     a.add_argument("project",type=Path)
     a.add_argument("relative_path")
@@ -401,6 +471,8 @@ def main(argv=None):
     try:
         if args.command=="trace-reuse":
             result=trace_reuse(args.project,args.trace_id,args.arguments_sha256)
+        elif args.command=="history":
+            result=history(args.project,args.query,provider=args.provider,filters=args.filters,intent=args.intent,limit=args.limit)
         elif args.command=="artifact":
             root=args.project.resolve()
             path=root/args.relative_path

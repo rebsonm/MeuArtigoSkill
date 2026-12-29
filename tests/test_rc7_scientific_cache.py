@@ -1,5 +1,6 @@
 """Pinned public replay + synthetic provider calls; no external requests."""
 import contextlib
+import csv
 import io
 import json
 from datetime import datetime,timezone,timedelta
@@ -64,6 +65,44 @@ class Cache(unittest.TestCase):
         with patch.object(bw,"search",side_effect=self.provider),contextlib.redirect_stdout(out):
             status=bw.run(argv)
         return status,json.loads(out.getvalue())
+
+    def test_native_history_exact_and_related_never_reuses(self):
+        stage=self.base/"history-stage"; mx.prepare(self.root,stage); work=stage/"project"
+        rel=mx.MGMT+"/02_Search_Log.csv"
+        trace_rel=mx.MGMT+"/13_Traceability_Log.csv"
+        query="private fixture governance"
+        with (work/rel).open("a",encoding="utf-8",newline="") as out:
+            writer=csv.DictWriter(out,fieldnames=mx.schema()[rel])
+            writer.writerow({"Search_ID":"S-0001","Literal_query":query,"Database_or_source":"Native Web A","Filters":"2019-2026","Status":"COMPLETE","Notes":"private fixture note"})
+            writer.writerow({"Search_ID":"S-0002","Literal_query":query,"Database_or_source":"Native Web B","Filters":"2026","Status":"COMPLETE"})
+            writer.writerow({"Search_ID":"S-0003","Literal_query":query+" new","Database_or_source":"Native Web A","Filters":"2019-2026","Status":"COMPLETE"})
+        with (work/trace_rel).open("a",encoding="utf-8",newline="") as out:
+            writer=csv.DictWriter(out,fieldnames=mx.schema()[trace_rel])
+            writer.writerow({"Trace_ID":"TRACE-9999","Related_Search_IDs":"S-0001 | S-0002"})
+        mx.commit(self.root,stage)
+        before=mx.inventory(self.root)
+        h=sc.history(self.root,query,provider="Native Web A",filters="2019-2026",limit=3)
+        self.assertEqual([a["search_id"] for a in h["matches"]],["S-0001","S-0002","S-0003"])
+        self.assertEqual(h["matches"][0]["trace_ids"],["TRACE-9999"])
+        self.assertTrue(h["matches"][0]["provider_match"])
+        self.assertTrue(h["matches"][0]["filters_match"])
+        self.assertFalse(h["matches"][1]["provider_match"])
+        self.assertEqual(h["matches"][2]["match"],"LEXICAL_ONLY")
+        self.assertFalse(h["cache_hit"])
+        self.assertFalse(h["automatic_search_suppression"])
+        self.assertFalse(h["network_called"])
+        self.assertNotIn(query,json.dumps(h))
+        self.assertNotIn("private fixture note",json.dumps(h))
+        self.assertEqual(mx.inventory(self.root),before)
+        for intent in ("UPDATE","REPLICATION","COUNTER_EVIDENCE"):
+            self.assertTrue(sc.history(self.root,query,intent=intent)["fresh_search_required"])
+        self.assertTrue(sc.history(self.root,query,limit=1)["truncated"])
+        self.assertEqual(sc.history(self.root,"nonmatching xyz")["status"],"NO_MATCH_NOT_PROOF_OF_ABSENCE")
+        with self.assertRaises(ValueError): sc.history(self.root,query,limit=21)
+        # Duplicate active authority cannot be ignored.
+        (self.root/rel).write_text("duplicate",encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"DUPLICATE_ACTIVE_REGISTER_AUTHORITY"):
+            sc.history(self.root,query)
 
     def test_pinned_replay_and_compact_no_upstream(self):
         first=self.public()

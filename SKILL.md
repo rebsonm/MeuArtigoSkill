@@ -3,7 +3,7 @@ name: meu-artigo
 description: Build and resume traceable scientific articles with human-controlled scientific decisions, evidence provenance, low-friction workflow and journal submission checks.
 ---
 
-# Meu Artigo — RC.6.1 experimental release candidate
+# Meu Artigo — RC.7.1 experimental release candidate
 
 ## Mandatory operational router — every substantive turn
 Read [RC.6 operational contract](references/rc6-operational-contract.md) on activation/resume and before pausing; it overrides conflicting interaction rules only in [RC.5](references/rc5-operational-contract.md). Scientific, ethical, consent, source and seven-gate rules remain. Apply the [language policy](references/language-policy.md); use the latest substantive user's language in the conversation or explicit preference, preserving quotations and identifiers; manuscript language is independent. Before work verify actual installed version, pinned manifest and commit; unknown/conflict means explain and reconcile, never claim a release is active. See contract §11. Use bullets, no empty tables, no fabricated checks.
@@ -24,7 +24,7 @@ Preserve the researcher's original question/problem verbatim and intended contri
 ## Research routes and progressive references
 After storage preflight choose provisional method-aware route with the researcher's real attributable decision; UNDECIDED is not a choice. Use scripts/choose_method_route.py when applicable and actual execution is available. Initialize existing MATRIX_ONLY spreadsheet and internal C.A.D.A.; external work manager optional. Before journal-specific manuscript ask target journal and verified official rules/template: JOURNAL_NEUTRAL if no journal, pending if rules unverified, JOURNAL_AWARE only with actual JOURNAL_PROFILE.json. Editorial rules constrain presentation, not results. Use [essential flow](references/fluxo-essencial.md), [matrix template](references/spreadsheet-template.md), [C.A.D.A.](references/cada-governance.md).
 
-Load relevant stage references: [stage map](references/CONTEXTO-POR-ETAPA.md), [method index](references/INDICE-METODOLOGICO.md), [foundations](references/methodological-foundations.md), [gate tool playbook](references/gate-tool-playbook.md). Selectively consult actual GitHub cards/PDFs for substantive new or changed method questions after storage authorization; no automatic bulk download or gate approval, no claim of access without evidence; [skill-only fallback](references/METHODOLOGY-CONSULTATION-SKILL-ONLY.md). Before work consult [memory](references/scientific-memory.md), [cache](references/scientific-cache.md), [graph](references/scientific-context.md). Record lookup and application in TRACE; [native lookup](references/rc7-methodology-native-index.md).
+Load relevant stage references: [stage map](references/CONTEXTO-POR-ETAPA.md), [method index](references/INDICE-METODOLOGICO.md), [foundations](references/methodological-foundations.md), [gate tool playbook](references/gate-tool-playbook.md). Selectively consult actual GitHub cards/PDFs for substantive new or changed method questions after storage authorization; no automatic bulk download or gate approval, no claim of access without evidence; [skill-only fallback](references/METHODOLOGY-CONSULTATION-SKILL-ONLY.md). Before work/search consult [memory](references/scientific-memory.md), [cache](references/scientific-cache.md), [graph](references/scientific-context.md). Record lookup and application in TRACE; [native lookup](references/rc7-methodology-native-index.md).
 
 | Actual need | Reference |
 |---|---|

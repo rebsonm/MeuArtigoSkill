@@ -10,7 +10,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 from test_rc7_phase2 import actual, receipt, check, base, PINNED_CORPUS
-from scientific_context import graph, lookup_plan, verify_consultation
+from scientific_context import graph, lookup_plan, verify_consultation, _references
 from method_routes import REQUIRED_DESIGN, new_profile, MGMT
 from trace_execution import run_script
 import argparse
@@ -41,6 +41,12 @@ class ContextTests(unittest.TestCase):
 
     def test_unchanged_field_does_not_trigger(self):
         self.assertFalse(lookup_plan("QUALITATIVE","material_sources","same","same")["required"])
+
+    def test_legacy_pipe_delimited_references(self):
+        self.assertEqual(_references("S-0001 | S-0002; SEARCH-0003, BUSCA-0004", "Search_ID"),
+                         (["S-0001", "S-0002", "SEARCH-0003", "BUSCA-0004"], False))
+        self.assertEqual(_references("DEC-0001 | EV-0001 | invalid", "DEC_ID"), (["DEC-0001"], True))
+        self.assertEqual(_references("EV-0001 | EV-0002", "Evidence_ID"), (["EV-0001", "EV-0002"], False))
 
     def test_graph_boundaries(self):
         with tempfile.TemporaryDirectory() as tmp:

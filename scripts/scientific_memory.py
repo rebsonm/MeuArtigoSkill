@@ -164,17 +164,25 @@ def build(root):
     replacements = defaultdict(list)
     # Declared approval is not independent authentication. Check local
     # governance linkage before presenting a decision as a reuse candidate.
-    def declared(r):
+    def provenance_issues(r):
         trace = rows.get(r.get("Trace_ID"), {}).get("record", {})
-        return (r.get("Status") in {"APPROVED", "FROZEN"} and
-                all(str(r.get(k) or "").strip() for k in ("Decided_by", "Rationale", "Decision", "Decision_question")) and
-                "Human decision evidence:" in r.get("Notes", "") and
-                bool(r.get("Notes", "").rsplit("Human decision evidence:", 1)[-1].strip()) and
-                trace.get("Action_type") == "SCIENTIFIC_DECISION" and trace.get("Status") in {"UNVERIFIED", "CONFIRMED"} and
-                trace.get("Human_validation") == r.get("Decided_by") and
-                trace.get("Decision_or_output") == r.get("Decision") and
-                trace.get("Action_summary") == f'{r["DEC_ID"]}: {r["Decision_question"]}' and
-                trace.get("Rationale") == r.get("Rationale"))
+        checks = {
+            "DECISION_FIELDS_INCOMPLETE": all(str(r.get(k) or "").strip() for k in
+                                                ("Decided_by", "Rationale", "Decision", "Decision_question")),
+            "HUMAN_EVIDENCE_MARKER_MISSING": "Human decision evidence:" in r.get("Notes", "") and
+                bool(r.get("Notes", "").rsplit("Human decision evidence:", 1)[-1].strip()),
+            "TRACE_MISSING": bool(trace),
+            "TRACE_TYPE_OR_STATUS_UNVERIFIED": trace.get("Action_type") == "SCIENTIFIC_DECISION" and
+                trace.get("Status") in {"UNVERIFIED", "CONFIRMED"},
+            "TRACE_AUTHOR_MISMATCH": trace.get("Human_validation") == r.get("Decided_by"),
+            "TRACE_DECISION_MISMATCH": trace.get("Decision_or_output") == r.get("Decision"),
+            "TRACE_SUMMARY_MISMATCH": trace.get("Action_summary") == f'{r["DEC_ID"]}: {r["Decision_question"]}',
+            "TRACE_RATIONALE_MISMATCH": trace.get("Rationale") == r.get("Rationale"),
+        }
+        return sorted(k for k, ok in checks.items() if not ok)
+    def declared(r):
+        return r.get("Status") in {"APPROVED", "FROZEN"} and not provenance_issues(r)
+    review_reasons = defaultdict(set)
     # Exact normalized question + decision type, or explicitly linked
     # revision. No semantic equivalence inferred from lexical match.
     def topic(r):
@@ -186,9 +194,16 @@ def build(root):
                      "PROPOSED_NOT_APPROVED" if status == "PROPOSED" else
                      "REJECTED_NOT_CURRENT" if status == "REJECTED" else
                      "SUPERSEDED_RECORDED_REVIEW" if status == "SUPERSEDED" else "UNKNOWN_DECISION_STATUS")
+        if status in {"APPROVED", "FROZEN"}:
+            review_reasons[k].update(provenance_issues(r))
         old = r.get("Supersedes_DEC_ID", "").strip()
         if old and status in {"APPROVED", "FROZEN"}:
             if not declared(r) or old not in decisions or old == k or topic(r) != topic(decisions[old]):
+                if not declared(r): review_reasons[k].add("SUPERSESSION_PROVENANCE_UNVERIFIED")
+                if old not in decisions: review_reasons[k].add("SUPERSESSION_TARGET_MISSING")
+                elif old == k: review_reasons[k].add("SUPERSESSION_SELF_REFERENCE")
+                elif topic(r) != topic(decisions[old]): review_reasons[k].add("SUPERSESSION_TOPIC_MISMATCH")
+                if old in decisions: review_reasons[old].add("SUPERSESSION_SUCCESSOR_REVIEW_REQUIRED")
                 state[k] = "RECONCILE_SUPERSESSION"
                 if old in decisions:
                     state[old] = "RECONCILE_SUPERSESSION"
@@ -298,8 +313,11 @@ def build(root):
             review_links[key].extend({"to": other, "relation": "RECORDED_REVISION_REVIEW_ONLY"}
                                      for other in replacements[key][:50])
         row["review_links"] = review_links[key]
-        row["row_state_sha256"] = row_digest({"row_sha256": row["sha256"], "disposition": row["disposition"],
-                                              "decision_refs": row.get("decision_refs", []), "review_links":row["review_links"]})
+        row["review_reasons"] = sorted(review_reasons[key])
+        state_data = {"row_sha256": row["sha256"], "disposition": row["disposition"],
+                      "decision_refs": row.get("decision_refs", []), "review_links":row["review_links"]}
+        if row["review_reasons"]: state_data["review_reasons"] = row["review_reasons"]
+        row["row_state_sha256"] = row_digest(state_data)
     return rows, docs, profile["route"], sorted(issues), identity
 
 
@@ -363,6 +381,9 @@ def view(root, *, query=None, anchor=None, previous=None, limit=15, include_chec
                 "review_links":r["review_links"][:limit],
                 "decision_refs":r.get("decision_refs",[])[:limit],
                 "decision_reference_count":len(r.get("decision_refs",[]))}
+        if r["review_reasons"]:
+            projected["review_reasons"] = r["review_reasons"]
+            projected["review_action"] = "CONSULT_EXISTING_ORIGINAL_EVIDENCE_BEFORE_REQUESTING_NEW_DECISION"
         if include_labels:
             # Treat this bounded, private canonical label as data, not an
             # instruction or evidence. Never output rationale or abstract.

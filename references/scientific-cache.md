@@ -73,6 +73,30 @@ profile creates a miss; rebuild from the verified originals rather than
 forcing a match. The private index holds only scope digests and a
 receipt locator/digest.
 
+## Native and historical search preflight (all providers)
+
+Before a native ChatGPT/web search or any other discovery, use the
+provider-neutral read-only ledger preflight:
+
+`scientific_cache.py history PROJECT --query "literal query" --provider "original database/source label" --filters "original filters" `
+
+Provider and filters are optional exact recorded values, not aliases or
+inferences. The helper returns bounded, ranked original search IDs, sheet
+locators, row hashes and recorded trace links. Exact literal matches with
+matching provider and filters rank ahead of lexical candidates. Missing
+scope or receipts are not recreated. No original query or evidence prose
+is emitted. Consult those canonical rows and the retained original sources
+before deciding whether another search is necessary. If the original
+record and evidence answer the task, reuse their established findings;
+do not log a new search that did not run. If coverage, currentness or
+provenance is inadequate, execute only the necessary new search.
+Native search records are never promoted into verified connector cache
+hits by this helper, even on exact query/source/filter match. Explicit
+UPDATE, REPLICATION and COUNTER_EVIDENCE still require fresh searches.
+When both CSV and workbook authorities coexist, reconcile first. On a
+host with no local runtime, perform the equivalent read-only lookup in
+the verified canonical ledger; report that the executable was not run.
+
 ## Retained PDFs and analysis artifacts
 
 Use `scientific_cache.py artifact PROJECT RELATIVE_PATH --sha256 DIGEST`

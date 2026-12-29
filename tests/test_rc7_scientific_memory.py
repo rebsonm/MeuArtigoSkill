@@ -89,6 +89,9 @@ class Memory(unittest.TestCase):
         self.decision("Primary outcome","Error rate",supersedes="DEC-0001")
         self.assertEqual(self.get("Independent panel composition")["status"],"REVIEW_REQUIRED")
         self.assertIn("RECONCILE_SUPERSESSION",self.decisions("Primary outcome").values())
+        item=next(r for r in self.get("Primary outcome")["matches"] if r["id"]=="DEC-0002")
+        self.assertIn("SUPERSESSION_TOPIC_MISMATCH",item["review_reasons"])
+        self.assertEqual(item["review_action"],"CONSULT_EXISTING_ORIGINAL_EVIDENCE_BEFORE_REQUESTING_NEW_DECISION")
 
     def test_revision_chain_branch_and_derived_review_links(self):
         question="Independent panel composition"
@@ -166,6 +169,20 @@ class Memory(unittest.TestCase):
             return h if calls[0]==1 else "0"*64
         with patch.object(mx,"digest",side_effect=changing):
             with self.assertRaisesRegex(ValueError,"CHANGED_DURING_READ"): mem.view(self.root)
+
+    def test_legacy_search_identifier_preserved(self):
+        stage,work=self.stage()
+        rel=mx.MGMT+"/02_Search_Log.csv"
+        with (work/rel).open("a",encoding="utf-8",newline="") as f:
+            writer=csv.DictWriter(f,fieldnames=mx.schema()[rel])
+            writer.writerow({"Search_ID":"S-0001","Conceptual_blocks":"Legacy unique normative search",
+                             "Literal_query":"Local query fixture","Status":"COMPLETE"})
+        mx.commit(self.root,stage)
+        view=mem.view(self.root,query="Legacy unique normative search",limit=5)
+        self.assertEqual([m["id"] for m in view["matches"]],["S-0001"])
+        self.assertTrue(mem.valid_id("S-0001","Search_ID"))
+        self.assertFalse(mem.valid_id("S-0001","DEC_ID"))
+        self.assertFalse(mem.valid_id("S-1","Search_ID"))
 
     def test_large_topic_index_bounded_and_incremental(self):
         stage,work=self.stage()

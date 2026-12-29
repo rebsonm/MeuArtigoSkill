@@ -21,7 +21,13 @@ A declared decision is not authenticated human approval. A proposed or
 rejected decision never becomes a current approved decision just because
 it matches the topic. Explicit supersession, branching/cycles, contradictory
 current records and method-field checksums must be reconciled. Related IDs
-are declared references, not source reading or evidence validation.
+are declared references, not source reading or evidence validation. Legacy search
+IDs (S-0001) and pipe-delimited reference lists remain readable without
+renumbering records. A legacy approval with insufficient modern provenance
+remains a recorded decision for original-record review, not a new decision
+to solicit automatically. Do not invent missing receipts or change historical
+status; reconcile from the original author evidence, and request clarification
+only if that evidence is insufficient or conflicting.
 Use the existing [scientific graph](scientific-context.md) for directional
 impact review and verified methodology lookup receipts.
 
