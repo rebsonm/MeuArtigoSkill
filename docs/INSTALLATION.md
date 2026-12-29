@@ -1,6 +1,6 @@
 # Install Meu Artigo — quick start
 
-**RC.6.1:** install or update using the verified full plugin ZIP below, not a source archive or incremental overlay.
+**Current candidate — 1.0.0-rc.7.1:** for controlled ChatGPT testing, use the maintainer-provided full `MeuArtigoPlugin-v1.0.0-rc.7.1.zip` and its SHA-256 checksum. It is not a stable release or a published GitHub Release. If you receive an outer distribution archive, extract only that archive. Keep the inner plugin ZIP compressed; never attach a source archive or incremental overlay.
 
 **Latest published installer:** [Download RC.6.1 plugin ZIP](https://github.com/rebsonm/MeuArtigoSkill/releases/download/v1.0.0-rc.6.1/MeuArtigoPlugin-v1.0.0-rc.6.1.zip). [Release and checksum](https://github.com/rebsonm/MeuArtigoSkill/releases/tag/v1.0.0-rc.6.1), December 11, 2026 UTC. Manual installation is independent of public directory publication.
 
@@ -12,8 +12,8 @@
 
    > Using Plugin Creator, create a new personal plugin directly from the attached Meu Artigo ZIP. Preserve all package contents and the declared version. Do not search the public directory or request access to the maintainer's private plugin. Return my own plugin link and the installed version only after confirming creation.
 
-4. Open the returned link, activate your independent copy and verify its installed version. The maintainer reported success with an independent RC.4 account using this approach; success in every account, plan and RC.6.1 host is not established.
-5. Use the same plugin in normal chat or Work where supported. Request guidance in your preferred language. No separate Skill installer or publisher-hosted MCP server is required.
+4. Open the returned link, activate your independent copy and verify both installed manifest and scientific core version against your chosen ZIP (1.0.0-rc.7.1 or 1.0.0-rc.6.1). Success in every account, plan and host is not established.
+5. Activate the single plugin in ChatGPT where supported, then verify actual capabilities. Request guidance in your preferred language. No separate Skill installer or publisher-hosted MCP server is required.
 
 ## Update an existing installation
 
@@ -21,7 +21,7 @@ Attach the newer verified plugin ZIP, activate Plugin Creator, and send:
 
 > Using Plugin Creator, update my existing owned Meu Artigo plugin with the attached newer ZIP. Confirm the exact plugin identity and current version first; preserve permissions and all research project records. Do not create a duplicate. Report the confirmed new version.
 
-A GitHub source update does not automatically update personal copies. To test separately, explicitly create an independent copy rather than replacing the existing one.
+Before testing a candidate on existing research, back up the project and verify the canonical workbook and checkpoint. Do not migrate or delete historical CSV records without authorization and read-back verification. A GitHub source update does not automatically update personal copies. To test separately, explicitly create an independent copy rather than replacing the existing one.
 
 ## Troubleshooting
 
